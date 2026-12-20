@@ -1,0 +1,17 @@
+# User unit for the operator (elliott): ~/.config/systemd/user/krampus-gate.service
+# The OpenShell gateway calls this interceptor over a unix socket in the operator's runtime dir
+# (/run/user/1000, mode 0700), so neither claw nor a sandbox can reach it.
+[Unit]
+Description=Krampus approval gate (OpenShell gateway interceptor, D4)
+Before=openshell-gateway.service
+
+[Service]
+ExecStart=/opt/krampus-host/bin/krampus-gate -socket %t/krampus/gate.sock -log /var/log/krampus/gate-decisions.jsonl \
+  -operator krampus-operator -agent krampus-agent -image krampus-sandbox:dev \
+  -base-policy /etc/krampus/gate-base-policy.json
+Restart=always
+RestartSec=2
+UMask=0077
+
+[Install]
+WantedBy=default.target

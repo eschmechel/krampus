@@ -1,0 +1,1 @@
+{"filesystem": {"includeWorkdir": true, "readOnly": ["/usr", "/lib", "/proc", "/dev/urandom", "/etc", "/opt/krampus"], "readWrite": ["/tmp", "/dev/null"]}, "landlock": {"compatibility": "hard_requirement"}, "version": 1}

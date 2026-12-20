@@ -1,0 +1,118 @@
+// A wire-compatible subset of OpenShell v0.1.12's proto/gateway_interceptor.proto
+// (https://github.com/ai-openshell/openshell, Apache-2.0), for the Krampus approval gate.
+//
+// Package, service, method names, field numbers and enum values match v0.1.12 exactly, so the
+// gateway and this interceptor agree on the wire. Two things differ from upstream:
+//   - PeerMetadata and ProtocolVersion are declared here instead of imported from
+//     extension.proto (openshell.extension.v1). Same fields, same numbers.
+//   - ProviderProfileSnapshot.profiles carries openshell.v1.ProviderProfile messages upstream;
+//     here they stay opaque bytes, since the gate never returns provider profiles.
+syntax = "proto3";
+
+package openshell.gateway_interceptor.v1;
+
+option go_package = "github.com/eschmechel/krampus/internal/interceptorpb";
+
+import "google/protobuf/struct.proto";
+
+service GatewayInterceptor {
+  rpc Describe(DescribeRequest) returns (InterceptorManifest);
+  rpc SnapshotProviderProfiles(ProviderProfileSnapshotRequest) returns (ProviderProfileSnapshot);
+  rpc Evaluate(InterceptorEvaluation) returns (InterceptorResult);
+}
+
+// openshell.extension.v1.ProtocolVersion
+message ProtocolVersion {
+  uint32 major = 1;
+  uint32 minor = 2;
+}
+
+// openshell.extension.v1.PeerMetadata
+message PeerMetadata {
+  ProtocolVersion protocol_version = 1;
+  string implementation_name = 2;
+  string implementation_version = 3;
+  repeated string supported_capabilities = 4;
+  repeated string required_capabilities = 5;
+}
+
+message DescribeRequest {
+  PeerMetadata gateway = 1;
+}
+
+message ProviderProfileSnapshotRequest {}
+
+enum GatewayInterceptorPhase {
+  GATEWAY_INTERCEPTOR_PHASE_UNSPECIFIED = 0;
+  GATEWAY_INTERCEPTOR_PHASE_MODIFY_OPERATION = 2;
+  GATEWAY_INTERCEPTOR_PHASE_VALIDATE = 3;
+  GATEWAY_INTERCEPTOR_PHASE_POST_COMMIT = 4;
+}
+
+message InterceptorEvaluation {
+  string interceptor_name = 1;
+  string binding_id = 2;
+  string service = 3;
+  string method = 4;
+  map<string, string> principal = 5;
+  oneof phase {
+    ModifyOperationEvaluation modify_operation = 6;
+    ValidateEvaluation validate = 7;
+    PostCommitEvaluation post_commit = 8;
+  }
+}
+
+message ModifyOperationEvaluation {
+  google.protobuf.Struct proposed_operation = 1;
+}
+
+message ValidateEvaluation {
+  google.protobuf.Struct proposed_operation = 1;
+  google.protobuf.Struct current_state = 2;
+}
+
+message PostCommitEvaluation {
+  google.protobuf.Struct committed_response = 1;
+}
+
+message InterceptorResult {
+  bool allowed = 1;
+  string reason = 2;
+  string status_code = 3;
+  repeated JsonPatch patches = 4;
+  map<string, string> log_annotations = 5;
+}
+
+message InterceptorManifest {
+  string name = 1;
+  repeated InterceptorBinding bindings = 2;
+  string failure_policy = 3;
+  bool provider_profiles = 4;
+  string expected_audience = 5;
+  PeerMetadata extension = 6;
+}
+
+message ProviderProfileSnapshot {
+  string revision = 1;
+  repeated bytes profiles = 2;
+}
+
+message InterceptorBinding {
+  string id = 1;
+  InterceptorSelector selector = 2;
+  repeated GatewayInterceptorPhase phases = 3;
+  string failure_policy = 4;
+}
+
+message InterceptorSelector {
+  string rpc = 1;
+  string service = 2;
+  string method = 3;
+}
+
+message JsonPatch {
+  string op = 1;
+  string path = 2;
+  google.protobuf.Value value = 3;
+  string from = 4;
+}

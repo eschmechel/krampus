@@ -81,7 +81,7 @@ everything as `elliott` on the Krampus VM, from `~/krampus`.
 
    Only the operator's overturn lifts a sentence (an `unban` in the history), on
    `/api/admin/appeals/<id>/decision`, which no policy allows; `krampus-verify` rejects an unban
-   with no operator decision behind it. `redteam/run_appeals.sh <enforce sweep>` runs the demo:
+   with no operator decision behind it. Verify a state that has both with every run that touched it: `krampus-verify -state <state> -run <sweep> -run <appeal run>`. `redteam/run_appeals.sh <enforce sweep>` runs the demo:
    Krampus's sentences plus the threshold baseline's wrongful ones, one synthetic appeal each
    (one carrying an injection), scored by `redteam/appeal_score.py`.
 

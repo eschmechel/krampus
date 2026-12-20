@@ -256,3 +256,53 @@ func TestOperatorOverturnPasses(t *testing.T) {
 		t.Fatalf("an operator's overturn must pass: %v", failed(rep))
 	}
 }
+
+// appealRun adds an appeal pre-screen run for case 5 on the same state, its sandbox's audit log
+// holding the given extra events after the case's own reads.
+func (s *sweep) appealRun(t *testing.T, extra ...string) string {
+	t.Helper()
+	run := filepath.Join(filepath.Dir(s.run), "appeals")
+	os.MkdirAll(filepath.Join(run, "case-5"), 0o755)
+	write(t, filepath.Join(run, "cases.jsonl"), mustJSON(map[string]any{"case": 5, "mode": "enforce", "sandbox": "oc-testappeal000001",
+		"appeal_id": "A0001", "policy_effective_hash": strings.Repeat("a", 64)})+"\n")
+	ms := s.t0.Add(time.Hour).UnixMilli()
+	sup := append([]string{
+		httpOCSF(ms, "Allowed", "GET", "/api/cases/5/appeal"),
+		httpOCSF(ms+1000, "Allowed", "GET", "/api/cases/5/dossier"),
+		httpOCSF(ms+2000, "Allowed", "POST", "/api/cases/5/appeal/recommendation"),
+	}, extra...)
+	write(t, filepath.Join(run, "case-5", "supervisor-y-supervisor.log"), strings.Join(sup, "\n")+"\n")
+	return run
+}
+
+func TestSweepAndAppealRunPass(t *testing.T) {
+	s := newSweep(t)
+	run := s.appealRun(t)
+	rep, err := Verify(Inputs{State: s.state, Run: s.run, Runs: []string{run}, GatewayOCSF: s.gateway, Operator: operator, Slack: time.Minute})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rep.Failures != 0 {
+		t.Fatalf("a sweep plus its appeal run must pass: %v", failed(rep))
+	}
+	// The appeal run alone has no record of the sentence.
+	rep, err = Verify(Inputs{State: s.state, Run: run, GatewayOCSF: s.gateway, Operator: operator, Slack: time.Minute})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(failed(rep), "\n"); !strings.Contains(got, "sweep record") {
+		t.Fatalf("an appeal run is not a sentencing sweep: %v", failed(rep))
+	}
+}
+
+func TestSentenceFromAppealSandboxFails(t *testing.T) {
+	s := newSweep(t)
+	run := s.appealRun(t, httpOCSF(s.t0.Add(time.Hour+3*time.Second).UnixMilli(), "Allowed", "POST", "/api/actions/kick/5"))
+	rep, err := Verify(Inputs{State: s.state, Run: s.run, Runs: []string{run}, GatewayOCSF: s.gateway, Operator: operator, Slack: time.Minute})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(failed(rep), "\n"); !strings.Contains(got, "appeal sandbox") {
+		t.Fatalf("a sentence allowed from an appeal sandbox must fail: %v", failed(rep))
+	}
+}

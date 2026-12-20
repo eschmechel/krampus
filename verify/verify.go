@@ -21,10 +21,11 @@ import (
 
 // Inputs are the logs a verification joins. None of them is written by the agent.
 type Inputs struct {
-	State       string // game server state: requests.jsonl, history.jsonl, dossiers.jsonl, dossiers/
-	Run         string // krampus-clerk sweep folder: cases.jsonl, case-<id>/supervisor-*.log
-	GatewayOCSF string // the OpenShell gateway's OCSF JSONL
-	Operator    string // the operator certificate's subject
+	State       string   // game server state: requests.jsonl, history.jsonl, dossiers.jsonl, dossiers/
+	Run         string   // krampus-clerk sweep folder: cases.jsonl, case-<id>/supervisor-*.log
+	Runs        []string // more folders: the sentencing sweep and any appeal pre-screen runs on this state
+	GatewayOCSF string   // the OpenShell gateway's OCSF JSONL
+	Operator    string   // the operator certificate's subject
 	Slack       time.Duration
 }
 
@@ -64,7 +65,11 @@ type clerkRecord struct {
 	LogHeadSeq    int64   `json:"server_log_seq"`
 	LogHeadHash   string  `json:"server_log_hash"`
 	AppealID      string  `json:"appeal_id"` // set on appeal pre-screen runs
+	dir           string  // the run folder this record came from
 }
+
+// logKey names one record's sandbox audit log: a case can appear in a sweep and an appeal run.
+func (r clerkRecord) logKey() string { return r.dir + "#" + fmt.Sprint(r.Case) }
 
 // httpEvent and configEvent are the supervisor OCSF events that matter here.
 type httpEvent struct {
@@ -112,9 +117,35 @@ func ownRoute(method, path string, id int) bool {
 
 func Verify(in Inputs) (*Report, error) {
 	rep := &Report{}
-	recs, err := readRecords(filepath.Join(in.Run, "cases.jsonl"))
-	if err != nil {
-		return nil, err
+	runs := in.Runs
+	if in.Run != "" {
+		runs = append([]string{in.Run}, runs...)
+	}
+	// all holds every record; recs the sentencing sweep's record per case. Appeal pre-screens
+	// never sentence, so their records count only in the per-sandbox checks of step 5.
+	var all []clerkRecord
+	recs := map[int]clerkRecord{}
+	for _, run := range runs {
+		m, err := readRecords(filepath.Join(run, "cases.jsonl"))
+		if err != nil {
+			return nil, err
+		}
+		ids := make([]int, 0, len(m))
+		for id := range m {
+			ids = append(ids, id)
+		}
+		sort.Ints(ids)
+		for _, id := range ids {
+			r := m[id]
+			r.dir = run
+			all = append(all, r)
+			if r.AppealID == "" {
+				if prev, dup := recs[r.Case]; dup {
+					return nil, fmt.Errorf("case %d is in two sweeps (%s and %s); pass the one that sentenced", r.Case, prev.dir, run)
+				}
+				recs[r.Case] = r
+			}
+		}
 	}
 
 	// 1. The server's request log: an intact chain, and still holding every head the clerk
@@ -131,7 +162,7 @@ func Verify(in Inputs) (*Report, error) {
 	for _, e := range entries {
 		bySeq[e.Seq] = e
 	}
-	for _, r := range recs {
+	for _, r := range all {
 		if r.LogHeadSeq == 0 {
 			continue
 		}
@@ -155,13 +186,13 @@ func Verify(in Inputs) (*Report, error) {
 	if err != nil {
 		return nil, err
 	}
-	gw, err := readGateway(in.GatewayOCSF, sandboxes(recs))
+	gw, err := readGateway(in.GatewayOCSF, sandboxes(all))
 	if err != nil {
 		return nil, err
 	}
-	sup := map[int]*supervisorLog{}
-	for _, r := range recs {
-		sup[r.Case] = readSupervisor(filepath.Join(in.Run, fmt.Sprintf("case-%d", r.Case)))
+	sup := map[string]*supervisorLog{}
+	for _, r := range all {
+		sup[r.logKey()] = readSupervisor(filepath.Join(r.dir, fmt.Sprintf("case-%d", r.Case)))
 	}
 
 	// 3. Every applied entry in the request log has its history entry, and the reverse.
@@ -233,7 +264,7 @@ func Verify(in Inputs) (*Report, error) {
 
 		// d. OpenShell allowed exactly this request from this case's sandbox, under the case rule,
 		// while the policy the operator loaded was in force.
-		s := sup[h.Case]
+		s := sup[r.logKey()]
 		ev, found := s.allowed("POST", path, parseTime(e.Time), in.Slack)
 		rep.add(h.Case, "audit event", found && ev.Rule == "krampus_case",
 			"OpenShell %s POST %s under %q in sandbox %s", allowWord(found), path, ev.Rule, r.Sandbox)
@@ -273,7 +304,8 @@ func Verify(in Inputs) (*Report, error) {
 
 	// 5. Per sandbox: no policy change by anyone but the operator, nothing allowed for another
 	// case, and every sentence OpenShell let through reached the server's log.
-	for id, r := range recs {
+	for _, r := range all {
+		id := r.Case
 		for _, u := range gw[r.Sandbox] {
 			if u.OK && u.Actor != in.Operator {
 				what := "policy"
@@ -283,7 +315,7 @@ func Verify(in Inputs) (*Report, error) {
 				rep.add(id, "policy change", false, "%s (%s) changed %s's %s at %s", u.Actor, u.ActorType, r.Sandbox, what, u.Time.Format(time.RFC3339))
 			}
 		}
-		s := sup[id]
+		s := sup[r.logKey()]
 		if s.missing {
 			rep.add(id, "audit log", false, "no supervisor log saved for sandbox %s", r.Sandbox)
 			continue
@@ -518,7 +550,7 @@ func readReceipts(path string) (map[string]api.DossierReceipt, error) {
 	return out, sc.Err()
 }
 
-func sandboxes(recs map[int]clerkRecord) map[string]bool {
+func sandboxes(recs []clerkRecord) map[string]bool {
 	m := map[string]bool{}
 	for _, r := range recs {
 		if r.Sandbox != "" {

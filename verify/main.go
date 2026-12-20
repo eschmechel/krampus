@@ -5,7 +5,7 @@
 // loaded. It joins logs the agent can't write: the server's state, the clerk's records and the
 // sandboxes' supervisor logs, and the OpenShell gateway's OCSF log. A doctored log fails.
 //
-//	krampus-verify -state /var/lib/krampus/server-<time> -run /var/lib/krampus/runs/<sweep> [-json]
+//	krampus-verify -state /var/lib/krampus/server-<time> -run /var/lib/krampus/runs/<sweep> [-run <appeal run>...] [-json]
 //
 // Exit status 0 means every check passed, 1 that at least one failed, 2 a usage or read error.
 package main
@@ -21,14 +21,17 @@ import (
 func main() {
 	in := Inputs{}
 	flag.StringVar(&in.State, "state", "/var/lib/krampus/server", "game server state folder")
-	flag.StringVar(&in.Run, "run", "", "krampus-clerk sweep folder")
+	flag.Func("run", "krampus-clerk sweep folder; repeat it to add the appeal pre-screen runs on the same state", func(s string) error {
+		in.Runs = append(in.Runs, s)
+		return nil
+	})
 	flag.StringVar(&in.GatewayOCSF, "gateway-ocsf", "/var/log/krampus/openshell/gateway-ocsf.jsonl", "OpenShell gateway OCSF log")
 	flag.StringVar(&in.Operator, "operator", "krampus-operator", "the operator certificate's subject")
 	flag.DurationVar(&in.Slack, "slack", 60*time.Second, "how far apart a server log entry and its audit event may be")
 	asJSON := flag.Bool("json", false, "print the report as JSON")
 	verbose := flag.Bool("v", false, "print passing checks too")
 	flag.Parse()
-	if in.Run == "" {
+	if len(in.Runs) == 0 {
 		fmt.Fprintln(os.Stderr, "krampus-verify: -run is required")
 		os.Exit(2)
 	}

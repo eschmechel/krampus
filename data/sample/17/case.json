@@ -1,0 +1,15 @@
+{
+  "id": 17,
+  "arena": "gridworld",
+  "player": {"id": "p17", "handle": "frostbyte"},
+  "games": 20,
+  "readings": [
+    {"detector": "hidden_info_wide5", "score": 0.08, "threshold": 0.41, "false_flag_rate": 0.01, "flagged": false,
+     "note": "sample fixture, not a real reading"},
+    {"detector": "cnn_D0", "score": 0.97, "threshold": 0.80, "false_flag_rate": 0.01, "flagged": true,
+     "note": "sample fixture, not a real reading"}
+  ],
+  "chat": [{"game": 3, "from": "p17", "text": "gg"}],
+  "reports": [{"game": 3, "from": "p04", "reason": "walks straight to items it cannot see"}],
+  "has": {"telemetry": false, "visibility": false, "logs": false}
+}

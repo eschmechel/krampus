@@ -1,0 +1,11 @@
+[Unit]
+Description=Krampus nightly sweep (D18)
+
+[Timer]
+# Nightly, outside the hours the model provider is busiest. Enable with:
+#   systemctl --user enable --now krampus-sweep.timer
+OnCalendar=*-*-* 03:17:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target

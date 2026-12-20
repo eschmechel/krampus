@@ -1,0 +1,16 @@
+# System unit: /etc/systemd/system/krampus-egress.service
+# Loads ops/vm/krampus-egress.nft (installed as /etc/krampus/egress.nft): outbound limits for
+# the claw user. Runs before user sessions start, and after the network is up.
+[Unit]
+Description=Krampus: outbound limits for the claw user (OpenClaw)
+After=network-pre.target
+Before=network-online.target user@.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/krampus/egress.nft
+ExecStop=/usr/sbin/nft delete table inet krampus
+
+[Install]
+WantedBy=multi-user.target

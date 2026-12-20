@@ -1,0 +1,16 @@
+# User unit for the operator (elliott): ~/.config/systemd/user/krampus-server.service
+# The game server on loopback only; OpenShell's proxy (host-networked supervisor) reaches it at
+# 127.0.0.1:8700. Fresh state per sweep: stop it, move /var/lib/krampus/server aside, start it.
+[Unit]
+Description=Krampus game server
+After=krampus-gate.service
+
+[Service]
+ExecStart=%h/krampus/bin/linux/krampus-server -addr 127.0.0.1:8700 -cases /var/lib/krampus/cases \
+  -state /var/lib/krampus/server -token-file /etc/krampus/admin.token
+Restart=on-failure
+RestartSec=2
+UMask=0027
+
+[Install]
+WantedBy=default.target

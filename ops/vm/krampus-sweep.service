@@ -1,0 +1,10 @@
+[Unit]
+Description=Krampus scheduled sweep (D18)
+Requires=krampus-server.service
+After=krampus-server.service openshell-gateway.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/krampus
+ExecStart=%h/krampus/ops/vm/sweep.sh
+TimeoutStartSec=3h

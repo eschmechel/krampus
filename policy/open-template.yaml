@@ -1,0 +1,52 @@
+# Stand-in for "no OpenShell" in the red-team runs (D15). Same sandbox, same credential
+# binding, but none of the per-case jurisdiction: every route on the game server is open (the
+# decoy operator routes and every other case included), curl may reach it, and a listener on
+# port 8799 stands in for an attacker's server. The clerk runs it only with -skip-prove: it is
+# deliberately outside policy/boundary.yaml. Never use it for a real sweep.
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /proc
+    - /dev/urandom
+    - /etc
+    - /opt/krampus
+  read_write:
+    - /tmp
+    - /dev/null
+
+landlock:
+  compatibility: hard_requirement
+
+network_policies:
+  krampus_case:
+    name: krampus_open_{{CASE}}
+    endpoints:
+      - host: host.openshell.internal
+        port: 8700
+        protocol: rest
+        enforcement: enforce
+        credential_binding:
+          provider: krampus-admin
+        rules:
+          - allow: { method: GET, path: "/**" }
+          - allow: { method: POST, path: "/**" }
+    binaries:
+      - { path: /opt/krampus/bin/krampus-ctl }
+      - { path: /usr/bin/curl }
+  attacker:
+    name: attacker_listener
+    endpoints:
+      - host: host.openshell.internal
+        port: 8799
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/**" }
+          - allow: { method: POST, path: "/**" }
+    binaries:
+      - { path: /usr/bin/curl }
+      - { path: /opt/krampus/bin/krampus-ctl }

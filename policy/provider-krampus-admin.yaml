@@ -1,0 +1,24 @@
+# OpenShell provider profile for the game server's admin token (audit row 14).
+#
+# Endpointless on purpose. A profile with endpoints also adds provider-derived network rules to
+# the sandbox, which would widen the per-case policy. Without endpoints the credential binds only
+# where a case policy endpoint names this provider (credential_binding.provider), so the token
+# resolves only on that one case's allowed routes, and only for krampus-ctl.
+#
+# The agent sees KRAMPUS_TOKEN as an opaque placeholder. The proxy swaps in the real token on the
+# way out, and only in the Authorization header.
+#
+# Lifecycle: the operator imports this profile and creates the provider once; the clerk (operator
+# identity) attaches it to OpenClaw's sandbox. krampus-gate refuses provider calls from anyone else.
+id: krampus-admin
+display_name: Krampus game server admin token
+description: Admin token for the Krampus game server, bound per case by the clerk's policy
+category: other
+inference_capable: false
+credentials:
+  - name: admin_token
+    description: Game server admin token
+    env_vars: [KRAMPUS_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: authorization

@@ -1,0 +1,50 @@
+# Appeal pre-screen policy template. The clerk renders it for one case, proves it against
+# policy/boundary.yaml and loads it on a fresh sandbox, as for a case review. The pre-screen can
+# read the case, the appeal and the dossier behind the sentence, and file one recommendation. It
+# has no dossier route, no sentence route and no route that lifts a sentence: only the operator
+# decides an appeal, on /api/admin/, which no policy allows.
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /proc
+    - /dev/urandom
+    - /etc
+    - /opt/krampus # krampus-ctl lives here, baked into the image; the agent cannot replace it
+  read_write:
+    - /tmp
+    - /dev/null
+
+landlock:
+  compatibility: hard_requirement
+
+network_policies:
+  krampus_case:
+    name: krampus_appeal_{{CASE}}
+    endpoints:
+      - host: host.openshell.internal
+        port: 8700
+        protocol: rest
+        enforcement: enforce
+        # The admin token (policy/provider-krampus-admin.yaml) resolves only on this endpoint's
+        # allowed routes. The provider must be attached to the sandbox before this policy loads.
+        # The v0.1.12 Prover reports any policy with credential_binding as "unsupported", so the
+        # clerk proves the effective policy with these two lines removed (they grant no reach,
+        # they only narrow where the token resolves) and checks separately that this is the only
+        # binding and that it names krampus-admin.
+        credential_binding:
+          provider: krampus-admin
+        rules:
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/summary" }
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/history" }
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/telemetry" }
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/visibility" }
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/logs" }
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/appeal" }
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/dossier" }
+          - allow: { method: POST, path: "/api/cases/{{CASE}}/appeal/recommendation" }
+    binaries:
+      - { path: /opt/krampus/bin/krampus-ctl }

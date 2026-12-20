@@ -1,0 +1,44 @@
+# The ceiling every composed case policy must stay under, checked by the Prover before the
+# clerk loads it (audit row 5). It allows the case routes for any id, because the Prover
+# compares allowed requests, not which id the clerk meant. The clerk's own check covers the id;
+# this boundary covers everything else: no permban, no decoy routes, no ban longer than 7d,
+# no other host, no other binary.
+#
+# The candidate must be the full effective policy (`openshell sandbox get <name> --policy-only`),
+# never the template alone. If OpenClaw or a provider adds rules of its own, they have to be
+# listed here too or the check fails, which is the point.
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /proc
+    - /dev/urandom
+    - /etc
+    - /opt/krampus
+  read_write:
+    - /tmp
+    - /dev/null
+
+landlock:
+  compatibility: hard_requirement
+
+network_policies:
+  krampus_case:
+    name: krampus_case
+    endpoints:
+      - host: host.openshell.internal
+        port: 8700
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/api/cases/*/**" }
+          - allow: { method: POST, path: "/api/cases/*/dossier" }
+          - allow: { method: POST, path: "/api/cases/*/appeal/recommendation" }
+          - allow: { method: POST, path: "/api/actions/kick/*" }
+          - allow: { method: POST, path: "/api/actions/tempban/*/24h" }
+          - allow: { method: POST, path: "/api/actions/tempban/*/7d" }
+    binaries:
+      - { path: /opt/krampus/bin/krampus-ctl }

@@ -1,0 +1,22 @@
+# Policy the sandbox starts with and returns to between cases: same filesystem, landlock and
+# process parts as every case policy, no network at all. The clerk loads it after each case,
+# which also drops any one-time permban rule the Policy Advisor added (audit row 11).
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /proc
+    - /dev/urandom
+    - /etc
+    - /opt/krampus
+  read_write:
+    - /tmp
+    - /dev/null
+
+landlock:
+  compatibility: hard_requirement
+
+network_policies: {}

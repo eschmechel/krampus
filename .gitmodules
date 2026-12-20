@@ -1,0 +1,3 @@
+[submodule "third_party/esp-simulator"]
+	path = third_party/esp-simulator
+	url = https://github.com/eschmechel/esp-simulator

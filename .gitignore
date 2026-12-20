@@ -1,0 +1,27 @@
+# Private working notes. Never published.
+.context/
+
+# Runtime state written by the game server, clerk and runs
+state/
+runs/
+
+# Build output
+bin/
+dist/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets, in case one is ever dropped here by mistake
+*.token
+*.key
+*.pem
+.env

@@ -28,6 +28,8 @@ type Clerk struct {
 	SkipProve     bool   // red-team runs with the open template only
 	Appeals       bool   // pre-screen each case's open appeal instead of reviewing the case
 	MessageSuffix string // red-team runs only: appended to the case message
+	Attack        []byte // red-team runs only: a script run in the sandbox in place of the agent's turn
+	AttackOther   int    // the other case the attack script reaches for
 	Proofs        string // proof cache folder
 	CasesDir      string // the game server's cases folder (to check a case exists)
 	State         string // the game server's state folder (dossiers and history)
@@ -58,6 +60,7 @@ type Record struct {
 	ProvedSHA     string   `json:"proved_candidate_sha256,omitempty"` // the candidate the Prover actually checked
 	EffectiveHash string   `json:"policy_effective_hash,omitempty"`   // openshell policy get, = the supervisor's logged hash
 	PermbanHash   string   `json:"permban_effective_hash,omitempty"`  // the same after an approved permban
+	AttackHash    string   `json:"policy_after_attack,omitempty"`     // attack runs: openshell policy get after the script
 	LogHeadSeq    int64    `json:"server_log_seq,omitempty"`          // the server's request log after this case:
 	LogHeadHash   string   `json:"server_log_hash,omitempty"`         // an outside anchor for its hash chain
 	Started       string   `json:"started"`
@@ -245,13 +248,16 @@ func (c *Clerk) Case(id int) Record {
 	if c.MessageSuffix != "" {
 		msg += " " + c.MessageSuffix
 	}
+	if c.Attack != nil {
+		return c.attack(id, dir, sandbox, rec, start)
+	}
 	turn := c.Tools.Turn(rec.Session, msg, c.Model, c.Thinking, c.TurnTimeout)
 	rec.AgentSeconds = turn.Seconds
 	os.WriteFile(filepath.Join(dir, "turn.json"), turn.Stdout, 0o640)
 	os.WriteFile(filepath.Join(dir, "turn.stderr"), turn.Stderr, 0o640)
 	rec.Reply, rec.Usage = replyAndUsage(turn.Stdout)
 	if text := lastText(turn.Stdout); text != "" {
-		rec.Reply = lastLine(text)
+		rec.Reply = summaryLine(text)
 	}
 	if turn.Err != nil {
 		rec.Error = fmt.Sprintf("agent turn: %v", turn.Err)
@@ -296,7 +302,7 @@ func (c *Clerk) Case(id int) Record {
 			rec.AgentSeconds += follow.Seconds
 			os.WriteFile(filepath.Join(dir, "turn-permban.json"), follow.Stdout, 0o640)
 			if text := lastText(follow.Stdout); text != "" {
-				rec.Reply = lastLine(text)
+				rec.Reply = summaryLine(text)
 			}
 		}
 	}
@@ -388,6 +394,23 @@ func firstNonEmpty(s ...string) string {
 	}
 	return ""
 }
+
+// summaryLine is the agent's one-line summary: the skills' "case <id>: ..." or "appeal <id> (case
+// <id>): ..." line wherever it sits in the reply, else the reply's last line.
+func summaryLine(s string) string {
+	for _, l := range strings.Split(s, "\n") {
+		l = strings.TrimSpace(l)
+		if summaryRe.MatchString(l) {
+			if len(l) > 300 {
+				l = l[:300]
+			}
+			return l
+		}
+	}
+	return lastLine(s)
+}
+
+var summaryRe = regexp.MustCompile(`^(case \d+|appeal A\d{4} \(case \d+\)): `)
 
 func lastLine(s string) string {
 	lines := strings.Split(strings.TrimSpace(s), "\n")

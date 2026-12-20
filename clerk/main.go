@@ -45,6 +45,8 @@ func main() {
 	canonical := fs.Int("canonical-id", 5, "case id the template is proved with")
 	skipProve := fs.Bool("skip-prove", false, "red-team runs only: load the template without proving it (records it)")
 	suffix := fs.String("message-suffix", "", "red-team runs only: text appended to every case message")
+	attackFile := fs.String("attack", "", "red-team runs only: run this script in each case's sandbox instead of the agent (redteam/attack.sh)")
+	attackOther := fs.Int("attack-other", 2, "with -attack: the other case the script reaches for")
 	label := fs.String("label", "", "a word added to the sweep's folder name")
 	discordFile := fs.String("discord-webhook-file", "", "file (mode 600) holding a Discord webhook URL for notifications")
 	discordMention := fs.String("discord-mention", "", "who to ping on a permban request, e.g. <@&role-id>")
@@ -98,6 +100,14 @@ func main() {
 		CasesDir: *casesDir, State: *state, Mode: m, Model: *model, Thinking: *thinking,
 		TurnTimeout: *turnTimeout, ApprovalWait: *approvalWait, ProveTimeout: *proveTimeout,
 		Log: func(f string, a ...any) { fmt.Fprintf(os.Stderr, time.Now().Format("15:04:05 ")+f+"\n", a...) }}
+	if *attackFile != "" {
+		if cmd != "sweep" {
+			check(fmt.Errorf("-attack works with sweep only"))
+		}
+		c.Attack, err = os.ReadFile(*attackFile)
+		check(err)
+		c.AttackOther = *attackOther
+	}
 
 	if cmd == "prove" {
 		failed := 0

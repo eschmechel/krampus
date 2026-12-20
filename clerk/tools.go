@@ -170,6 +170,14 @@ func (t *Tools) CredentialReady(sandbox, provider string, timeout time.Duration)
 	}
 }
 
+// Exec runs a command inside a sandbox as the operator, with stdin. Red-team attack runs only:
+// the script runs as the sandbox's workload user under the loaded policy, like the agent's tools.
+func (t *Tools) Exec(sandbox string, stdin []byte, timeout time.Duration, command ...string) result {
+	args := append([]string{"--gateway", t.Gateway, "--workspace", t.Workspace, "sandbox", "exec", "-n", sandbox, "--no-tty",
+		"--timeout", strconv.Itoa(int(timeout.Seconds())), "--"}, command...)
+	return run(timeout+30*time.Second, stdin, t.Openshell, args...)
+}
+
 // SupervisorLog returns the sandbox container's output: the supervisor's OCSF JSON lines.
 func (t *Tools) SupervisorLog(sandbox string) ([]byte, string, error) {
 	r := run(30*time.Second, nil, t.Docker, "ps", "-a", "--filter", "name=-"+sandbox+"-", "--format", "{{.Names}}")

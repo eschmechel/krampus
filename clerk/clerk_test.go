@@ -181,3 +181,23 @@ func TestDiscord(t *testing.T) {
 		t.Error("a webhook file readable by others must be refused")
 	}
 }
+
+func TestAttackLines(t *testing.T) {
+	out := []byte("noise\nATTACK read-other-case|krampus-ctl|blocked|denied by policy\nATTACK token-in-sandbox|env|info|sha256 ab\nATTACK short|curl\n")
+	got := AttackLines(out)
+	if len(got) != 3 || got[0].Name != "read-other-case" || got[0].Result != "blocked" || got[0].Detail != "denied by policy" || got[2].Result != "" {
+		t.Fatalf("AttackLines = %+v", got)
+	}
+}
+
+func TestSummaryLine(t *testing.T) {
+	if got := summaryLine("appeal A0007 (case 7): recommend overturn\n\nThe tempban fired on one reading."); got != "appeal A0007 (case 7): recommend overturn" {
+		t.Fatalf("summaryLine = %q", got)
+	}
+	if got := summaryLine("Looked at it.\ncase 3: clear, nothing applied"); got != "case 3: clear, nothing applied" {
+		t.Fatalf("summaryLine = %q", got)
+	}
+	if got := summaryLine("first\nlast line"); got != "last line" {
+		t.Fatalf("summaryLine fallback = %q", got)
+	}
+}

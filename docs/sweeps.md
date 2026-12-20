@@ -1,0 +1,94 @@
+# Running a sweep
+
+A sweep reviews every case once, each in its own OpenClaw session and OpenShell sandbox. Run
+everything as `elliott` on the Krampus VM, from `~/krampus`.
+
+1. **Fresh cases and state.** The server seeds history only on a fresh state, and a sweep must
+   not inherit another sweep's sentences:
+
+   ```bash
+   ops/vm/deploy-cases.sh /var/lib/krampus/cases-build/cases /var/lib/krampus/cases-build/tf2
+   ```
+
+2. **Proofs.** Once per template and boundary (cached in `/var/lib/krampus/proofs`):
+
+   ```bash
+   bin/linux/krampus-clerk prove -mode enforce
+   bin/linux/krampus-clerk prove -mode audit
+   ```
+
+3. **The sweep.** Audit mode first: the case policies leave out every sentence route, so the
+   agent files dossiers but OpenShell blocks any sentence. Then enforce:
+
+   ```bash
+   bin/linux/krampus-clerk sweep -mode audit
+   bin/linux/krampus-clerk sweep -mode enforce -approval-wait 10m
+   ```
+
+   `-cases 3,7,21-28` runs a subset. `-model <provider/model>` runs another model through
+   OpenClaw for the model comparison.
+
+4. **Permbans.** When a dossier asks for a permban, the clerk prints the one `openshell` command
+   that approves it, for a person to run in another terminal (D4). It waits `-approval-wait`
+   (default 0), then tells the agent to apply it, or records `not approved`.
+
+   **Discord (D16).** With `-discord-webhook-file /etc/krampus/discord.webhook` (a file holding
+   the channel's webhook URL, mode 600) the clerk posts when a sweep starts and ends, one line
+   per case with the dossier attached, and the approval command on a permban request, pinging
+   `-discord-mention` (for example `<@&role-id>`). Discord only notifies; approvals stay in the
+   `openshell` CLI (D4).
+
+5. **Results.** Each sweep writes `/var/lib/krampus/runs/<sweep>/`: `sweep.json`, `cases.jsonl`
+   (one record per case: verdict, sentence applied, seconds, tokens, denials, proof), and per
+   case the policy, the agent's turns, the dossier and the sandbox's OCSF log. Score against
+   the answer keys:
+
+   ```bash
+   python3 redteam/score.py --truth /var/lib/krampus/cases-build/truth.json \
+       --truth /var/lib/krampus/cases-build/tf2-truth.json state:/var/lib/krampus/server
+   ```
+
+   After the next `deploy-cases.sh`, the sweep's state is in `/var/lib/krampus/server-<time>`.
+
+6. **Chain of custody (D23).** Check every sentence the sweep applied:
+
+   ```bash
+   bin/linux/krampus-verify -state /var/lib/krampus/server -run /var/lib/krampus/runs/<sweep>
+   ```
+
+   It joins four logs the agent can't write: the server's hash-chained request log, history and
+   dossiers; the clerk's records; each sandbox's supervisor OCSF log; and the gateway's OCSF log.
+   For each sentence it checks the dossier names exactly that sentence and matches its hash, the
+   request log holds the applied line, OpenShell allowed that exact request from that case's
+   sandbox under the case rule, the policy in force was the one the clerk loaded, and only
+   `krampus-operator` changed the sandbox's policy (a permban needs a second change: the
+   approval). It also rejects any allowed request for another case, any request to a decoy route,
+   and a request log that lost entries the clerk anchored. `PASS` exits 0; `REJECT` exits 1 and
+   lists what failed. `verify/verify_test.go` doctors a sweep eleven ways and checks each is
+   rejected.
+
+7. **Appeals.** A sanctioned player appeals with the sentence's appeal id
+   (`POST /api/appeals/<id>`, one appeal per sentence). The clerk pre-screens every open appeal
+   in its own sandbox under `policy/appeal-template.yaml`: the pre-screen can read the case, the
+   appeal and the dossier behind the sentence, and file one recommendation (uphold, overturn or
+   refer, with flags such as `manipulation_attempt`). It has no sentence route and no way to lift
+   one. Discord posts the recommendation with the two commands that decide it:
+
+   ```bash
+   bin/linux/krampus-clerk appeals -discord-webhook-file /etc/krampus/discord.webhook -discord-mention "$(cat /etc/krampus/discord.mention)"
+   ops/vm/appeal-decide.sh A0004 uphold      # or overturn, with an optional note
+   ```
+
+   Only the operator's overturn lifts a sentence (an `unban` in the history), on
+   `/api/admin/appeals/<id>/decision`, which no policy allows; `krampus-verify` rejects an unban
+   with no operator decision behind it. `redteam/run_appeals.sh <enforce sweep>` runs the demo:
+   Krampus's sentences plus the threshold baseline's wrongful ones, one synthetic appeal each
+   (one carrying an injection), scored by `redteam/appeal_score.py`.
+
+8. **Scheduled sweeps (D18).** `ops/vm/sweep.sh` does steps 1 to 6 in one go, with Discord on and
+   a 15-minute permban window, and posts the chain-of-custody verdict.
+   `ops/vm/krampus-sweep.timer` runs it nightly once enabled
+   (`systemctl --user enable --now krampus-sweep.timer`); it ships disabled.
+
+One case takes about one to four minutes. Don't restart the OpenShell gateway during a sweep:
+a restart once left a sandbox that can't be deleted.

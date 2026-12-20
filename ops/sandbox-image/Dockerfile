@@ -7,8 +7,12 @@ ARG BASE=nvcr.io/nvidia/base/ubuntu:24.04
 FROM ${BASE}
 
 USER root
+# python3: OpenClaw's file tools for an OpenShell sandbox (read, write, edit) run a small Python
+# helper inside it, and its custom-image contract asks for python3 (docs/gateway/openshell.md).
+# Without it every read fails with "python3: not found" and the agent has to fall back to exec.
+# The case policy still lets only krampus-ctl reach the network.
 RUN apt-get update \
-    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl jq \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl jq python3 \
     && rm -rf /var/lib/apt/lists/*
 COPY bin/krampus-ctl /opt/krampus/bin/krampus-ctl
 RUN chown -R root:root /opt/krampus && chmod 0755 /opt/krampus /opt/krampus/bin /opt/krampus/bin/krampus-ctl

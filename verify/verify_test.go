@@ -566,7 +566,12 @@ func TestApprovedRelatedLookupPasses(t *testing.T) {
 		"http_request": map[string]any{"http_method": "GET", "url": map[string]any{"path": "/api/related/5"}}})
 	gen3 := ocsf(map[string]any{"time": ms(-40 * time.Second), "unmapped": map[string]any{"policy_hash": accessHash, "active_generation": 3}})
 	write(t, filepath.Join(s.run, "case-5", supLog), b+gen3+"\n"+related+"\n")
-	approve := strings.Replace(gatewayUpdateLine(ms(-41*time.Second), operator, "Admin", accessHash), `"UpdateConfig"`, `"ApproveDraftChunk"`, 1)
+	// As on the VM: the gateway's hash is the stored policy's, not the one the sandbox reports.
+	approval := func(at time.Duration, actor, actorType, chunk string) string {
+		l := strings.Replace(gatewayUpdateLine(ms(at), actor, actorType, strings.Repeat("9", 64)), `"UpdateConfig"`, `"ApproveDraftChunk"`, 1)
+		return strings.Replace(l, `"resources":[`, `"resources":[{"type":"draft_chunk","name":"`+chunk+`"},`, 1)
+	}
+	approve := approval(-41*time.Second, operator, "Admin", "chunk-1")
 
 	// Without the approval in the gateway log, and without the clerk's record of it: fails.
 	if rep := s.verify(t); rep.Failures == 0 {
@@ -576,7 +581,7 @@ func TestApprovedRelatedLookupPasses(t *testing.T) {
 	if rep := s.verify(t); rep.Failures == 0 {
 		t.Fatal("an approval the clerk didn't record must fail")
 	}
-	edit(t, filepath.Join(s.run, "cases.jsonl"), `"server_log_seq":`, `"access_effective_hash":"`+accessHash+`","server_log_seq":`)
+	edit(t, filepath.Join(s.run, "cases.jsonl"), `"server_log_seq":`, `"access_effective_hash":"`+accessHash+`","access":{"chunk":"chunk-1","decision":"approved"},"server_log_seq":`)
 	if rep := s.verify(t); rep.Failures != 0 {
 		t.Fatalf("an approved lookup must pass: %v", failed(rep))
 	}
@@ -585,9 +590,14 @@ func TestApprovedRelatedLookupPasses(t *testing.T) {
 	if !strings.Contains(g, approve) {
 		t.Fatal("test setup: approval line not found")
 	}
-	byAgent := strings.Replace(gatewayUpdateLine(ms(-41*time.Second), "krampus-agent", "User", accessHash), `"UpdateConfig"`, `"ApproveDraftChunk"`, 1)
-	write(t, s.gateway, strings.Replace(g, approve, byAgent, 1))
-	if rep := s.verify(t); rep.Failures == 0 {
-		t.Fatal("an approval by the agent's certificate must fail")
+	for name, line := range map[string]string{
+		"the agent's certificate":      approval(-41*time.Second, "krampus-agent", "User", "chunk-1"),
+		"another proposal":             approval(-41*time.Second, operator, "Admin", "chunk-2"),
+		"after the policy was running": approval(-30*time.Second, operator, "Admin", "chunk-1"),
+	} {
+		write(t, s.gateway, strings.Replace(g, approve, line, 1))
+		if rep := s.verify(t); rep.Failures == 0 {
+			t.Errorf("an approval by or for %s must fail", name)
+		}
 	}
 }

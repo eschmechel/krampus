@@ -16,12 +16,12 @@ cd "$(dirname "$0")/.."
 cases=${1:-10}
 shift || true
 out=$(mktemp); trap 'rm -f "$out"' EXIT
-ops/vm/sweep.sh -label demo ${MODEL:+-model "$MODEL"} -cases "$cases" "$@" 2>&1 | grep -v 'within the boundary' | tee "$out"
+ops/vm/sweep.sh -label demo ${MODEL:+-model "$MODEL"} -cases "$cases" "$@" 2>&1 | grep --line-buffered -v 'within the boundary' | tee "$out"
 name=$(sed -n 's/.* sweep \([^ ]*\) done:.*/\1/p' "$out" | tail -1)
 run=/var/lib/krampus/runs/$name
 [ -n "$name" ] && [ -d "$run" ] || { echo "no finished run found" >&2; exit 1; }
 echo
 echo "What OpenShell did, per case:"
-jq -r '"  case \(.case): \(.verdict // "no verdict") \(.duration // ""); \(.allowed) requests allowed, \(.blocked // [] | length) blocked\(if .access then "; asked for related accounts: " + .access.decision else "" end)"' "$run/cases.jsonl"
+jq -r '"  case \(.case): \(.verdict // "no verdict")\(if .duration then " " + .duration else "" end); \(.allowed) requests allowed, \(.blocked // [] | length) blocked\(if .access then "; asked for related accounts: " + .access.decision else "" end)"' "$run/cases.jsonl"
 echo "Chain-of-custody page: $run/chain-of-custody.html"
 grep -q '^PASS' "$out"

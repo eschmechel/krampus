@@ -79,17 +79,21 @@ func (r *Report) add(c int, check string, ok bool, f string, a ...any) {
 
 // clerkRecord is the part of a krampus-clerk case record the verifier uses.
 type clerkRecord struct {
-	Case          int     `json:"case"`
-	Mode          string  `json:"mode"`
-	Sandbox       string  `json:"sandbox"`
-	PolicySHA     string  `json:"policy_sha256"`
-	Model         string  `json:"model"`
-	ProofVia      string  `json:"proof_via"`
-	ProvedSHA     string  `json:"proved_candidate_sha256"`
-	PolicyHash    string  `json:"policy_hash"`
-	EffectiveHash string  `json:"policy_effective_hash"`
-	PermbanHash   string  `json:"permban_effective_hash"`
-	AccessHash    string  `json:"access_effective_hash"` // the case policy plus the related-accounts lookup, once the operator approved it
+	Case          int    `json:"case"`
+	Mode          string `json:"mode"`
+	Sandbox       string `json:"sandbox"`
+	PolicySHA     string `json:"policy_sha256"`
+	Model         string `json:"model"`
+	ProofVia      string `json:"proof_via"`
+	ProvedSHA     string `json:"proved_candidate_sha256"`
+	PolicyHash    string `json:"policy_hash"`
+	EffectiveHash string `json:"policy_effective_hash"`
+	PermbanHash   string `json:"permban_effective_hash"`
+	AccessHash    string `json:"access_effective_hash"` // the case policy plus the related-accounts lookup, once the operator approved it
+	Access        *struct {
+		Chunk    string `json:"chunk"`
+		Decision string `json:"decision"`
+	} `json:"access"`
 	ClosedHash    string  `json:"policy_closed_hash"`
 	Permban       string  `json:"permban"`
 	Started       string  `json:"started"`
@@ -141,6 +145,7 @@ type gatewayUpdate struct {
 	Op         string
 	PolicyHash string // empty for a settings change
 	Setting    string
+	Chunk      string // the proposal an approval was for
 	OK         bool
 }
 
@@ -576,7 +581,11 @@ func Verify(in Inputs) (*Report, error) {
 			}
 		}
 		if r.AccessHash != "" {
-			ok := len(approvals) == 1 && approvals[0].Actor == in.Operator && approvals[0].PolicyHash == r.AccessHash
+			// The gateway logs the stored policy's hash, the sandbox the hash of what it runs (with the
+			// provider's entry), so the two can't be compared. The proposal's id ties the approval to
+			// the request the clerk offered, and the sandbox must first run the recorded policy then.
+			ok := len(approvals) == 1 && approvals[0].Actor == in.Operator && r.Access != nil && r.Access.Chunk != "" &&
+				approvals[0].Chunk == r.Access.Chunk && s.firstRan(r.AccessHash, approvals[0].Time)
 			rep.add(id, "access approval", ok, "%s approved the related-accounts lookup on %s, giving policy %s (%d approvals on this sandbox)",
 				in.Operator, r.Sandbox, short(r.AccessHash), len(approvals))
 		} else if len(approvals) > 0 {
@@ -661,6 +670,18 @@ func (s *supervisorLog) policyAt(t time.Time) configEvent {
 		}
 	}
 	return c
+}
+
+// firstRan says whether the sandbox first ran the policy with this hash when it was approved: at
+// most a second before the gateway's log line, which can trail the load, and 30 s after it.
+func (s *supervisorLog) firstRan(hash string, approved time.Time) bool {
+	for _, c := range s.configs {
+		if c.Hash == hash {
+			d := c.Time.Sub(approved)
+			return d >= -time.Second && d <= 30*time.Second
+		}
+	}
+	return false
 }
 
 // readSupervisor reads a case's saved supervisor log. It must be that sandbox's own (the
@@ -762,7 +783,7 @@ func readGateway(path string, want map[string]bool, global bool) (map[string][]g
 		if i < 0 || json.Unmarshal(line[i:], &ev) != nil || !policyOps[ev.API.Operation] {
 			continue
 		}
-		var sandbox, hash, setting string
+		var sandbox, hash, setting, chunk string
 		for _, r := range ev.Resources {
 			switch r.Type {
 			case "sandbox":
@@ -771,11 +792,13 @@ func readGateway(path string, want map[string]bool, global bool) (map[string][]g
 				hash = r.UID
 			case "setting":
 				setting = r.Name
+			case "draft_chunk":
+				chunk = r.Name
 			}
 		}
 		if want[sandbox] || (global && sandbox == "") {
 			out[sandbox] = append(out[sandbox], gatewayUpdate{Time: time.UnixMilli(ev.Time).UTC(), Actor: ev.Actor.User.UID,
-				ActorType: ev.Actor.User.Type, Op: ev.API.Operation, PolicyHash: hash, Setting: setting, OK: ev.Status == "Success"})
+				ActorType: ev.Actor.User.Type, Op: ev.API.Operation, PolicyHash: hash, Setting: setting, Chunk: chunk, OK: ev.Status == "Success"})
 		}
 	}
 	for k := range out {

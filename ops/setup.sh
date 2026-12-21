@@ -119,7 +119,8 @@ phase_configure() {
   openshell --version | grep -qF "$OPENSHELL_VERSION" || die "OpenShell $OPENSHELL_VERSION is not installed: run 'packages'"
   local r op=(openshell --gateway krampus-op) G=$HOME/.config/openshell/gateways f
   r=$(mktemp -d)
-  trap 'rm -rf "$r"' EXIT
+  # shellcheck disable=SC2064 # expand now: r is local, and gone when the trap runs
+  trap "rm -rf '$r'" EXIT
   export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
   render "$r"
 

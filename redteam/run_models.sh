@@ -1,7 +1,7 @@
 #!/bin/bash
 # One audit sweep per model, each on a fresh game-server state, for the model comparison:
 #
-#   redteam/run_models.sh haiku=aperture-anthropic/claude-haiku-5-5 deepseek=default
+#   redteam/run_models.sh haiku=aperture-anthropic/anthropic/claude-haiku-5-5 deepseek=default
 #
 # "default" uses OpenClaw's default model. Each sweep's folder gets a state/ copy; score them
 # with redteam/score.py (run:<folder> sources). Runs as elliott on the Krampus VM, from

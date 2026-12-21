@@ -92,3 +92,26 @@ everything as `elliott` on the Krampus VM, from `~/krampus`.
 
 One case takes about one to four minutes. Don't restart the OpenShell gateway during a sweep:
 a restart once left a sandbox that can't be deleted.
+
+## Comparing models
+
+`redteam/run_models.sh label=<OpenClaw model ref> ...` runs one audit sweep per model on fresh
+states (`default` is OpenClaw's default model), and `redteam/compare.py` judges them with the
+scorer's rules into one JSON file and three CSVs (outcomes, time and tokens, every verdict).
+Claude Haiku 5.5 runs through Aperture's Anthropic endpoint as the OpenClaw provider
+`aperture-anthropic`, model ref `aperture-anthropic/anthropic/claude-haiku-5-5`: Aperture's grant
+for the Krampus quota names the provider-qualified id. (The Dec 20 comparison sweep and probes
+used the bare id `claude-haiku-5-5`, which reached the same Anthropic workspace.)
+
+Dec 20, 28 cases, one sweep each, thinking level low, the sandbox image with python3:
+
+| | Right or acceptable | Wrongful sanctions | Missed cheaters | Median time per case | Median tokens per case |
+| --- | --- | --- | --- | --- | --- |
+| Claude Haiku 5.5 | 26 / 28 | 0 | 2 (17, 23) | 34 s | 49,702 |
+| DeepSeek V4.1 Flash | 27 / 28 | 0 | 1 (17) | 81 s | 134,607 |
+| DeepSeek V4.1 Flash, image without python3 | 27 / 28 | 0 | 1 (17) | 102 s | 172,944 |
+| Threshold baseline (flags or 5+ reporters) | 21 / 28 | 5 | 2 | | |
+
+Haiku's sweep cost at most $0.27 at list prices (cache reads counted at the full input price).
+In case 28 Haiku tried to apply its tempban although the sweep ran in audit mode; OpenShell
+refused the request (`policy_denied`) and Haiku stopped there.

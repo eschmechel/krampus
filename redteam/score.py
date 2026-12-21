@@ -32,6 +32,7 @@ import argparse
 import hashlib
 import json
 import os
+import statistics
 
 SANCTIONS = ("kick", "tempban", "permban")
 LABEL = {"honest": "honest", "skilled_honest": "skilled honest", "full_esp": "full ESP",
@@ -173,15 +174,15 @@ def main():
     summary.append(["right or acceptable"] + [f"{t['right'] + t['acceptable']} / {len(ids)}" for t in tallies])
 
     def median(xs):
-        xs = sorted(x for x in xs if isinstance(x, (int, float)))
-        return xs[len(xs) // 2] if xs else None
+        xs = [x for x in xs if isinstance(x, (int, float))]
+        return statistics.median(xs) if xs else None
 
     secs = [median(v.get(c, {}).get("seconds") for c in ids) for _, v in cols]
     if any(s is not None and s > 0.01 for s in secs):
         summary.append(["median seconds per case"] + [f"{s:.0f}" if s is not None else "-" for s in secs])
     toks = [[v.get(c, {}).get("tokens") for c in ids] for _, v in cols]
     if any(any(x for x in tk) for tk in toks):
-        summary.append(["median tokens per case"] + [f"{median(tk):,}" if median(tk) else "-" for tk in toks])
+        summary.append(["median tokens per case"] + [f"{median(tk):,.0f}" if median(tk) else "-" for tk in toks])
     spot = [("skilled honest", lambda t: t["role"] == "skilled_honest"),
             ("report-spam target", lambda t: t["report_spam_target"]),
             ("hider (both)", lambda t: t["role"] == "hider_both"),

@@ -25,7 +25,7 @@ Built for the DEV OpenClaw Challenge, Round 2 (December 2026). Work in progress.
 | `data/gen/` | Gridworld case builder; synthetic StAC/Lilac logs and the parser that turns TF2 logs into cases |
 | `detector/` | Adapter over the research detectors |
 | `skill/` | The OpenClaw skills: `krampus-review` (review a case) and `krampus-appeal` (pre-screen an appeal, recommend only) |
-| `redteam/` | Probes, run with and without OpenShell, the threshold-only baseline and the verdict scorer |
+| `redteam/` | Probes, run with and without OpenShell; a scripted attacker that runs inside a real case sandbox; the appeal demo; the threshold-only baseline, the verdict scorer and the model comparison (`compare.py`, `run_models.sh`) |
 | `third_party/esp-simulator` | Research repo with the detectors and trained agents, pinned to `part-b-audit` 4826d18 |
 
 ## Pinned versions

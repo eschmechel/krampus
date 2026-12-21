@@ -1,0 +1,838 @@
+==> games: the maps this player was in, from the game log (added by the parser) <==
+game 1: pl_upward, from 2026-12-18 19:00 to 19:32
+game 2: cp_process_final, from 2026-12-18 19:32 to 20:03
+game 3: koth_viaduct, from 2026-12-18 20:03 to 20:28
+game 4: pl_badwater, from 2026-12-18 20:28 to 21:02
+game 5: ctf_2fort, from 2026-12-18 21:02 to 21:33
+
+==> addons/sourcemod/logs/stac/ (entries for STEAM_0:0:2123544195) <==
+<19:45:07> 
+
+----------
+
+[StAC] Aimsnap detection of 12.47° on chestnut.
+Detections so far: 1.
+<19:45:07> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<19:45:07> 
+Network:
+ 57.80 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 232.32 kbps rate
+ 66.00 pps rate
+<19:45:07> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:45:07> 
+Angles:
+ angles0: x -8.564690 y -173.694525
+ angles1: x -9.010821 y -173.250844
+ angles2: x -8.976607 y 174.312455
+ angles3: x -9.436037 y 173.792786
+ angles4: x -9.204878 y 174.110208
+<19:45:07> 
+Client eye positions:
+ eyepos 0: x -172.571 y -1965.353 z 297.796
+ eyepos 1: x -176.040 y -1966.982 z 297.796
+<19:45:07> 
+Previous cmdnums:
+0 238598
+1 238597
+2 238596
+3 238595
+4 238594
+<19:45:07> 
+Previous tickcounts:
+0 187598
+1 187597
+2 187596
+3 187595
+4 187594
+<19:45:07> 
+Current server tick:
+187601
+<19:45:07> 
+Mouse Movement (sens weighted):
+ abs(x): 256
+ abs(y): 23
+Mouse Movement (unweighted):
+ x: 86
+ y: 7
+Client Sens:
+ 2.969725
+<19:45:07> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 8
+1 9
+2 8
+3 8
+4 0
+<19:45:07> 
+Angle deltas:
+0 0.157431
+1 12.469282
+2 0.413926
+3 0.206652
+
+<19:45:22> 
+
+----------
+
+[StAC] Aimsnap detection of 15.55° on chestnut.
+Detections so far: 2.
+<19:45:22> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<19:45:22> 
+Network:
+ 53.33 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 210.86 kbps rate
+ 66.00 pps rate
+<19:45:22> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:45:22> 
+Angles:
+ angles0: x -3.918932 y 12.759224
+ angles1: x -4.288184 y 13.282320
+ angles2: x -4.383853 y -2.528406
+ angles3: x -4.071470 y -2.188379
+ angles4: x -3.449477 y -2.742245
+<19:45:22> 
+Client eye positions:
+ eyepos 0: x -1649.718 y 1533.003 z 384.914
+ eyepos 1: x -1652.059 y 1536.424 z 384.914
+<19:45:22> 
+Previous cmdnums:
+0 239635
+1 239634
+2 239633
+3 239632
+4 239631
+<19:45:22> 
+Previous tickcounts:
+0 188635
+1 188634
+2 188633
+3 188632
+4 188631
+<19:45:22> 
+Current server tick:
+188637
+<19:45:22> 
+Mouse Movement (sens weighted):
+ abs(x): 662
+ abs(y): 200
+Mouse Movement (unweighted):
+ x: -222
+ y: 67
+Client Sens:
+ 2.969725
+<19:45:22> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 0
+1 1
+2 1
+3 0
+4 0
+<19:45:22> 
+Angle deltas:
+0 0.145433
+1 15.554408
+2 0.175326
+3 0.135573
+
+<20:07:13> 
+
+----------
+
+[StAC] Aimsnap detection of 14.92° on chestnut.
+Detections so far: 1.
+<20:07:13> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<20:07:13> 
+Network:
+ 48.89 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 212.13 kbps rate
+ 66.00 pps rate
+<20:07:13> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:07:13> 
+Angles:
+ angles0: x 1.719879 y -89.619905
+ angles1: x 1.612958 y -89.347139
+ angles2: x 1.564621 y -104.941860
+ angles3: x 1.668370 y -104.720781
+ angles4: x 1.787403 y -104.628829
+<20:07:13> 
+Client eye positions:
+ eyepos 0: x 2027.291 y -909.379 z -111.872
+ eyepos 1: x 2028.389 y -912.087 z -111.872
+<20:07:13> 
+Previous cmdnums:
+0 326115
+1 326114
+2 326113
+3 326112
+4 326111
+<20:07:13> 
+Previous tickcounts:
+0 275115
+1 275114
+2 275113
+3 275112
+4 275111
+<20:07:13> 
+Current server tick:
+275117
+<20:07:13> 
+Mouse Movement (sens weighted):
+ abs(x): 314
+ abs(y): 64
+Mouse Movement (unweighted):
+ x: -105
+ y: -21
+Client Sens:
+ 2.969725
+<20:07:13> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 0
+1 1
+2 1
+3 0
+4 0
+<20:07:13> 
+Angle deltas:
+0 0.206566
+1 14.916006
+2 0.020618
+3 0.010895
+
+<20:09:40> 
+
+----------
+
+[StAC] Aimsnap detection of 14.68° on chestnut.
+Detections so far: 2.
+<20:09:40> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<20:09:40> 
+Network:
+ 58.42 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 180.02 kbps rate
+ 66.00 pps rate
+<20:09:40> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:09:40> 
+Angles:
+ angles0: x -0.499708 y -169.410566
+ angles1: x -0.068143 y -169.420990
+ angles2: x -0.771903 y 175.503167
+ angles3: x -0.687456 y 175.970257
+ angles4: x 0.169626 y 175.900195
+<20:09:40> 
+Client eye positions:
+ eyepos 0: x -1808.330 y 2169.302 z 60.701
+ eyepos 1: x -1810.111 y 2165.308 z 60.701
+<20:09:40> 
+Previous cmdnums:
+0 335850
+1 335849
+2 335848
+3 335847
+4 335846
+<20:09:40> 
+Previous tickcounts:
+0 284850
+1 284849
+2 284848
+3 284847
+4 284846
+<20:09:40> 
+Current server tick:
+284852
+<20:09:40> 
+Mouse Movement (sens weighted):
+ abs(x): 423
+ abs(y): 71
+Mouse Movement (unweighted):
+ x: -142
+ y: 23
+Client Sens:
+ 2.969725
+<20:09:40> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 8
+1 9
+2 8
+3 8
+4 0
+<20:09:40> 
+Angle deltas:
+0 0.403279
+1 14.678403
+2 0.211427
+3 0.234631
+
+<20:11:38> 
+
+----------
+
+[StAC] Possible triggerbot detection on chestnut.
+Detections so far: 1. Type: +attack1
+<20:11:38> Weapon used: tf_weapon_sniperrifle
+<20:11:38> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<20:11:38> 
+Network:
+ 54.54 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 222.93 kbps rate
+ 66.00 pps rate
+<20:11:38> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:12:01> 
+
+----------
+
+[StAC] Aimsnap detection of 15.83° on chestnut.
+Detections so far: 3.
+<20:12:01> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<20:12:01> 
+Network:
+ 58.97 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 232.04 kbps rate
+ 66.00 pps rate
+<20:12:01> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:12:01> 
+Angles:
+ angles0: x 6.673082 y 131.433812
+ angles1: x 6.546052 y 131.226329
+ angles2: x 7.001923 y 115.985725
+ angles3: x 5.869748 y 115.772052
+ angles4: x 5.830290 y 115.833575
+<20:12:01> 
+Client eye positions:
+ eyepos 0: x -2607.236 y -2665.388 z 287.078
+ eyepos 1: x -2604.326 y -2664.556 z 287.078
+<20:12:01> 
+Previous cmdnums:
+0 345127
+1 345126
+2 345125
+3 345124
+4 345123
+<20:12:01> 
+Previous tickcounts:
+0 294127
+1 294126
+2 294125
+3 294124
+4 294123
+<20:12:01> 
+Current server tick:
+294128
+<20:12:01> 
+Mouse Movement (sens weighted):
+ abs(x): 481
+ abs(y): 51
+Mouse Movement (unweighted):
+ x: -161
+ y: 17
+Client Sens:
+ 2.969725
+<20:12:01> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 1
+1 1
+2 0
+3 0
+4 0
+<20:12:01> 
+Angle deltas:
+0 0.266436
+1 15.834505
+2 0.414752
+3 0.008886
+
+<20:13:03> 
+
+----------
+
+[StAC] Aimsnap detection of 13.14° on chestnut.
+Detections so far: 4.
+<20:13:03> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<20:13:03> 
+Network:
+ 52.91 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 223.27 kbps rate
+ 66.00 pps rate
+<20:13:03> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:13:03> 
+Angles:
+ angles0: x -6.874192 y -163.704578
+ angles1: x -6.814315 y -163.439424
+ angles2: x -7.039315 y -176.843707
+ angles3: x -6.873338 y -176.561610
+ angles4: x -7.509734 y -176.657910
+<20:13:03> 
+Client eye positions:
+ eyepos 0: x -1075.112 y 1683.550 z -137.443
+ eyepos 1: x -1074.718 y 1683.412 z -137.443
+<20:13:03> 
+Previous cmdnums:
+0 349235
+1 349234
+2 349233
+3 349232
+4 349231
+<20:13:03> 
+Previous tickcounts:
+0 298235
+1 298234
+2 298233
+3 298232
+4 298231
+<20:13:03> 
+Current server tick:
+298237
+<20:13:03> 
+Mouse Movement (sens weighted):
+ abs(x): 322
+ abs(y): 48
+Mouse Movement (unweighted):
+ x: -108
+ y: 16
+Client Sens:
+ 2.969725
+<20:13:03> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 1
+1 1
+2 0
+3 0
+4 0
+<20:13:03> 
+Angle deltas:
+0 0.059403
+1 13.137890
+2 0.002569
+3 0.129505
+
+<20:19:20> 
+
+----------
+
+[StAC] Possible triggerbot detection on chestnut.
+Detections so far: 2. Type: +attack1
+<20:19:20> Weapon used: tf_weapon_sniperrifle
+<20:19:20> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<20:19:20> 
+Network:
+ 46.97 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 224.13 kbps rate
+ 66.00 pps rate
+<20:19:20> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:20:10> 
+
+----------
+
+[StAC] Possible triggerbot detection on chestnut.
+Detections so far: 3. Type: +attack1
+<20:20:10> Weapon used: tf_weapon_sniperrifle
+<20:20:10> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<20:20:10> 
+Network:
+ 56.92 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 198.49 kbps rate
+ 66.00 pps rate
+<20:20:10> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:20:45> 
+
+----------
+
+[StAC] Aimsnap detection of 11.56° on chestnut.
+Detections so far: 5.
+<20:20:45> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<20:20:45> 
+Network:
+ 56.13 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 207.30 kbps rate
+ 66.00 pps rate
+<20:20:45> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:20:45> 
+Angles:
+ angles0: x 6.945432 y 26.158348
+ angles1: x 6.289683 y 25.818793
+ angles2: x 6.718636 y 14.395984
+ angles3: x 5.863345 y 14.124537
+ angles4: x 6.034263 y 14.041547
+<20:20:45> 
+Client eye positions:
+ eyepos 0: x -2724.172 y 665.220 z 482.288
+ eyepos 1: x -2723.811 y 668.750 z 482.288
+<20:20:45> 
+Previous cmdnums:
+0 379734
+1 379733
+2 379732
+3 379731
+4 379730
+<20:20:45> 
+Previous tickcounts:
+0 328734
+1 328733
+2 328732
+3 328731
+4 328730
+<20:20:45> 
+Current server tick:
+328736
+<20:20:45> 
+Mouse Movement (sens weighted):
+ abs(x): 378
+ abs(y): 25
+Mouse Movement (unweighted):
+ x: 127
+ y: -8
+Client Sens:
+ 2.969725
+<20:20:45> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 8
+1 9
+2 8
+3 8
+4 0
+<20:20:45> 
+Angle deltas:
+0 0.143011
+1 11.562491
+2 0.241289
+3 0.258097
+
+<20:20:45> Demo file: auto-20261218-2003-koth_viaduct.dem. Demo tick: 70334
+<21:15:51> 
+
+----------
+
+[StAC] Aimsnap detection of 12.49° on chestnut.
+Detections so far: 1.
+<21:15:51> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<21:15:51> 
+Network:
+ 53.37 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 185.05 kbps rate
+ 66.00 pps rate
+<21:15:51> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:15:51> 
+Angles:
+ angles0: x -7.776384 y 141.871955
+ angles1: x -7.704917 y 141.411843
+ angles2: x -7.365891 y 128.995983
+ angles3: x -7.714492 y 129.447247
+ angles4: x -7.028365 y 128.996792
+<21:15:51> 
+Client eye positions:
+ eyepos 0: x 127.476 y -1724.663 z 557.316
+ eyepos 1: x 127.714 y -1727.284 z 557.316
+<21:15:51> 
+Previous cmdnums:
+0 597889
+1 597888
+2 597887
+3 597886
+4 597885
+<21:15:51> 
+Previous tickcounts:
+0 546889
+1 546888
+2 546887
+3 546886
+4 546885
+<21:15:51> 
+Current server tick:
+546890
+<21:15:51> 
+Mouse Movement (sens weighted):
+ abs(x): 462
+ abs(y): 81
+Mouse Movement (unweighted):
+ x: -155
+ y: 27
+Client Sens:
+ 2.969725
+<21:15:51> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 8
+1 9
+2 8
+3 8
+4 0
+<21:15:51> 
+Angle deltas:
+0 0.449331
+1 12.490769
+2 0.251913
+3 0.410142
+
+<21:21:23> 
+
+----------
+
+[StAC] Aimsnap detection of 13.32° on chestnut.
+Detections so far: 2.
+<21:21:23> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<21:21:23> 
+Network:
+ 45.79 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 209.82 kbps rate
+ 66.00 pps rate
+<21:21:23> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:21:23> 
+Angles:
+ angles0: x 7.236855 y 54.297470
+ angles1: x 6.547116 y 54.300408
+ angles2: x 6.841626 y 40.578048
+ angles3: x 6.683721 y 40.447642
+ angles4: x 6.665156 y 40.686655
+<21:21:23> 
+Client eye positions:
+ eyepos 0: x 1105.328 y -2369.615 z -59.395
+ eyepos 1: x 1101.755 y -2372.810 z -59.395
+<21:21:23> 
+Previous cmdnums:
+0 619821
+1 619820
+2 619819
+3 619818
+4 619817
+<21:21:23> 
+Previous tickcounts:
+0 568821
+1 568820
+2 568819
+3 568818
+4 568817
+<21:21:23> 
+Current server tick:
+568823
+<21:21:23> 
+Mouse Movement (sens weighted):
+ abs(x): 571
+ abs(y): 55
+Mouse Movement (unweighted):
+ x: 192
+ y: -18
+Client Sens:
+ 2.969725
+<21:21:23> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 1
+1 1
+2 0
+3 0
+4 0
+<21:21:23> 
+Angle deltas:
+0 0.191637
+1 13.321918
+2 0.076659
+3 0.209366
+
+<21:29:35> 
+
+----------
+
+[StAC] Aimsnap detection of 12.11° on chestnut.
+Detections so far: 3.
+<21:29:35> 
+ Player: chestnut<4><[U:1:4247088390]><>
+ StAC cached SteamID: STEAM_0:0:2123544195
+<21:29:35> 
+Network:
+ 46.55 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 188.25 kbps rate
+ 66.00 pps rate
+<21:29:35> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:29:35> 
+Angles:
+ angles0: x -3.784643 y 113.850009
+ angles1: x -3.778569 y 113.887465
+ angles2: x -3.437945 y 101.857368
+ angles3: x -4.210419 y 101.709624
+ angles4: x -3.165781 y 102.277075
+<21:29:35> 
+Client eye positions:
+ eyepos 0: x -2888.352 y -1655.286 z -136.428
+ eyepos 1: x -2890.184 y -1655.836 z -136.428
+<21:29:35> 
+Previous cmdnums:
+0 652283
+1 652282
+2 652281
+3 652280
+4 652279
+<21:29:35> 
+Previous tickcounts:
+0 601283
+1 601282
+2 601281
+3 601280
+4 601279
+<21:29:35> 
+Current server tick:
+601285
+<21:29:35> 
+Mouse Movement (sens weighted):
+ abs(x): 265
+ abs(y): 89
+Mouse Movement (unweighted):
+ x: 89
+ y: -29
+Client Sens:
+ 2.969725
+<21:29:35> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 0
+1 1
+2 1
+3 0
+4 0
+<21:29:35> 
+Angle deltas:
+0 0.091614
+1 12.109215
+2 0.198062
+3 0.380077
+
+
+==> addons/sourcemod/logs/lilac.log (lines for STEAM_0:0:2123544195) <==
+2026/12/18 20:10:10 [Version 1.7.4] {Name: "chestnut" | SteamID: STEAM_0:0:2123544195 | IP: 198.51.100.22} is suspected of using an aimbot (Detection: 2 | Delta: 15 | TotalDelta: 20 | Detected: Aim-Snap).
+	Pos={-2604,1439,207}, Angles={-9.81688,-23.33765,0.00000}, Map="koth_viaduct", Team={3}, Weapon="tf_weapon_sniperrifle", Latency={Inc:0.025210,Out:0.026329}, Loss={Inc:0.000000,Out:0.000000}, Choke={Inc:0.000000,Out:0.000000}, ConnectionTime={4154.756690 seconds}, GameTime={430.715831 seconds}

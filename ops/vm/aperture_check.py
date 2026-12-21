@@ -15,7 +15,7 @@ import sys
 import urllib.error
 import urllib.request
 
-BASE = os.environ.get("APERTURE", "http://aperature.tailefc83d.ts.net/v1")
+BASE = os.environ.get("APERTURE", "http://localhost/v1")
 MODEL = os.environ.get("KRAMPUS_MODEL", "deepseek-v4.1-flash")
 OUTSIDE = os.environ.get("OUTSIDE_MODEL", "claude-haiku-5-5")
 

@@ -1,0 +1,96 @@
+{
+ "id": 28,
+ "arena": "tf2",
+ "player": {
+  "id": "p28",
+  "handle": "plum_pudding"
+ },
+ "games": 3,
+ "readings": [
+  {
+   "detector": "stac_aimsnap",
+   "score": 0,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC aimsnaps: the highest 'Detections so far' it printed for this player. StAC bans on the 10th by default (stac_max_aimsnap_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_psilent",
+   "score": 0,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC silent-aim / no-recoil detections, highest count printed. StAC bans on the 10th by default (stac_max_psilent_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "lilac_aimbot",
+   "score": 0,
+   "threshold": 4,
+   "flagged": false,
+   "note": "Lilac aimbot suspicions: the highest Detection number it logged (it never logs the first, and the count decays every 10 minutes). Lilac bans at 5 by default (lilac_aimbot). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_playerperf",
+   "score": 3,
+   "threshold": 2,
+   "flagged": true,
+   "note": "StAC 'playerperf' commands, highest count printed. StAC bans on the 3rd by default (stac_ban_for_misccheats). This server runs StAC and Lilac log-only, so nothing was acted on."
+  }
+ ],
+ "chat": [
+  {
+   "game": 1,
+   "from": "plum_pudding",
+   "text": "need a pyro",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:34:56"
+  },
+  {
+   "game": 1,
+   "from": "pine_needle",
+   "text": "spy on our side",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:35:55"
+  },
+  {
+   "game": 1,
+   "from": "north_wind",
+   "text": "cap the point!",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:36:19"
+  },
+  {
+   "game": 2,
+   "from": "plum_pudding",
+   "text": "rng loves me today",
+   "map": "ctf_2fort",
+   "time": "2026-12-18T21:14:08"
+  },
+  {
+   "game": 2,
+   "from": "ornament",
+   "text": "sticky trap at last",
+   "map": "ctf_2fort",
+   "time": "2026-12-18T21:15:37"
+  },
+  {
+   "game": 3,
+   "from": "plum_pudding",
+   "text": "medic!",
+   "map": "cp_granary",
+   "time": "2026-12-18T21:40:28"
+  },
+  {
+   "game": 3,
+   "from": "wreath",
+   "text": "they have 2 snipers",
+   "map": "cp_granary",
+   "time": "2026-12-18T21:41:54"
+  }
+ ],
+ "reports": [],
+ "has": {
+  "telemetry": false,
+  "visibility": false,
+  "logs": true
+ }
+}

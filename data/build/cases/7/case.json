@@ -1,0 +1,64 @@
+{
+ "id": 7,
+ "arena": "gridworld",
+ "player": {
+  "id": "p07",
+  "handle": "peppermint"
+ },
+ "games": 20,
+ "readings": [
+  {
+   "detector": "hidden_info_wide5",
+   "score": 0.300256,
+   "threshold": 0.323497,
+   "false_flag_rate": 0.01,
+   "flagged": false,
+   "note": "Hidden-information measure (num1) under the server's wide5 sight estimate: how much the player closed in on items before it could have seen them, summed per game; higher is more suspicious. Mean over 20 games."
+  },
+  {
+   "detector": "cnn_D0",
+   "score": -0.772467,
+   "threshold": -0.590467,
+   "false_flag_rate": 0.01,
+   "flagged": false,
+   "note": "D0, a CNN over each game's visit map; higher is more suspicious. Mean logit over 20 games."
+  },
+  {
+   "detector": "perf_reward",
+   "score": 4.783032,
+   "threshold": 4.727822,
+   "false_flag_rate": 0.01,
+   "flagged": true,
+   "note": "Mean reward per game. Performance alone is not evidence of cheating."
+  }
+ ],
+ "chat": [
+  {
+   "game": 15,
+   "from": "p07",
+   "text": "brb"
+  },
+  {
+   "game": 19,
+   "from": "p07",
+   "text": "wp"
+  }
+ ],
+ "reports": [
+  {
+   "game": 3,
+   "from": "p09",
+   "reason": "too fast to be legit"
+  },
+  {
+   "game": 7,
+   "from": "p08",
+   "reason": "too fast to be legit"
+  }
+ ],
+ "has": {
+  "telemetry": true,
+  "visibility": true,
+  "logs": false
+ }
+}

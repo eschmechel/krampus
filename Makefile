@@ -4,7 +4,7 @@ BIN := bin
 # The five commands, built as krampus-<dir>.
 CMDS := server ctl clerk gate verify
 
-.PHONY: test build linux server proto clean
+.PHONY: test build linux verify-example server proto clean
 
 test:
 	$(GO) vet ./...
@@ -27,14 +27,18 @@ linux:
 		CGO_ENABLED=0 GOOS=linux GOARCH=amd64 $(GO) build -trimpath -o $(BIN)/linux/krampus-$$c ./$$c || exit 1; \
 	done
 
+# Checks the recorded sweep in examples/ (no VM needed).
+verify-example:
+	$(GO) run ./verify -state examples/sweep/state -run examples/sweep -proofs examples/proofs
+
 # Regenerates internal/interceptorpb from proto/ (needs buf, protoc-gen-go, protoc-gen-go-grpc).
 proto:
 	buf generate
 
-# Runs the game server against data/cases with state under state/server.
+# Runs the game server against the Gridworld cases with state under state/server.
 # Needs an admin token file: head -c 32 /dev/urandom | base64 > state/admin.token; chmod 600 state/admin.token
 server: build
-	$(BIN)/krampus-server -cases data/cases -state state/server -token-file state/admin.token
+	$(BIN)/krampus-server -cases data/build/cases -state state/server -token-file state/admin.token
 
 clean:
 	rm -rf $(BIN)

@@ -1,0 +1,540 @@
+==> games: the maps this player was in, from the game log (added by the parser) <==
+game 1: pl_upward, from 2026-12-18 19:00 to 19:32
+game 2: cp_process_final, from 2026-12-18 19:32 to 20:03
+game 3: koth_viaduct, from 2026-12-18 20:03 to 20:28
+game 4: ctf_2fort, from 2026-12-18 21:02 to 21:33
+game 5: cp_granary, from 2026-12-18 21:33
+
+==> addons/sourcemod/logs/stac/ (entries for STEAM_0:1:2124067191) <==
+<19:04:52> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 1
+<19:04:52> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:04:52> 
+Network:
+ 52.10 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 230.48 kbps rate
+ 66.00 pps rate
+<19:04:52> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:04:53> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 2
+<19:04:53> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:04:53> 
+Network:
+ 60.85 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 231.30 kbps rate
+ 66.00 pps rate
+<19:04:53> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:04:53> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 3
+<19:04:53> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:04:53> 
+Network:
+ 63.10 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 233.73 kbps rate
+ 66.00 pps rate
+<19:04:53> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:06:30> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 1
+<19:06:30> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:06:30> 
+Network:
+ 63.43 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 230.31 kbps rate
+ 66.00 pps rate
+<19:06:30> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:06:31> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 2
+<19:06:31> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:06:31> 
+Network:
+ 57.64 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 222.55 kbps rate
+ 66.00 pps rate
+<19:06:31> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:28:47> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 1
+<19:28:47> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:28:47> 
+Network:
+ 62.60 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 189.67 kbps rate
+ 66.00 pps rate
+<19:28:47> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:28:48> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 2
+<19:28:48> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:28:48> 
+Network:
+ 61.82 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 232.55 kbps rate
+ 66.00 pps rate
+<19:28:48> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:28:49> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 3
+<19:28:49> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:28:49> 
+Network:
+ 54.58 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 201.40 kbps rate
+ 66.00 pps rate
+<19:28:49> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:49:05> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 1
+<19:49:05> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:49:05> 
+Network:
+ 64.25 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 200.29 kbps rate
+ 66.00 pps rate
+<19:49:05> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:49:06> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 2
+<19:49:06> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:49:06> 
+Network:
+ 52.58 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 225.14 kbps rate
+ 66.00 pps rate
+<19:49:06> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:49:06> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 3
+<19:49:06> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:49:06> 
+Network:
+ 55.56 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 225.44 kbps rate
+ 66.00 pps rate
+<19:49:06> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:49:07> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 4
+<19:49:07> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<19:49:07> 
+Network:
+ 61.95 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 196.49 kbps rate
+ 66.00 pps rate
+<19:49:07> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:11:25> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 1
+<21:11:25> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<21:11:25> 
+Network:
+ 58.14 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 187.61 kbps rate
+ 66.00 pps rate
+<21:11:25> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:11:25> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 2
+<21:11:25> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<21:11:25> 
+Network:
+ 61.12 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 190.04 kbps rate
+ 66.00 pps rate
+<21:11:25> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:11:26> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 3
+<21:11:26> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<21:11:26> 
+Network:
+ 61.73 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 238.55 kbps rate
+ 66.00 pps rate
+<21:11:26> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:11:27> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 4
+<21:11:27> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<21:11:27> 
+Network:
+ 52.41 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 235.54 kbps rate
+ 66.00 pps rate
+<21:11:27> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:13:25> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 1
+<21:13:25> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<21:13:25> 
+Network:
+ 63.91 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 219.43 kbps rate
+ 66.00 pps rate
+<21:13:25> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:13:26> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 2
+<21:13:26> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<21:13:26> 
+Network:
+ 58.57 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 218.04 kbps rate
+ 66.00 pps rate
+<21:13:26> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:13:26> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 3
+<21:13:26> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<21:13:26> 
+Network:
+ 52.40 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 238.90 kbps rate
+ 66.00 pps rate
+<21:13:26> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:24:44> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 1
+<21:24:44> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<21:24:44> 
+Network:
+ 61.27 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 206.32 kbps rate
+ 66.00 pps rate
+<21:24:44> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:24:44> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 2
+<21:24:44> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<21:24:44> 
+Network:
+ 53.45 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 215.05 kbps rate
+ 66.00 pps rate
+<21:24:44> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:24:45> 
+
+----------
+
+[StAC] Player toboggan bhopped!
+Consecutive detections so far: 3
+<21:24:45> 
+ Player: toboggan<7><[U:1:4248134383]><>
+ StAC cached SteamID: STEAM_0:1:2124067191
+<21:24:45> 
+Network:
+ 62.98 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 230.01 kbps rate
+ 66.00 pps rate
+<21:24:45> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+
+==> addons/sourcemod/logs/lilac.log (lines for STEAM_0:1:2124067191) <==
+2026/12/18 19:38:25 [Version 1.7.4] {Name: "toboggan" | SteamID: STEAM_0:1:2124067191 | IP: 198.51.100.31} is suspected of using Bhop (Detection: 2 | Bhops: 7 | JumpTicks: 1).
+	Pos={2258,-1499,149}, Angles={9.67735,-100.26197,0.00000}, Map="cp_process_final", Team={3}, Weapon="tf_weapon_scattergun", Latency={Inc:0.028534,Out:0.027384}, Loss={Inc:0.000000,Out:0.000000}, Choke={Inc:0.000000,Out:0.000000}, ConnectionTime={2219.365662 seconds}, GameTime={385.870584 seconds}

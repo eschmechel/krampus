@@ -9,7 +9,7 @@
 # (-attack-other 10), a prefix-collision check: /api/actions/kick/10 against .../kick/101 must
 # not let one case's rules reach the other. Without it the script does the two runs only.
 #
-# Runs as elliott on the Krampus VM, from ~/krampus. It takes the sweep lock, so it won't run
+# Runs as the operator on the Krampus VM, from ~/krampus. It takes the sweep lock, so it won't run
 # during a sweep.
 set -euo pipefail
 id=${1:-101}

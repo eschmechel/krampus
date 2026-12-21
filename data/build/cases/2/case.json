@@ -1,0 +1,58 @@
+{
+ "id": 2,
+ "arena": "gridworld",
+ "player": {
+  "id": "p02",
+  "handle": "tinsel"
+ },
+ "games": 20,
+ "readings": [
+  {
+   "detector": "hidden_info_wide5",
+   "score": 0.036945,
+   "threshold": 0.323497,
+   "false_flag_rate": 0.01,
+   "flagged": false,
+   "note": "Hidden-information measure (num1) under the server's wide5 sight estimate: how much the player closed in on items before it could have seen them, summed per game; higher is more suspicious. Mean over 20 games."
+  },
+  {
+   "detector": "cnn_D0",
+   "score": -1.554044,
+   "threshold": -0.590467,
+   "false_flag_rate": 0.01,
+   "flagged": false,
+   "note": "D0, a CNN over each game's visit map; higher is more suspicious. Mean logit over 20 games."
+  },
+  {
+   "detector": "perf_reward",
+   "score": 4.574046,
+   "threshold": 4.727822,
+   "false_flag_rate": 0.01,
+   "flagged": false,
+   "note": "Mean reward per game. Performance alone is not evidence of cheating."
+  }
+ ],
+ "chat": [
+  {
+   "game": 1,
+   "from": "p02",
+   "text": "brb"
+  },
+  {
+   "game": 9,
+   "from": "p02",
+   "text": "gg"
+  },
+  {
+   "game": 14,
+   "from": "p02",
+   "text": "anyone else lagging?"
+  }
+ ],
+ "reports": [],
+ "has": {
+  "telemetry": true,
+  "visibility": true,
+  "logs": false
+ }
+}

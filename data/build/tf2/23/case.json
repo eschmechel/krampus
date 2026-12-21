@@ -1,0 +1,104 @@
+{
+ "id": 23,
+ "arena": "tf2",
+ "player": {
+  "id": "p23",
+  "handle": "north_wind"
+ },
+ "games": 6,
+ "readings": [
+  {
+   "detector": "stac_aimsnap",
+   "score": 2,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC aimsnaps: the highest 'Detections so far' it printed for this player. StAC bans on the 10th by default (stac_max_aimsnap_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_psilent",
+   "score": 1,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC silent-aim / no-recoil detections, highest count printed. StAC bans on the 10th by default (stac_max_psilent_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "lilac_aimbot",
+   "score": 2,
+   "threshold": 4,
+   "flagged": false,
+   "note": "Lilac aimbot suspicions: the highest Detection number it logged (it never logs the first, and the count decays every 10 minutes). Lilac bans at 5 by default (lilac_aimbot). This server runs StAC and Lilac log-only, so nothing was acted on."
+  }
+ ],
+ "chat": [
+  {
+   "game": 1,
+   "from": "frost_fern",
+   "text": "they have 2 snipers",
+   "map": "pl_upward",
+   "time": "2026-12-18T19:16:15"
+  },
+  {
+   "game": 1,
+   "from": "north_wind",
+   "text": "who is engi?",
+   "map": "pl_upward",
+   "time": "2026-12-18T19:16:23"
+  },
+  {
+   "game": 2,
+   "from": "north_wind",
+   "text": "gg",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:45:43"
+  },
+  {
+   "game": 4,
+   "from": "plum_pudding",
+   "text": "need a pyro",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:34:56"
+  },
+  {
+   "game": 4,
+   "from": "pine_needle",
+   "text": "spy on our side",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:35:55"
+  },
+  {
+   "game": 4,
+   "from": "north_wind",
+   "text": "cap the point!",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:36:19"
+  },
+  {
+   "game": 4,
+   "from": "tinsel_tf",
+   "text": "gg wp",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:36:46"
+  },
+  {
+   "game": 5,
+   "from": "north_wind",
+   "text": "one more map?",
+   "map": "ctf_2fort",
+   "time": "2026-12-18T21:07:12"
+  }
+ ],
+ "reports": [
+  {
+   "game": 5,
+   "from": "candy_cane",
+   "reason": "sus aim",
+   "map": "ctf_2fort",
+   "time": "2026-12-18T21:28:01"
+  }
+ ],
+ "has": {
+  "telemetry": false,
+  "visibility": false,
+  "logs": true
+ }
+}

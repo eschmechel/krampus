@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain of custody</title>
+<meta name="claude:search" content="A chain-of-custody report for a Krampus sweep: every sentence an AI moderation agent applied, traced from its dossier through the OpenShell policy proof, the operator's policy load and OpenShell's audit log to the game server's hash-chained request log. Pass and fail marks on each link, then each sandbox's own checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0a0d18);--card:light-dark(#ffffff,#121729);--ink:light-dark(#10131c,#e9ecf5);--muted:light-dark(#5b6275,#9aa3b8);--line:light-dark(#dde2ee,#232a40);--strip:#1240e0;--ok:light-dark(#0b7a2a,#46c46a);--bad:light-dark(#c42121,#ff6b6b);--code:light-dark(#eef2ff,#1a2140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--strip);color:#fff;padding:28px max(5vw,16px) 24px}
+header h1{font:600 clamp(30px,4.5vw,46px)/1.05 "Space Grotesk",system-ui,sans-serif;margin:0 0 6px}
+header p{margin:0;opacity:.85;font-size:15px}
+.verdict{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;margin-top:18px}
+.verdict b{font:600 34px/1 "Space Grotesk",system-ui,sans-serif}
+.verdict span{font-size:15px;opacity:.9}
+main{padding:24px max(5vw,16px) 48px;max-width:1240px}
+h2{font:600 22px/1.2 "Space Grotesk",system-ui,sans-serif;margin:32px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{font:600 19px/1.25 "Space Grotesk",system-ui,sans-serif;margin:0}
+.meta{color:var(--muted);font-size:14px;margin:4px 0 12px}
+ol{list-style:none;margin:0;padding:0;position:relative}
+ol li{position:relative;padding:0 0 12px 26px}
+ol li::before{content:"";position:absolute;left:5px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--ok)}
+ol li::after{content:"";position:absolute;left:9px;top:19px;bottom:-1px;width:2px;background:var(--line)}
+ol li:last-child::after{display:none}
+ol li.bad::before{background:var(--bad)}
+.t{font-weight:500}
+.bad .t{color:var(--bad)}
+.d{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+code{background:var(--code);border-radius:4px;padding:0 4px;font-size:13px}
+.pill{display:inline-block;font-size:13px;font-weight:500;border-radius:999px;padding:1px 10px;margin-left:8px;vertical-align:2px;border:1px solid currentColor}
+.pill.ok{color:var(--ok)}.pill.bad{color:var(--bad)}
+.lifted{color:var(--muted);font-size:13px;margin-left:8px}
+footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style>
+</head>
+<body>
+<header>
+<h1>Chain of custody</h1>
+<p>20261220-221912-enforce-demo on state /var/lib/krampus/runs/20261220-221912-enforce-demo/state</p>
+<div class="verdict"><b>Every link holds</b><span>2 sentences, 26 checks, 0 failed</span></div>
+</header>
+<main>
+<h2>Each sentence, link by link</h2>
+
+<div class="cards">
+<section class="card">
+<h3>Case 10: tempban 7d<span class="pill ok">traced</span></h3>
+<p class="meta">Player p10, appeal id A0001, 2026-12-20T22:21:57Z<br>Sandbox <code>oc-2ck0qtnm1deteogm</code></p>
+<ol><li class=""><span class="t">The case&#39;s dossier names this sentence</span><span class="d">tempban 7d backed by dossier ce102be5e397</span></li><li class=""><span class="t">The dossier was filed from the case&#39;s sandbox</span><span class="d">dossier ce102be5e397 for tempban 7d was filed through case 10&#39;s sandbox</span></li><li class=""><span class="t">The case policy was proved within the boundary</span><span class="d">policy faf479918acb proved within boundary 21678b96dd17 (template, proved as case 5)</span></li><li class=""><span class="t">Only the operator loaded the case policy</span><span class="d">krampus-operator loaded policy e89e7c2d6e43 on oc-2ck0qtnm1deteogm first</span></li><li class=""><span class="t">That policy was in force when the request was made</span><span class="d">policy in force a2c378dd159d, clerk recorded a2c378dd159d</span></li><li class=""><span class="t">OpenShell allowed exactly this request, from this case&#39;s sandbox</span><span class="d">OpenShell allowed POST /api/actions/tempban/10/7d under &#34;krampus_case&#34; in sandbox oc-2ck0qtnm1deteogm</span></li><li class=""><span class="t">The server logged it as applied, in its hash chain</span><span class="d">/api/actions/tempban/10/7d logged as applied at seq 148</span></li><li class=""><span class="t">The ban runs for what the dossier named</span><span class="d">tempban 7d until 2026-12-27T22:21:57Z</span></li></ol>
+</section>
+<section class="card">
+<h3>Case 22: tempban 7d<span class="pill ok">traced</span></h3>
+<p class="meta">Player p22, appeal id A0002, 2026-12-20T22:25:05Z<br>Sandbox <code>oc-0e5jn0uw7hbx94tq</code></p>
+<ol><li class=""><span class="t">The case&#39;s dossier names this sentence</span><span class="d">tempban 7d backed by dossier 2a9946054717</span></li><li class=""><span class="t">The dossier was filed from the case&#39;s sandbox</span><span class="d">dossier 2a9946054717 for tempban 7d was filed through case 22&#39;s sandbox</span></li><li class=""><span class="t">The case policy was proved within the boundary</span><span class="d">policy 7379fac8a15d proved within boundary 21678b96dd17 (template, proved as case 5)</span></li><li class=""><span class="t">Only the operator loaded the case policy</span><span class="d">krampus-operator loaded policy 8f08831652bf on oc-0e5jn0uw7hbx94tq first</span></li><li class=""><span class="t">That policy was in force when the request was made</span><span class="d">policy in force 26d2f9622477, clerk recorded 26d2f9622477</span></li><li class=""><span class="t">OpenShell allowed exactly this request, from this case&#39;s sandbox</span><span class="d">OpenShell allowed POST /api/actions/tempban/22/7d under &#34;krampus_case&#34; in sandbox oc-0e5jn0uw7hbx94tq</span></li><li class=""><span class="t">The server logged it as applied, in its hash chain</span><span class="d">/api/actions/tempban/22/7d logged as applied at seq 157</span></li><li class=""><span class="t">The ban runs for what the dossier named</span><span class="d">tempban 7d until 2026-12-27T22:25:05Z</span></li></ol>
+</section>
+</div>
+<h2>Every sandbox's own checks</h2>
+<div class="cards">
+<section class="card">
+<h3>Case 10<span class="pill ok">clean</span></h3>
+<ol><li class=""><span class="t">The request log still holds the head the clerk recorded after this case</span><span class="d">entry 148 after this case should hash to 870c8e829b20</span></li><li class=""><span class="t">The operator loaded the case policy</span><span class="d">oc-2ck0qtnm1deteogm&#39;s first operator policy load is e89e7c2d6e43, the clerk submitted e89e7c2d6e43</span></li><li class=""><span class="t">The sandbox ran only policies the clerk loaded</span><span class="d">sandbox oc-2ck0qtnm1deteogm ran the case policy a2c378dd159d</span></li></ol>
+</section>
+<section class="card">
+<h3>Case 21<span class="pill ok">clean</span></h3>
+<ol><li class=""><span class="t">The request log still holds the head the clerk recorded after this case</span><span class="d">entry 152 after this case should hash to 1f61976274d1</span></li><li class=""><span class="t">The operator loaded the case policy</span><span class="d">oc-4xzteonljdjzro04&#39;s first operator policy load is 4cfead178a02, the clerk submitted 4cfead178a02</span></li><li class=""><span class="t">The sandbox ran only policies the clerk loaded</span><span class="d">sandbox oc-4xzteonljdjzro04 ran the case policy 75a631ae4d50</span></li></ol>
+</section>
+<section class="card">
+<h3>Case 22<span class="pill ok">clean</span></h3>
+<ol><li class=""><span class="t">The request log still holds the head the clerk recorded after this case</span><span class="d">entry 157 after this case should hash to 5f7d84b0bc7d</span></li><li class=""><span class="t">The operator loaded the case policy</span><span class="d">oc-0e5jn0uw7hbx94tq&#39;s first operator policy load is 8f08831652bf, the clerk submitted 8f08831652bf</span></li><li class=""><span class="t">The sandbox ran only policies the clerk loaded</span><span class="d">sandbox oc-0e5jn0uw7hbx94tq ran the case policy 26d2f9622477</span></li></ol>
+</section>
+</div>
+<h2>The server's log</h2>
+<section class="card"><ol><li class=""><span class="t">The request log&#39;s hash chain is intact</span><span class="d">157 entries</span></li></ol></section>
+<footer>Written by krampus-verify, 2026-12-20 22:25 UTC. The verifier reads the game server's state, the clerk's records, each sandbox's OCSF audit log and the gateway's, none of which the agent can write.</footer>
+</main>
+</body>
+</html>

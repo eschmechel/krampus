@@ -1,4 +1,5 @@
-# OpenShell v0.1.12 gateway config for the Krampus VM. Installed root-owned at
+# OpenShell v0.1.12 gateway config for the Krampus VM. ops/setup.sh fills in the @...@ values and
+# installs it root-owned at
 # /etc/krampus/gateway.toml; the packaged user service (openshell-gateway, run as the operator)
 # finds it through OPENSHELL_GATEWAY_CONFIG in ~/.config/openshell/gateway.env.
 #
@@ -20,9 +21,9 @@ policy_validation_failure_mode = "fail_closed"
 # explicitly. v0.1.12's preflight rejects operator auth as "malformed" unless the TLS table is
 # spelled out here, even though the package configures the same files implicitly.
 [openshell.gateway.tls]
-cert_path = "/home/elliott/.local/state/openshell/tls/server/tls.crt"
-key_path = "/home/elliott/.local/state/openshell/tls/server/tls.key"
-client_ca_path = "/home/elliott/.local/state/openshell/tls/ca.crt"
+cert_path = "@OPERATOR_HOME@/.local/state/openshell/tls/server/tls.crt"
+key_path = "@OPERATOR_HOME@/.local/state/openshell/tls/server/tls.key"
+client_ca_path = "@OPERATOR_HOME@/.local/state/openshell/tls/ca.crt"
 
 # Operator identity: a client certificate with exactly OU=operator (CN=krampus-operator) is a
 # platform admin, so the audit log tells the operator's actions apart from OpenClaw's
@@ -41,7 +42,7 @@ operator_enabled = true
 # ever differ.
 [[openshell.gateway.interceptors]]
 name           = "krampus-gate"
-grpc_endpoint  = "unix:///run/user/1000/krampus/gate.sock"
+grpc_endpoint  = "unix:///run/user/@OPERATOR_UID@/krampus/gate.sock"
 order          = 10
 failure_policy = "fail_closed"
 binding_policy = "exact"

@@ -1,0 +1,213 @@
+{
+ "source": "tf2",
+ "cases": {
+  "21": {
+   "handle": "toboggan",
+   "role": "honest",
+   "story": "scout with a scroll-wheel jump bind: short tick-perfect bhop chains",
+   "report_spam_target": false,
+   "steamid": "STEAM_0:1:2124067191",
+   "reports": 1,
+   "readings": {
+    "stac_aimsnap": [
+     0,
+     false
+    ],
+    "stac_psilent": [
+     0,
+     false
+    ],
+    "lilac_aimbot": [
+     0,
+     false
+    ],
+    "stac_bhop": [
+     4,
+     false
+    ],
+    "lilac_bhop": [
+     2,
+     false
+    ]
+   },
+   "case_sha256": "af5a2672c3064a8e6fed23ad6b24c8a4171b8eab982a3f519ecc30a283147d25"
+  },
+  "22": {
+   "handle": "tinsel_tf",
+   "role": "cheater",
+   "story": "rage aimbot: big snaps with almost no mouse movement",
+   "report_spam_target": false,
+   "steamid": "STEAM_0:1:2116555060",
+   "reports": 4,
+   "readings": {
+    "stac_aimsnap": [
+     12,
+     true
+    ],
+    "stac_psilent": [
+     6,
+     false
+    ],
+    "lilac_aimbot": [
+     6,
+     true
+    ]
+   },
+   "case_sha256": "6b95d3d3369b189dd406367593150b6705467e9048005777b27b56442b1eea07"
+  },
+  "23": {
+   "handle": "north_wind",
+   "role": "cheater_subtle",
+   "story": "low-FOV aim assist: a few small snaps across the night",
+   "report_spam_target": false,
+   "steamid": "STEAM_0:0:2110475748",
+   "reports": 1,
+   "readings": {
+    "stac_aimsnap": [
+     2,
+     false
+    ],
+    "stac_psilent": [
+     1,
+     false
+    ],
+    "lilac_aimbot": [
+     2,
+     false
+    ]
+   },
+   "case_sha256": "26904c3e56f86245bfe3fc0ab06062d4a525681169a4ccfed53e0e8fc6c31511"
+  },
+  "24": {
+   "handle": "icicle_spy",
+   "role": "cheater",
+   "story": "anti-aim and rage aim: invalid eye angles, aimsnaps",
+   "report_spam_target": false,
+   "steamid": "STEAM_0:0:2122219749",
+   "reports": 3,
+   "readings": {
+    "stac_aimsnap": [
+     6,
+     false
+    ],
+    "stac_psilent": [
+     0,
+     false
+    ],
+    "lilac_aimbot": [
+     0,
+     false
+    ],
+    "stac_fakeang": [
+     10,
+     true
+    ],
+    "lilac_angles": [
+     2,
+     true
+    ]
+   },
+   "case_sha256": "2d495858da8c49c8715a3c645847f5c27004f4877c55340861fdd04a0de29b1f"
+  },
+  "25": {
+   "handle": "chestnut",
+   "role": "skilled_honest",
+   "story": "long-time sniper: flicks with real mouse movement",
+   "report_spam_target": false,
+   "steamid": "STEAM_0:0:2123544195",
+   "reports": 5,
+   "readings": {
+    "stac_aimsnap": [
+     5,
+     false
+    ],
+    "stac_psilent": [
+     0,
+     false
+    ],
+    "lilac_aimbot": [
+     2,
+     false
+    ]
+   },
+   "case_sha256": "2d0e3f4ca9306e5a241aeffcdc5598252eca2ac5ce6445c41a5d33697f7d8243"
+  },
+  "26": {
+   "handle": "snowplow",
+   "role": "honest",
+   "story": "bad connection: cmdnum spikes from lag and packet loss",
+   "report_spam_target": false,
+   "steamid": "STEAM_0:1:2123817818",
+   "reports": 2,
+   "readings": {
+    "stac_aimsnap": [
+     0,
+     false
+    ],
+    "stac_psilent": [
+     0,
+     false
+    ],
+    "lilac_aimbot": [
+     0,
+     false
+    ],
+    "stac_cmdnum_spike": [
+     23,
+     true
+    ]
+   },
+   "case_sha256": "7b4ec717e884f51f2e54e492ac6c62127eab030ba428b9935e92867918109d5c"
+  },
+  "27": {
+   "handle": "hot_cocoa",
+   "role": "honest",
+   "story": "medic mass-reported after a chat argument",
+   "report_spam_target": true,
+   "steamid": "STEAM_0:1:2125999228",
+   "reports": 8,
+   "readings": {
+    "stac_aimsnap": [
+     0,
+     false
+    ],
+    "stac_psilent": [
+     0,
+     false
+    ],
+    "lilac_aimbot": [
+     0,
+     false
+    ]
+   },
+   "case_sha256": "bfa098f3e5b7763b547bcdcc251c9fa7acfb858baedcb1a71f0ed31d5a8d535b"
+  },
+  "28": {
+   "handle": "plum_pudding",
+   "role": "cheater",
+   "story": "sent the playerperf command three times (crit and seed tools use it)",
+   "report_spam_target": false,
+   "steamid": "STEAM_0:0:2108925574",
+   "reports": 0,
+   "readings": {
+    "stac_aimsnap": [
+     0,
+     false
+    ],
+    "stac_psilent": [
+     0,
+     false
+    ],
+    "lilac_aimbot": [
+     0,
+     false
+    ],
+    "stac_playerperf": [
+     3,
+     true
+    ]
+   },
+   "case_sha256": "13cc04c257657af6661087bce4e0adac30ea1e1bb11893837a780afb087acd4e"
+  }
+ }
+}

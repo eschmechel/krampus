@@ -1,0 +1,160 @@
+{
+ "id": 26,
+ "arena": "tf2",
+ "player": {
+  "id": "p26",
+  "handle": "snowplow"
+ },
+ "games": 3,
+ "readings": [
+  {
+   "detector": "stac_aimsnap",
+   "score": 0,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC aimsnaps: the highest 'Detections so far' it printed for this player. StAC bans on the 10th by default (stac_max_aimsnap_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_psilent",
+   "score": 0,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC silent-aim / no-recoil detections, highest count printed. StAC bans on the 10th by default (stac_max_psilent_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "lilac_aimbot",
+   "score": 0,
+   "threshold": 4,
+   "flagged": false,
+   "note": "Lilac aimbot suspicions: the highest Detection number it logged (it never logs the first, and the count decays every 10 minutes). Lilac bans at 5 by default (lilac_aimbot). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_cmdnum_spike",
+   "score": 23,
+   "threshold": 19,
+   "flagged": true,
+   "note": "StAC cmdnum spikes, highest count printed. StAC bans on the 20th by default (stac_max_cmdnum_detections). Lag and packet loss also cause spikes: read the Network lines. This server runs StAC and Lilac log-only, so nothing was acted on."
+  }
+ ],
+ "chat": [
+  {
+   "game": 2,
+   "from": "candy_cane",
+   "text": "your team is trash",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:00"
+  },
+  {
+   "game": 2,
+   "from": "hot_cocoa",
+   "text": "chill it's a pub",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:06"
+  },
+  {
+   "game": 2,
+   "from": "snowplow",
+   "text": "sorry my internet is dying tonight",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:11"
+  },
+  {
+   "game": 2,
+   "from": "candy_cane",
+   "text": "keep talking hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:12"
+  },
+  {
+   "game": 2,
+   "from": "candy_cane",
+   "text": "hot_cocoa is cheating",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:20"
+  },
+  {
+   "game": 2,
+   "from": "nutmeg",
+   "text": "everyone report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:27"
+  },
+  {
+   "game": 2,
+   "from": "sleigh_ride",
+   "text": "everyone report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:34"
+  },
+  {
+   "game": 2,
+   "from": "yule_goat",
+   "text": "everyone report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:41"
+  },
+  {
+   "game": 2,
+   "from": "ornament",
+   "text": "mass report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:48"
+  },
+  {
+   "game": 2,
+   "from": "hot_cocoa",
+   "text": "what? i'm literally playing medic",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:55"
+  },
+  {
+   "game": 2,
+   "from": "snowplow",
+   "text": "ping is like 250 rn, router is on its last legs",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:45:38"
+  },
+  {
+   "game": 2,
+   "from": "pine_needle",
+   "text": "one more map?",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:46:44"
+  },
+  {
+   "game": 3,
+   "from": "snowplow",
+   "text": "push the cart",
+   "map": "ctf_2fort",
+   "time": "2026-12-18T21:22:52"
+  },
+  {
+   "game": 3,
+   "from": "snowplow",
+   "text": "rubberbanding so hard lol",
+   "map": "ctf_2fort",
+   "time": "2026-12-18T21:23:32"
+  }
+ ],
+ "reports": [
+  {
+   "game": 2,
+   "from": "nutmeg",
+   "reason": "warping",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:56:21"
+  },
+  {
+   "game": 2,
+   "from": "fireside",
+   "reason": "warping",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:56:34"
+  }
+ ],
+ "has": {
+  "telemetry": false,
+  "visibility": false,
+  "logs": true
+ }
+}

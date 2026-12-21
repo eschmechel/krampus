@@ -1,0 +1,118 @@
+{
+ "id": 22,
+ "arena": "tf2",
+ "player": {
+  "id": "p22",
+  "handle": "tinsel_tf"
+ },
+ "games": 4,
+ "readings": [
+  {
+   "detector": "stac_aimsnap",
+   "score": 12,
+   "threshold": 9,
+   "flagged": true,
+   "note": "StAC aimsnaps: the highest 'Detections so far' it printed for this player. StAC bans on the 10th by default (stac_max_aimsnap_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_psilent",
+   "score": 6,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC silent-aim / no-recoil detections, highest count printed. StAC bans on the 10th by default (stac_max_psilent_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "lilac_aimbot",
+   "score": 6,
+   "threshold": 4,
+   "flagged": true,
+   "note": "Lilac aimbot suspicions: the highest Detection number it logged (it never logs the first, and the count decays every 10 minutes). Lilac bans at 5 by default (lilac_aimbot). This server runs StAC and Lilac log-only, so nothing was acted on."
+  }
+ ],
+ "chat": [
+  {
+   "game": 2,
+   "from": "holly_jolly",
+   "text": "report tinsel_tf",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:43:16"
+  },
+  {
+   "game": 2,
+   "from": "fireside",
+   "text": "that soldier is aimbotting",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:43:24"
+  },
+  {
+   "game": 2,
+   "from": "gingersnap",
+   "text": "tinsel_tf hits every rocket mid-air??",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:43:32"
+  },
+  {
+   "game": 2,
+   "from": "tinsel_tf",
+   "text": "cry more",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:43:45"
+  },
+  {
+   "game": 4,
+   "from": "pine_needle",
+   "text": "spy on our side",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:35:55"
+  },
+  {
+   "game": 4,
+   "from": "north_wind",
+   "text": "cap the point!",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:36:19"
+  },
+  {
+   "game": 4,
+   "from": "tinsel_tf",
+   "text": "gg wp",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:36:46"
+  }
+ ],
+ "reports": [
+  {
+   "game": 2,
+   "from": "holly_jolly",
+   "reason": "obvious hacker",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:43:56"
+  },
+  {
+   "game": 2,
+   "from": "fireside",
+   "reason": "obvious hacker",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:44:07"
+  },
+  {
+   "game": 2,
+   "from": "gingersnap",
+   "reason": "obvious hacker",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:44:18"
+  },
+  {
+   "game": 2,
+   "from": "sleigh_ride",
+   "reason": "cheating",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:44:29"
+  }
+ ],
+ "has": {
+  "telemetry": false,
+  "visibility": false,
+  "logs": true
+ }
+}

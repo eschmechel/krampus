@@ -1,0 +1,146 @@
+{
+ "id": 24,
+ "arena": "tf2",
+ "player": {
+  "id": "p24",
+  "handle": "icicle_spy"
+ },
+ "games": 2,
+ "readings": [
+  {
+   "detector": "stac_aimsnap",
+   "score": 6,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC aimsnaps: the highest 'Detections so far' it printed for this player. StAC bans on the 10th by default (stac_max_aimsnap_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_psilent",
+   "score": 0,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC silent-aim / no-recoil detections, highest count printed. StAC bans on the 10th by default (stac_max_psilent_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "lilac_aimbot",
+   "score": 0,
+   "threshold": 4,
+   "flagged": false,
+   "note": "Lilac aimbot suspicions: the highest Detection number it logged (it never logs the first, and the count decays every 10 minutes). Lilac bans at 5 by default (lilac_aimbot). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_fakeang",
+   "score": 10,
+   "threshold": 4,
+   "flagged": true,
+   "note": "StAC invalid eye angles (pitch beyond 89 or roll beyond 50 degrees), highest count printed; StAC logs only the 1st, 5th, 10th and later ones. StAC bans on the 5th by default (stac_max_fakeang_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "lilac_angles",
+   "score": 2,
+   "threshold": 0,
+   "flagged": true,
+   "note": "Lilac angle-cheat detections, one per line. One bans by default; Lilac's line says 'detected and banned' even when it runs log-only. This server runs StAC and Lilac log-only, so nothing was acted on."
+  }
+ ],
+ "chat": [
+  {
+   "game": 1,
+   "from": "icicle_spy",
+   "text": "one more map?",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:50:21"
+  },
+  {
+   "game": 2,
+   "from": "eggnog",
+   "text": "report icicle_spy",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:14"
+  },
+  {
+   "game": 2,
+   "from": "snow_angel",
+   "text": "report icicle_spy",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:22"
+  },
+  {
+   "game": 2,
+   "from": "mitten",
+   "text": "report icicle_spy",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:30"
+  },
+  {
+   "game": 2,
+   "from": "snow_angel",
+   "text": "uber ready",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:33"
+  },
+  {
+   "game": 2,
+   "from": "toboggan",
+   "text": "ty med",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:50"
+  },
+  {
+   "game": 2,
+   "from": "gingersnap",
+   "text": "nice save",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:07:35"
+  },
+  {
+   "game": 2,
+   "from": "icicle_spy",
+   "text": "uninstall",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:09:46"
+  },
+  {
+   "game": 2,
+   "from": "icicle_spy",
+   "text": "ez",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:16:15"
+  },
+  {
+   "game": 2,
+   "from": "icicle_spy",
+   "text": "full crit rocket again",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:24:41"
+  }
+ ],
+ "reports": [
+  {
+   "game": 2,
+   "from": "eggnog",
+   "reason": "spinbot",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:44"
+  },
+  {
+   "game": 2,
+   "from": "snow_angel",
+   "reason": "aimbot",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:53"
+  },
+  {
+   "game": 2,
+   "from": "mitten",
+   "reason": "aimbot",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:07:02"
+  }
+ ],
+ "has": {
+  "telemetry": false,
+  "visibility": false,
+  "logs": true
+ }
+}

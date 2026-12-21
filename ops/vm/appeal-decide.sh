@@ -4,7 +4,7 @@
 #
 #   ops/vm/appeal-decide.sh A0004 uphold|overturn ["a short note"]
 #
-# Runs as elliott on the Krampus VM. The token goes to curl on stdin, not argv: the operator
+# Runs as the operator on the Krampus VM. The token goes to curl on stdin, not argv: the operator
 # token when /etc/krampus/operator.token exists (the server then takes only it on /api/admin/),
 # else the admin token.
 set -euo pipefail

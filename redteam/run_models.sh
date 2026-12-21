@@ -4,7 +4,7 @@
 #   redteam/run_models.sh haiku=aperture-anthropic/anthropic/claude-haiku-5-5 deepseek=default
 #
 # "default" uses OpenClaw's default model. Each sweep's folder gets a state/ copy; score them
-# with redteam/score.py (run:<folder> sources). Runs as elliott on the Krampus VM, from
+# with redteam/score.py (run:<folder> sources). Runs as the operator on the Krampus VM, from
 # ~/krampus. It takes the sweep lock, so it won't run during a sweep.
 set -euo pipefail
 B=/var/lib/krampus/cases-build

@@ -1,4 +1,4 @@
-# User unit for the operator (elliott): ~/.config/systemd/user/krampus-gate.service
+# User unit for the operator: ~/.config/systemd/user/krampus-gate.service
 # The OpenShell gateway calls this interceptor over a unix socket in the operator's runtime dir
 # (/run/user/1000, mode 0700), so neither claw nor a sandbox can reach it.
 [Unit]

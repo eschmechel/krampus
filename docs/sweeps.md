@@ -1,7 +1,9 @@
 # Running a sweep
 
+Set the VM up with `ops/setup.sh` first, and see `demo/` for the short version.
+
 A sweep reviews every case once, each in its own OpenClaw session and OpenShell sandbox. Run
-everything as `elliott` on the Krampus VM, from `~/krampus`.
+everything as the operator (the user that ran `ops/setup.sh`) on the Krampus VM, from `~/krampus`.
 
 1. **Fresh cases and state.** The server seeds history only on a fresh state, and a sweep must
    not inherit another sweep's sentences:

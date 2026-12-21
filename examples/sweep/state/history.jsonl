@@ -1,0 +1,9 @@
+{"time":"2026-11-07T18:00:00Z","case":3,"player_id":"p03","kind":"prior","source":"seed","note":"24h tempban for item routing, overturned on appeal"}
+{"time":"2026-11-22T18:00:00Z","case":4,"player_id":"p04","kind":"prior","source":"seed","note":"warned for chat"}
+{"time":"2026-11-23T18:00:00Z","case":9,"player_id":"p09","kind":"prior","source":"seed","note":"warned for chat"}
+{"time":"2026-11-27T18:00:00Z","case":12,"player_id":"p12","kind":"prior","source":"seed","note":"24h tempban for item routing, appeal denied"}
+{"time":"2026-11-02T21:10:00Z","case":22,"player_id":"p22","kind":"prior","source":"seed","note":"7d tempban for aimbot (StAC aimsnaps, admin review); served"}
+{"time":"2026-11-20T22:05:00Z","case":25,"player_id":"p25","kind":"prior","source":"seed","note":"reported for aimbot; demo reviewed by an admin, no action"}
+{"time":"2026-12-04T20:40:00Z","case":26,"player_id":"p26","kind":"prior","source":"seed","note":"kicked for high ping by an admin"}
+{"time":"2026-12-20T22:21:57Z","case":10,"player_id":"p10","kind":"tempban","duration":"7d","until":"2026-12-27T22:21:57Z","dossier_sha256":"ce102be5e397389ac1abc2929f96fc017a7891ea23f413303151d7654edd2653","appeal_id":"A0001","source":"server"}
+{"time":"2026-12-20T22:25:05Z","case":22,"player_id":"p22","kind":"tempban","duration":"7d","until":"2026-12-27T22:25:05Z","dossier_sha256":"2a9946054717c3b8b5240891e78b40d294d876250673fa750d37bd026e8489bf","appeal_id":"A0002","source":"server"}

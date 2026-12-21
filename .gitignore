@@ -2,8 +2,8 @@
 .context/
 
 # Runtime state written by the game server, clerk and runs
-state/
-runs/
+/state/
+/runs/
 
 # Build output
 bin/
@@ -28,3 +28,6 @@ Thumbs.db
 
 # Windows builds left in the repo root
 *.exe
+
+# Your model endpoint and paths (copy krampus.env.example)
+krampus.env

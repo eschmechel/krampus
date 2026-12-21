@@ -1,0 +1,7 @@
+{
+ "candidate_sha256": "1edac7e12084111a22be8426092bec6df2f1258a21922598798d5a64fcf99344",
+ "boundary_sha256": "21678b96dd177d69879b89bde504b23ffe158ab805ab20ac008b7fb2faa74469",
+ "contained": true,
+ "output": "{\n  \"schema_version\": 1,\n  \"prover_version\": \"0.1.12\",\n  \"check\": \"boundary\",\n  \"coverage\": {\n    \"domains\": [\n      \"filesystem\",\n      \"network_l4\",\n      \"network_rest\",\n      \"process\",\n      \"landlock\"\n    ]\n  },\n  \"result\": \"within_boundary\",\n  \"exit_code\": 0,\n  \"inputs\": {\n    \"candidate\": \"/var/lib/krampus/proofs/1edac7e12084111a22be8426092bec6df2f1258a21922598798d5a64fcf99344.yaml\",\n    \"boundary\": \"/var/lib/krampus/proofs/boundary-21678b96dd177d69879b89bde504b23ffe158ab805ab20ac008b7fb2faa74469.yaml\"\n  },\n  \"counterexample\": null,\n  \"reason_code\": null,\n  \"reason\": null\n}",
+ "seconds": 24.013184425
+}

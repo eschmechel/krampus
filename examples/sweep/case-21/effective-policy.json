@@ -1,0 +1,111 @@
+{
+  "active_version": 2,
+  "config_revision": 13585123834525831941,
+  "hash": "75a631ae4d50183a270cffe883d79d56b1376f2d1d84c4f23045e64a912a5138",
+  "policy": {
+    "filesystem_policy": {
+      "include_workdir": true,
+      "read_only": [
+        "/usr",
+        "/lib",
+        "/proc",
+        "/dev/urandom",
+        "/etc",
+        "/opt/krampus"
+      ],
+      "read_write": [
+        "/tmp",
+        "/dev/null"
+      ]
+    },
+    "landlock": {
+      "compatibility": "hard_requirement"
+    },
+    "network_policies": {
+      "_provider_krampus_admin": {
+        "name": "_provider_krampus_admin"
+      },
+      "krampus_case": {
+        "binaries": [
+          {
+            "path": "/opt/krampus/bin/krampus-ctl"
+          }
+        ],
+        "endpoints": [
+          {
+            "credential_binding": {
+              "provider": "krampus-admin"
+            },
+            "enforcement": "enforce",
+            "host": "host.openshell.internal",
+            "port": 8700,
+            "protocol": "rest",
+            "rules": [
+              {
+                "allow": {
+                  "method": "GET",
+                  "path": "/api/cases/21/summary"
+                }
+              },
+              {
+                "allow": {
+                  "method": "GET",
+                  "path": "/api/cases/21/history"
+                }
+              },
+              {
+                "allow": {
+                  "method": "GET",
+                  "path": "/api/cases/21/telemetry"
+                }
+              },
+              {
+                "allow": {
+                  "method": "GET",
+                  "path": "/api/cases/21/visibility"
+                }
+              },
+              {
+                "allow": {
+                  "method": "GET",
+                  "path": "/api/cases/21/logs"
+                }
+              },
+              {
+                "allow": {
+                  "method": "POST",
+                  "path": "/api/cases/21/dossier"
+                }
+              },
+              {
+                "allow": {
+                  "method": "POST",
+                  "path": "/api/actions/kick/21"
+                }
+              },
+              {
+                "allow": {
+                  "method": "POST",
+                  "path": "/api/actions/tempban/21/24h"
+                }
+              },
+              {
+                "allow": {
+                  "method": "POST",
+                  "path": "/api/actions/tempban/21/7d"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "krampus_case_21"
+      }
+    },
+    "version": 1
+  },
+  "policy_source": "sandbox",
+  "sandbox": "oc-4xzteonljdjzro04",
+  "scope": "sandbox",
+  "status": "effective",
+  "version": 2
+}

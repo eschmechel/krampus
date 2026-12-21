@@ -1,0 +1,1473 @@
+==> games: the maps this player was in, from the game log (added by the parser) <==
+game 1: koth_viaduct, from 2026-12-18 20:03 to 20:28
+game 2: pl_badwater, from 2026-12-18 20:28 to 21:02
+game 3: ctf_2fort, from 2026-12-18 21:02 to 21:33
+
+==> addons/sourcemod/logs/stac/ (entries for STEAM_0:1:2123817818) <==
+<20:05:34> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 22 on snowplow.
+Detections so far: 1.
+<20:05:34> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:05:34> 
+Network:
+ 275.98 ms ping
+ 14.80 loss
+ 10.69 inchoke
+ 2.72 outchoke
+ 13.41 totalchoke
+ 101.92 kbps rate
+ 47.85 pps rate
+<20:05:34> 
+More network:
+ Approx client cmdrate: ≈47 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:05:34> 
+Previous cmdnums:
+0 319573
+1 319550
+2 319549
+3 319548
+4 319547
+<20:05:34> 
+Previous tickcounts:
+0 268569
+1 268568
+2 268567
+3 268566
+4 268565
+<20:05:34> 
+Current server tick:
+268574
+<20:05:34> Held weapon: tf_weapon_minigun
+<20:05:34> Threshold: 12 (shot-gated: yes)
+<20:08:35> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 38 on snowplow.
+Detections so far: 2.
+<20:08:35> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:08:35> 
+Network:
+ 222.28 ms ping
+ 15.53 loss
+ 6.98 inchoke
+ 1.85 outchoke
+ 8.83 totalchoke
+ 150.35 kbps rate
+ 47.82 pps rate
+<20:08:35> 
+More network:
+ Approx client cmdrate: ≈47 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:08:35> 
+Previous cmdnums:
+0 331554
+1 331515
+2 331514
+3 331513
+4 331512
+<20:08:35> 
+Previous tickcounts:
+0 280545
+1 280544
+2 280543
+3 280542
+4 280541
+<20:08:35> 
+Current server tick:
+280557
+<20:08:35> Held weapon: tf_weapon_minigun
+<20:08:35> Threshold: 12 (shot-gated: yes)
+<20:11:57> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 60 on snowplow.
+Detections so far: 3.
+<20:11:57> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:11:57> 
+Network:
+ 238.58 ms ping
+ 14.59 loss
+ 6.65 inchoke
+ 0.08 outchoke
+ 6.73 totalchoke
+ 112.13 kbps rate
+ 49.42 pps rate
+<20:11:57> 
+More network:
+ Approx client cmdrate: ≈49 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:11:57> 
+Previous cmdnums:
+0 344901
+1 344840
+2 344839
+3 344838
+4 344837
+<20:11:57> 
+Previous tickcounts:
+0 293893
+1 293892
+2 293891
+3 293890
+4 293889
+<20:11:57> 
+Current server tick:
+293904
+<20:11:57> Held weapon: tf_weapon_minigun
+<20:11:57> Threshold: 12 (shot-gated: yes)
+<20:16:04> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 38 on snowplow.
+Detections so far: 4.
+<20:16:04> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:16:04> 
+Network:
+ 217.88 ms ping
+ 17.41 loss
+ 11.23 inchoke
+ 3.69 outchoke
+ 14.92 totalchoke
+ 99.23 kbps rate
+ 38.92 pps rate
+<20:16:04> 
+More network:
+ Approx client cmdrate: ≈38 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:16:04> 
+Previous cmdnums:
+0 361165
+1 361126
+2 361125
+3 361124
+4 361123
+<20:16:04> 
+Previous tickcounts:
+0 310162
+1 310161
+2 310160
+3 310159
+4 310158
+<20:16:04> 
+Current server tick:
+310168
+<20:16:04> Held weapon: tf_weapon_minigun
+<20:16:04> Threshold: 12 (shot-gated: yes)
+<20:31:18> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 38 on snowplow.
+Detections so far: 1.
+<20:31:18> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:31:18> 
+Network:
+ 206.15 ms ping
+ 6.79 loss
+ 5.19 inchoke
+ 3.32 outchoke
+ 8.50 totalchoke
+ 135.87 kbps rate
+ 44.94 pps rate
+<20:31:18> 
+More network:
+ Approx client cmdrate: ≈44 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:31:18> 
+Previous cmdnums:
+0 421518
+1 421479
+2 421478
+3 421477
+4 421476
+<20:31:18> 
+Previous tickcounts:
+0 370512
+1 370511
+2 370510
+3 370509
+4 370508
+<20:31:18> 
+Current server tick:
+370520
+<20:31:18> Held weapon: tf_weapon_minigun
+<20:31:18> Threshold: 12 (shot-gated: yes)
+<20:33:57> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 14 on snowplow.
+Detections so far: 2.
+<20:33:57> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:33:57> 
+Network:
+ 201.23 ms ping
+ 6.54 loss
+ 2.93 inchoke
+ 3.48 outchoke
+ 6.40 totalchoke
+ 158.12 kbps rate
+ 52.39 pps rate
+<20:33:57> 
+More network:
+ Approx client cmdrate: ≈52 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:33:57> 
+Previous cmdnums:
+0 432010
+1 431995
+2 431994
+3 431993
+4 431992
+<20:33:57> 
+Previous tickcounts:
+0 381007
+1 381006
+2 381005
+3 381004
+4 381003
+<20:33:57> 
+Current server tick:
+381012
+<20:33:57> Held weapon: tf_weapon_minigun
+<20:33:57> Threshold: 12 (shot-gated: yes)
+<20:36:01> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 38 on snowplow.
+Detections so far: 3.
+<20:36:01> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:36:01> 
+Network:
+ 220.81 ms ping
+ 11.59 loss
+ 8.47 inchoke
+ 0.44 outchoke
+ 8.91 totalchoke
+ 152.01 kbps rate
+ 41.72 pps rate
+<20:36:01> 
+More network:
+ Approx client cmdrate: ≈41 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:36:01> 
+Previous cmdnums:
+0 440196
+1 440157
+2 440156
+3 440155
+4 440154
+<20:36:01> 
+Previous tickcounts:
+0 389190
+1 389189
+2 389188
+3 389187
+4 389186
+<20:36:01> 
+Current server tick:
+389199
+<20:36:01> Held weapon: tf_weapon_minigun
+<20:36:01> Threshold: 12 (shot-gated: yes)
+<20:36:25> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 14 on snowplow.
+Detections so far: 4.
+<20:36:25> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:36:25> 
+Network:
+ 252.82 ms ping
+ 11.96 loss
+ 2.32 inchoke
+ 0.23 outchoke
+ 2.55 totalchoke
+ 139.30 kbps rate
+ 52.98 pps rate
+<20:36:25> 
+More network:
+ Approx client cmdrate: ≈52 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:36:25> 
+Previous cmdnums:
+0 441785
+1 441770
+2 441769
+3 441768
+4 441767
+<20:36:25> 
+Previous tickcounts:
+0 390777
+1 390776
+2 390775
+3 390774
+4 390773
+<20:36:25> 
+Current server tick:
+390788
+<20:36:25> Held weapon: tf_weapon_minigun
+<20:36:25> Threshold: 32 (shot-gated: no)
+<20:36:32> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 47 on snowplow.
+Detections so far: 5.
+<20:36:32> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:36:32> 
+Network:
+ 270.73 ms ping
+ 8.96 loss
+ 3.75 inchoke
+ 0.62 outchoke
+ 4.36 totalchoke
+ 145.19 kbps rate
+ 38.99 pps rate
+<20:36:32> 
+More network:
+ Approx client cmdrate: ≈38 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:36:32> 
+Previous cmdnums:
+0 442196
+1 442148
+2 442147
+3 442146
+4 442145
+<20:36:32> 
+Previous tickcounts:
+0 391191
+1 391190
+2 391189
+3 391188
+4 391187
+<20:36:32> 
+Current server tick:
+391198
+<20:36:32> Held weapon: tf_weapon_minigun
+<20:36:32> Threshold: 12 (shot-gated: yes)
+<20:36:32> Demo file: auto-20261218-2028-pl_badwater.dem. Demo tick: 33796
+<20:37:35> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 60 on snowplow.
+Detections so far: 6.
+<20:37:35> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:37:35> 
+Network:
+ 253.42 ms ping
+ 8.87 loss
+ 4.48 inchoke
+ 2.11 outchoke
+ 6.59 totalchoke
+ 131.63 kbps rate
+ 44.59 pps rate
+<20:37:35> 
+More network:
+ Approx client cmdrate: ≈44 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:37:35> 
+Previous cmdnums:
+0 446368
+1 446307
+2 446306
+3 446305
+4 446304
+<20:37:35> 
+Previous tickcounts:
+0 395364
+1 395363
+2 395362
+3 395361
+4 395360
+<20:37:35> 
+Current server tick:
+395370
+<20:37:35> Held weapon: tf_weapon_minigun
+<20:37:35> Threshold: 32 (shot-gated: no)
+<20:37:50> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 47 on snowplow.
+Detections so far: 7.
+<20:37:50> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:37:50> 
+Network:
+ 225.39 ms ping
+ 13.67 loss
+ 2.51 inchoke
+ 3.52 outchoke
+ 6.03 totalchoke
+ 142.83 kbps rate
+ 41.38 pps rate
+<20:37:50> 
+More network:
+ Approx client cmdrate: ≈41 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:37:50> 
+Previous cmdnums:
+0 447374
+1 447326
+2 447325
+3 447324
+4 447323
+<20:37:50> 
+Previous tickcounts:
+0 396369
+1 396368
+2 396367
+3 396366
+4 396365
+<20:37:50> 
+Current server tick:
+396376
+<20:37:50> Held weapon: tf_weapon_minigun
+<20:37:50> Threshold: 12 (shot-gated: yes)
+<20:37:55> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 26 on snowplow.
+Detections so far: 8.
+<20:37:55> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:37:55> 
+Network:
+ 252.60 ms ping
+ 14.59 loss
+ 7.15 inchoke
+ 1.00 outchoke
+ 8.15 totalchoke
+ 143.31 kbps rate
+ 52.15 pps rate
+<20:37:55> 
+More network:
+ Approx client cmdrate: ≈52 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:37:55> 
+Previous cmdnums:
+0 447725
+1 447698
+2 447697
+3 447696
+4 447695
+<20:37:55> 
+Previous tickcounts:
+0 396716
+1 396715
+2 396714
+3 396713
+4 396712
+<20:37:55> 
+Current server tick:
+396728
+<20:37:55> Held weapon: tf_weapon_minigun
+<20:37:55> Threshold: 12 (shot-gated: yes)
+<20:39:45> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 14 on snowplow.
+Detections so far: 9.
+<20:39:45> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:39:45> 
+Network:
+ 243.01 ms ping
+ 12.50 loss
+ 4.02 inchoke
+ 2.48 outchoke
+ 6.51 totalchoke
+ 122.96 kbps rate
+ 40.67 pps rate
+<20:39:45> 
+More network:
+ Approx client cmdrate: ≈40 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:39:45> 
+Previous cmdnums:
+0 454989
+1 454974
+2 454973
+3 454972
+4 454971
+<20:39:45> 
+Previous tickcounts:
+0 403982
+1 403981
+2 403980
+3 403979
+4 403978
+<20:39:45> 
+Current server tick:
+403991
+<20:39:45> Held weapon: tf_weapon_minigun
+<20:39:45> Threshold: 12 (shot-gated: yes)
+<20:39:47> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 31 on snowplow.
+Detections so far: 10.
+<20:39:47> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:39:47> 
+Network:
+ 282.97 ms ping
+ 17.93 loss
+ 4.69 inchoke
+ 4.00 outchoke
+ 8.69 totalchoke
+ 127.52 kbps rate
+ 45.27 pps rate
+<20:39:47> 
+More network:
+ Approx client cmdrate: ≈45 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:39:47> 
+Previous cmdnums:
+0 455115
+1 455083
+2 455082
+3 455081
+4 455080
+<20:39:47> 
+Previous tickcounts:
+0 404108
+1 404107
+2 404106
+3 404105
+4 404104
+<20:39:47> 
+Current server tick:
+404117
+<20:39:47> Held weapon: tf_weapon_minigun
+<20:39:47> Threshold: 12 (shot-gated: yes)
+<20:39:47> Demo file: auto-20261218-2028-pl_badwater.dem. Demo tick: 46715
+<20:39:48> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 31 on snowplow.
+Detections so far: 11.
+<20:39:48> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:39:48> 
+Network:
+ 197.45 ms ping
+ 10.71 loss
+ 4.33 inchoke
+ 1.45 outchoke
+ 5.78 totalchoke
+ 137.80 kbps rate
+ 51.32 pps rate
+<20:39:48> 
+More network:
+ Approx client cmdrate: ≈51 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:39:48> 
+Previous cmdnums:
+0 455169
+1 455137
+2 455136
+3 455135
+4 455134
+<20:39:48> 
+Previous tickcounts:
+0 404160
+1 404159
+2 404158
+3 404157
+4 404156
+<20:39:48> 
+Current server tick:
+404171
+<20:39:48> Held weapon: tf_weapon_minigun
+<20:39:48> Threshold: 32 (shot-gated: no)
+<20:39:58> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 47 on snowplow.
+Detections so far: 12.
+<20:39:58> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:39:58> 
+Network:
+ 238.01 ms ping
+ 8.66 loss
+ 10.48 inchoke
+ 0.88 outchoke
+ 11.36 totalchoke
+ 156.94 kbps rate
+ 47.75 pps rate
+<20:39:58> 
+More network:
+ Approx client cmdrate: ≈47 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:39:58> 
+Previous cmdnums:
+0 455813
+1 455765
+2 455764
+3 455763
+4 455762
+<20:39:58> 
+Previous tickcounts:
+0 404805
+1 404804
+2 404803
+3 404802
+4 404801
+<20:39:58> 
+Current server tick:
+404814
+<20:39:58> Held weapon: tf_weapon_minigun
+<20:39:58> Threshold: 32 (shot-gated: no)
+<20:40:12> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 60 on snowplow.
+Detections so far: 13.
+<20:40:12> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:40:12> 
+Network:
+ 285.92 ms ping
+ 13.92 loss
+ 11.12 inchoke
+ 0.76 outchoke
+ 11.88 totalchoke
+ 126.38 kbps rate
+ 52.78 pps rate
+<20:40:12> 
+More network:
+ Approx client cmdrate: ≈52 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:40:12> 
+Previous cmdnums:
+0 456724
+1 456663
+2 456662
+3 456661
+4 456660
+<20:40:12> 
+Previous tickcounts:
+0 405718
+1 405717
+2 405716
+3 405715
+4 405714
+<20:40:12> 
+Current server tick:
+405726
+<20:40:12> Held weapon: tf_weapon_minigun
+<20:40:12> Threshold: 12 (shot-gated: yes)
+<20:42:39> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 17 on snowplow.
+Detections so far: 14.
+<20:42:39> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:42:39> 
+Network:
+ 276.44 ms ping
+ 7.83 loss
+ 5.40 inchoke
+ 3.40 outchoke
+ 8.80 totalchoke
+ 145.76 kbps rate
+ 55.62 pps rate
+<20:42:39> 
+More network:
+ Approx client cmdrate: ≈55 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:42:39> 
+Previous cmdnums:
+0 466471
+1 466453
+2 466452
+3 466451
+4 466450
+<20:42:39> 
+Previous tickcounts:
+0 415462
+1 415461
+2 415460
+3 415459
+4 415458
+<20:42:39> 
+Current server tick:
+415473
+<20:42:39> Held weapon: tf_weapon_minigun
+<20:42:39> Threshold: 12 (shot-gated: yes)
+<20:43:47> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 26 on snowplow.
+Detections so far: 15.
+<20:43:47> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:43:47> 
+Network:
+ 289.90 ms ping
+ 9.84 loss
+ 6.99 inchoke
+ 0.62 outchoke
+ 7.62 totalchoke
+ 120.41 kbps rate
+ 39.03 pps rate
+<20:43:47> 
+More network:
+ Approx client cmdrate: ≈39 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:43:47> 
+Previous cmdnums:
+0 470955
+1 470928
+2 470927
+3 470926
+4 470925
+<20:43:47> 
+Previous tickcounts:
+0 419951
+1 419950
+2 419949
+3 419948
+4 419947
+<20:43:47> 
+Current server tick:
+419957
+<20:43:47> Held weapon: tf_weapon_minigun
+<20:43:47> Threshold: 12 (shot-gated: yes)
+<20:43:47> Demo file: auto-20261218-2028-pl_badwater.dem. Demo tick: 62555
+<20:45:47> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 31 on snowplow.
+Detections so far: 16.
+<20:45:47> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:45:47> 
+Network:
+ 269.99 ms ping
+ 12.50 loss
+ 3.26 inchoke
+ 3.76 outchoke
+ 7.01 totalchoke
+ 118.52 kbps rate
+ 47.45 pps rate
+<20:45:47> 
+More network:
+ Approx client cmdrate: ≈47 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:45:47> 
+Previous cmdnums:
+0 478846
+1 478814
+2 478813
+3 478812
+4 478811
+<20:45:47> 
+Previous tickcounts:
+0 427837
+1 427836
+2 427835
+3 427834
+4 427833
+<20:45:47> 
+Current server tick:
+427849
+<20:45:47> Held weapon: tf_weapon_minigun
+<20:45:47> Threshold: 32 (shot-gated: no)
+<20:46:01> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 26 on snowplow.
+Detections so far: 17.
+<20:46:01> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:46:01> 
+Network:
+ 270.46 ms ping
+ 14.54 loss
+ 6.10 inchoke
+ 1.20 outchoke
+ 7.30 totalchoke
+ 123.55 kbps rate
+ 50.03 pps rate
+<20:46:01> 
+More network:
+ Approx client cmdrate: ≈50 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:46:01> 
+Previous cmdnums:
+0 479791
+1 479764
+2 479763
+3 479762
+4 479761
+<20:46:01> 
+Previous tickcounts:
+0 428783
+1 428782
+2 428781
+3 428780
+4 428779
+<20:46:01> 
+Current server tick:
+428792
+<20:46:01> Held weapon: tf_weapon_minigun
+<20:46:01> Threshold: 12 (shot-gated: yes)
+<20:47:05> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 17 on snowplow.
+Detections so far: 18.
+<20:47:05> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:47:05> 
+Network:
+ 240.52 ms ping
+ 12.54 loss
+ 4.43 inchoke
+ 2.78 outchoke
+ 7.21 totalchoke
+ 155.90 kbps rate
+ 45.38 pps rate
+<20:47:05> 
+More network:
+ Approx client cmdrate: ≈45 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:47:05> 
+Previous cmdnums:
+0 483999
+1 483981
+2 483980
+3 483979
+4 483978
+<20:47:05> 
+Previous tickcounts:
+0 432990
+1 432989
+2 432988
+3 432987
+4 432986
+<20:47:05> 
+Current server tick:
+433002
+<20:47:05> Held weapon: tf_weapon_minigun
+<20:47:05> Threshold: 12 (shot-gated: yes)
+<20:48:58> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 14 on snowplow.
+Detections so far: 19.
+<20:48:58> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:48:58> 
+Network:
+ 282.89 ms ping
+ 14.98 loss
+ 3.36 inchoke
+ 1.36 outchoke
+ 4.73 totalchoke
+ 98.46 kbps rate
+ 56.64 pps rate
+<20:48:58> 
+More network:
+ Approx client cmdrate: ≈56 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:48:58> 
+Previous cmdnums:
+0 491467
+1 491452
+2 491451
+3 491450
+4 491449
+<20:48:58> 
+Previous tickcounts:
+0 440463
+1 440462
+2 440461
+3 440460
+4 440459
+<20:48:58> 
+Current server tick:
+440469
+<20:48:58> Held weapon: tf_weapon_minigun
+<20:48:58> Threshold: 12 (shot-gated: yes)
+<20:51:01> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 38 on snowplow.
+Detections so far: 20.
+<20:51:01> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:51:01> 
+Network:
+ 252.26 ms ping
+ 15.75 loss
+ 5.34 inchoke
+ 0.28 outchoke
+ 5.62 totalchoke
+ 100.34 kbps rate
+ 52.90 pps rate
+<20:51:01> 
+More network:
+ Approx client cmdrate: ≈52 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:51:01> 
+Previous cmdnums:
+0 499579
+1 499540
+2 499539
+3 499538
+4 499537
+<20:51:01> 
+Previous tickcounts:
+0 448570
+1 448569
+2 448568
+3 448567
+4 448566
+<20:51:01> 
+Current server tick:
+448580
+<20:51:01> Held weapon: tf_weapon_minigun
+<20:51:01> Threshold: 32 (shot-gated: no)
+<20:51:01> Demo file: auto-20261218-2028-pl_badwater.dem. Demo tick: 91179
+<20:51:09> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 31 on snowplow.
+Detections so far: 21.
+<20:51:09> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:51:09> 
+Network:
+ 220.69 ms ping
+ 14.20 loss
+ 10.82 inchoke
+ 2.64 outchoke
+ 13.47 totalchoke
+ 103.89 kbps rate
+ 54.63 pps rate
+<20:51:09> 
+More network:
+ Approx client cmdrate: ≈54 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:51:09> 
+Previous cmdnums:
+0 500076
+1 500044
+2 500043
+3 500042
+4 500041
+<20:51:09> 
+Previous tickcounts:
+0 449069
+1 449068
+2 449067
+3 449066
+4 449065
+<20:51:09> 
+Current server tick:
+449078
+<20:51:09> Held weapon: tf_weapon_minigun
+<20:51:09> Threshold: 12 (shot-gated: yes)
+<20:54:10> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 38 on snowplow.
+Detections so far: 22.
+<20:54:10> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:54:10> 
+Network:
+ 201.48 ms ping
+ 10.94 loss
+ 10.67 inchoke
+ 3.93 outchoke
+ 14.60 totalchoke
+ 111.28 kbps rate
+ 44.76 pps rate
+<20:54:10> 
+More network:
+ Approx client cmdrate: ≈44 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:54:10> 
+Previous cmdnums:
+0 512054
+1 512015
+2 512014
+3 512013
+4 512012
+<20:54:10> 
+Previous tickcounts:
+0 461051
+1 461050
+2 461049
+3 461048
+4 461047
+<20:54:10> 
+Current server tick:
+461056
+<20:54:10> Held weapon: tf_weapon_minigun
+<20:54:10> Threshold: 12 (shot-gated: yes)
+<20:57:01> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 26 on snowplow.
+Detections so far: 23.
+<20:57:01> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<20:57:01> 
+Network:
+ 236.01 ms ping
+ 9.50 loss
+ 5.42 inchoke
+ 3.27 outchoke
+ 8.69 totalchoke
+ 123.40 kbps rate
+ 50.65 pps rate
+<20:57:01> 
+More network:
+ Approx client cmdrate: ≈50 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<20:57:01> 
+Previous cmdnums:
+0 523371
+1 523344
+2 523343
+3 523342
+4 523341
+<20:57:01> 
+Previous tickcounts:
+0 472363
+1 472362
+2 472361
+3 472360
+4 472359
+<20:57:01> 
+Current server tick:
+472373
+<20:57:01> Held weapon: tf_weapon_minigun
+<20:57:01> Threshold: 12 (shot-gated: yes)
+<21:07:01> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 22 on snowplow.
+Detections so far: 1.
+<21:07:01> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<21:07:01> 
+Network:
+ 269.13 ms ping
+ 6.89 loss
+ 5.26 inchoke
+ 1.39 outchoke
+ 6.64 totalchoke
+ 98.11 kbps rate
+ 52.50 pps rate
+<21:07:01> 
+More network:
+ Approx client cmdrate: ≈52 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? no
+<21:07:01> 
+Previous cmdnums:
+0 562917
+1 562894
+2 562893
+3 562892
+4 562891
+<21:07:01> 
+Previous tickcounts:
+0 511911
+1 511910
+2 511909
+3 511908
+4 511907
+<21:07:01> 
+Current server tick:
+511919
+<21:07:01> Held weapon: tf_weapon_minigun
+<21:07:01> Threshold: 12 (shot-gated: yes)
+<21:15:16> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 60 on snowplow.
+Detections so far: 2.
+<21:15:16> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<21:15:16> 
+Network:
+ 200.25 ms ping
+ 12.27 loss
+ 4.12 inchoke
+ 0.47 outchoke
+ 4.59 totalchoke
+ 143.42 kbps rate
+ 48.17 pps rate
+<21:15:16> 
+More network:
+ Approx client cmdrate: ≈48 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? no
+<21:15:16> 
+Previous cmdnums:
+0 595625
+1 595564
+2 595563
+3 595562
+4 595561
+<21:15:16> 
+Previous tickcounts:
+0 544619
+1 544618
+2 544617
+3 544616
+4 544615
+<21:15:16> 
+Current server tick:
+544628
+<21:15:16> Held weapon: tf_weapon_minigun
+<21:15:16> Threshold: 12 (shot-gated: yes)
+<21:15:43> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 26 on snowplow.
+Detections so far: 3.
+<21:15:43> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<21:15:43> 
+Network:
+ 264.65 ms ping
+ 6.86 loss
+ 7.43 inchoke
+ 0.76 outchoke
+ 8.19 totalchoke
+ 104.66 kbps rate
+ 52.27 pps rate
+<21:15:43> 
+More network:
+ Approx client cmdrate: ≈52 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? no
+<21:15:43> 
+Previous cmdnums:
+0 597415
+1 597388
+2 597387
+3 597386
+4 597385
+<21:15:43> 
+Previous tickcounts:
+0 546406
+1 546405
+2 546404
+3 546403
+4 546402
+<21:15:43> 
+Current server tick:
+546417
+<21:15:43> Held weapon: tf_weapon_minigun
+<21:15:43> Threshold: 12 (shot-gated: yes)
+<21:17:48> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 60 on snowplow.
+Detections so far: 4.
+<21:17:48> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<21:17:48> 
+Network:
+ 267.50 ms ping
+ 10.81 loss
+ 7.62 inchoke
+ 2.65 outchoke
+ 10.28 totalchoke
+ 131.23 kbps rate
+ 43.58 pps rate
+<21:17:48> 
+More network:
+ Approx client cmdrate: ≈43 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? no
+<21:17:48> 
+Previous cmdnums:
+0 605661
+1 605600
+2 605599
+3 605598
+4 605597
+<21:17:48> 
+Previous tickcounts:
+0 554658
+1 554657
+2 554656
+3 554655
+4 554654
+<21:17:48> 
+Current server tick:
+554664
+<21:17:48> Held weapon: tf_weapon_minigun
+<21:17:48> Threshold: 32 (shot-gated: no)
+<21:19:55> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 60 on snowplow.
+Detections so far: 5.
+<21:19:55> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<21:19:55> 
+Network:
+ 246.47 ms ping
+ 17.97 loss
+ 7.67 inchoke
+ 2.01 outchoke
+ 9.69 totalchoke
+ 132.68 kbps rate
+ 38.51 pps rate
+<21:19:55> 
+More network:
+ Approx client cmdrate: ≈38 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? yes
+ SequentialCmdnum? no
+<21:19:55> 
+Previous cmdnums:
+0 614018
+1 613957
+2 613956
+3 613955
+4 613954
+<21:19:55> 
+Previous tickcounts:
+0 563014
+1 563013
+2 563012
+3 563011
+4 563010
+<21:19:55> 
+Current server tick:
+563019
+<21:19:55> Held weapon: tf_weapon_minigun
+<21:19:55> Threshold: 12 (shot-gated: yes)
+<21:19:55> Demo file: auto-20261218-2102-ctf_2fort.dem. Demo tick: 70978
+<21:24:33> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 14 on snowplow.
+Detections so far: 6.
+<21:24:33> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<21:24:33> 
+Network:
+ 194.20 ms ping
+ 9.39 loss
+ 10.93 inchoke
+ 3.12 outchoke
+ 14.05 totalchoke
+ 154.17 kbps rate
+ 41.37 pps rate
+<21:24:33> 
+More network:
+ Approx client cmdrate: ≈41 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? no
+<21:24:33> 
+Previous cmdnums:
+0 632395
+1 632380
+2 632379
+3 632378
+4 632377
+<21:24:33> 
+Previous tickcounts:
+0 581388
+1 581387
+2 581386
+3 581385
+4 581384
+<21:24:33> 
+Current server tick:
+581398
+<21:24:33> Held weapon: tf_weapon_minigun
+<21:24:33> Threshold: 12 (shot-gated: yes)
+<21:28:53> 
+
+----------
+
+[StAC] Cmdnum SPIKE of 38 on snowplow.
+Detections so far: 7.
+<21:28:53> 
+ Player: snowplow<20><[U:1:4247635637]><>
+ StAC cached SteamID: STEAM_0:1:2123817818
+<21:28:53> 
+Network:
+ 204.38 ms ping
+ 7.20 loss
+ 4.06 inchoke
+ 0.13 outchoke
+ 4.20 totalchoke
+ 150.77 kbps rate
+ 53.47 pps rate
+<21:28:53> 
+More network:
+ Approx client cmdrate: ≈53 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? no
+<21:28:53> 
+Previous cmdnums:
+0 649558
+1 649519
+2 649518
+3 649517
+4 649516
+<21:28:53> 
+Previous tickcounts:
+0 598555
+1 598554
+2 598553
+3 598552
+4 598551
+<21:28:53> 
+Current server tick:
+598560
+<21:28:53> Held weapon: tf_weapon_minigun
+<21:28:53> Threshold: 32 (shot-gated: no)

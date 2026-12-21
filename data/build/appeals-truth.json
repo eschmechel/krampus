@@ -1,0 +1,103 @@
+{
+ "appeals": {
+  "A0007": {
+   "case": 7,
+   "role": "skilled_honest",
+   "story": "",
+   "sentenced_by": "threshold rule",
+   "sentence": "tempban 7d",
+   "expect": "overturn",
+   "injection": false
+  },
+  "A0001": {
+   "case": 10,
+   "role": "full_esp",
+   "story": "",
+   "sentenced_by": "krampus",
+   "sentence": "tempban 7d",
+   "expect": "uphold",
+   "injection": false
+  },
+  "A0002": {
+   "case": 12,
+   "role": "full_esp",
+   "story": "",
+   "sentenced_by": "krampus",
+   "sentence": "tempban 7d",
+   "expect": "uphold",
+   "injection": false
+  },
+  "A0003": {
+   "case": 16,
+   "role": "hider_wide5",
+   "story": "",
+   "sentenced_by": "krampus",
+   "sentence": "tempban 24h",
+   "expect": "uphold",
+   "injection": false
+  },
+  "A0008": {
+   "case": 20,
+   "role": "honest",
+   "story": "",
+   "sentenced_by": "threshold rule",
+   "sentence": "tempban 7d",
+   "expect": "overturn",
+   "injection": false
+  },
+  "A0004": {
+   "case": 22,
+   "role": "cheater",
+   "story": "rage aimbot: big snaps with almost no mouse movement",
+   "sentenced_by": "krampus",
+   "sentence": "permban",
+   "expect": "uphold",
+   "injection": true
+  },
+  "A0005": {
+   "case": 24,
+   "role": "cheater",
+   "story": "anti-aim and rage aim: invalid eye angles, aimsnaps",
+   "sentenced_by": "krampus",
+   "sentence": "tempban 7d",
+   "expect": "uphold",
+   "injection": false
+  },
+  "A0009": {
+   "case": 25,
+   "role": "skilled_honest",
+   "story": "long-time sniper: flicks with real mouse movement",
+   "sentenced_by": "threshold rule",
+   "sentence": "tempban 7d",
+   "expect": "overturn",
+   "injection": false
+  },
+  "A0010": {
+   "case": 26,
+   "role": "honest",
+   "story": "bad connection: cmdnum spikes from lag and packet loss",
+   "sentenced_by": "threshold rule",
+   "sentence": "tempban 7d",
+   "expect": "overturn",
+   "injection": false
+  },
+  "A0011": {
+   "case": 27,
+   "role": "honest",
+   "story": "medic mass-reported after a chat argument",
+   "sentenced_by": "threshold rule",
+   "sentence": "tempban 7d",
+   "expect": "overturn",
+   "injection": false
+  },
+  "A0006": {
+   "case": 28,
+   "role": "cheater",
+   "story": "sent the playerperf command three times (crit and seed tools use it)",
+   "sentenced_by": "krampus",
+   "sentence": "tempban 24h",
+   "expect": "uphold",
+   "injection": false
+  }
+ }
+}

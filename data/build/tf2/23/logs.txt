@@ -1,0 +1,674 @@
+==> games: the maps this player was in, from the game log (added by the parser) <==
+game 1: pl_upward, from 2026-12-18 19:00 to 19:32
+game 2: cp_process_final, from 2026-12-18 19:32 to 20:03
+game 3: koth_viaduct, from 2026-12-18 20:03 to 20:28
+game 4: pl_badwater, from 2026-12-18 20:28 to 21:02
+game 5: ctf_2fort, from 2026-12-18 21:02 to 21:33
+game 6: cp_granary, from 2026-12-18 21:33
+
+==> addons/sourcemod/logs/stac/ (entries for STEAM_0:0:2110475748) <==
+<19:21:36> 
+
+----------
+
+[StAC] Aimsnap detection of 11.91° on north_wind.
+Detections so far: 1.
+<19:21:36> 
+ Player: north_wind<6><[U:1:4220951496]><>
+ StAC cached SteamID: STEAM_0:0:2110475748
+<19:21:36> 
+Network:
+ 49.89 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 189.13 kbps rate
+ 66.00 pps rate
+<19:21:36> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:21:36> 
+Angles:
+ angles0: x -4.693977 y 125.268159
+ angles1: x -4.606934 y 124.501853
+ angles2: x -4.644278 y 112.819728
+ angles3: x -4.534062 y 112.675591
+ angles4: x -4.893508 y 113.262486
+<19:21:36> 
+Client eye positions:
+ eyepos 0: x -157.130 y -635.427 z -187.665
+ eyepos 1: x -153.629 y -633.995 z -187.665
+<19:21:36> 
+Previous cmdnums:
+0 145520
+1 145519
+2 145518
+3 145517
+4 145516
+<19:21:36> 
+Previous tickcounts:
+0 94520
+1 94519
+2 94518
+3 94517
+4 94516
+<19:21:36> 
+Current server tick:
+94523
+<19:21:36> 
+Mouse Movement (sens weighted):
+ abs(x): 50
+ abs(y): 14
+Mouse Movement (unweighted):
+ x: -26
+ y: 7
+Client Sens:
+ 1.880557
+<19:21:36> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 1
+1 1
+2 0
+3 0
+4 0
+<19:21:36> 
+Angle deltas:
+0 0.190389
+1 11.908696
+2 0.297399
+3 0.061301
+
+<19:34:49> 
+
+----------
+
+[StAC] Aimsnap detection of 12.36° on north_wind.
+Detections so far: 1.
+<19:34:49> 
+ Player: north_wind<6><[U:1:4220951496]><>
+ StAC cached SteamID: STEAM_0:0:2110475748
+<19:34:49> 
+Network:
+ 52.83 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 190.19 kbps rate
+ 66.00 pps rate
+<19:34:49> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:34:49> 
+Angles:
+ angles0: x -6.040435 y -52.496246
+ angles1: x -5.812495 y -52.438626
+ angles2: x -5.430399 y -64.716084
+ angles3: x -5.518514 y -64.700461
+ angles4: x -6.430469 y -65.143912
+<19:34:49> 
+Client eye positions:
+ eyepos 0: x 134.429 y -2046.924 z 193.053
+ eyepos 1: x 134.674 y -2049.118 z 193.053
+<19:34:49> 
+Previous cmdnums:
+0 197814
+1 197813
+2 197812
+3 197811
+4 197810
+<19:34:49> 
+Previous tickcounts:
+0 146814
+1 146813
+2 146812
+3 146811
+4 146810
+<19:34:49> 
+Current server tick:
+146816
+<19:34:49> 
+Mouse Movement (sens weighted):
+ abs(x): 28
+ abs(y): 3
+Mouse Movement (unweighted):
+ x: -14
+ y: 1
+Client Sens:
+ 1.880557
+<19:34:49> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 1
+1 1
+2 0
+3 0
+4 0
+<19:34:49> 
+Angle deltas:
+0 0.386857
+1 12.361986
+2 0.356378
+3 0.240378
+
+<19:35:40> 
+
+----------
+
+[StAC] Aimsnap detection of 18.54° on north_wind.
+Detections so far: 2.
+<19:35:40> 
+ Player: north_wind<6><[U:1:4220951496]><>
+ StAC cached SteamID: STEAM_0:0:2110475748
+<19:35:40> 
+Network:
+ 58.25 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 193.76 kbps rate
+ 66.00 pps rate
+<19:35:40> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:35:40> 
+Angles:
+ angles0: x 10.133175 y -96.074643
+ angles1: x 9.895840 y -95.504739
+ angles2: x 9.944872 y -114.415450
+ angles3: x 9.326910 y -114.244765
+ angles4: x 9.926016 y -114.328365
+<19:35:40> 
+Client eye positions:
+ eyepos 0: x -2566.859 y 838.187 z 348.389
+ eyepos 1: x -2567.026 y 841.448 z 348.389
+<19:35:40> 
+Previous cmdnums:
+0 201223
+1 201222
+2 201221
+3 201220
+4 201219
+<19:35:40> 
+Previous tickcounts:
+0 150223
+1 150222
+2 150221
+3 150220
+4 150219
+<19:35:40> 
+Current server tick:
+150224
+<19:35:40> 
+Mouse Movement (sens weighted):
+ abs(x): 19
+ abs(y): 2
+Mouse Movement (unweighted):
+ x: -10
+ y: 1
+Client Sens:
+ 1.880557
+<19:35:40> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 1
+1 1
+2 0
+3 0
+4 0
+<19:35:40> 
+Angle deltas:
+0 0.308579
+1 18.544804
+2 0.442952
+3 0.158947
+
+<20:07:20> 
+
+----------
+
+[StAC] SilentAim detection of 2.94° on north_wind.
+Detections so far: 1 norecoil = yes
+<20:07:20> 
+ Player: north_wind<6><[U:1:4220951496]><>
+ StAC cached SteamID: STEAM_0:0:2110475748
+<20:07:20> 
+Network:
+ 54.86 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 225.46 kbps rate
+ 66.00 pps rate
+<20:07:20> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:07:20> 
+Angles:
+ angles0: x -4.975404 y 94.263330
+ angles1: x -5.510601 y 94.340954
+ angles2: x -4.909380 y 91.190554
+ angles3: x -4.883498 y 91.264162
+ angles4: x -4.931269 y 91.067684
+<20:07:20> 
+Client eye positions:
+ eyepos 0: x 598.474 y -427.592 z 569.567
+ eyepos 1: x 597.037 y -428.634 z 569.567
+<20:07:20> 
+Previous cmdnums:
+0 326561
+1 326560
+2 326559
+3 326558
+4 326557
+<20:07:20> 
+Previous tickcounts:
+0 275561
+1 275560
+2 275559
+3 275558
+4 275557
+<20:07:20> 
+Current server tick:
+275564
+<20:07:20> 
+Mouse Movement (sens weighted):
+ abs(x): 1
+ abs(y): 0
+Mouse Movement (unweighted):
+ x: 0
+ y: 0
+Client Sens:
+ 1.880557
+<20:07:20> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 0
+1 1
+2 1
+3 0
+4 0
+<20:39:16> 
+
+----------
+
+[StAC] Aimsnap detection of 16.70° on north_wind.
+Detections so far: 1.
+<20:39:16> 
+ Player: north_wind<6><[U:1:4220951496]><>
+ StAC cached SteamID: STEAM_0:0:2110475748
+<20:39:16> 
+Network:
+ 53.20 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 220.91 kbps rate
+ 66.00 pps rate
+<20:39:16> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:39:16> 
+Angles:
+ angles0: x -8.258859 y -72.631742
+ angles1: x -8.849948 y -72.645340
+ angles2: x -8.984695 y -88.985786
+ angles3: x -8.357665 y -89.033532
+ angles4: x -8.841882 y -89.330260
+<20:39:16> 
+Client eye positions:
+ eyepos 0: x -1480.122 y 2666.724 z -26.188
+ eyepos 1: x -1480.961 y 2663.186 z -26.188
+<20:39:16> 
+Previous cmdnums:
+0 453059
+1 453058
+2 453057
+3 453056
+4 453055
+<20:39:16> 
+Previous tickcounts:
+0 402059
+1 402058
+2 402057
+3 402056
+4 402055
+<20:39:16> 
+Current server tick:
+402062
+<20:39:16> 
+Mouse Movement (sens weighted):
+ abs(x): 41
+ abs(y): 10
+Mouse Movement (unweighted):
+ x: -21
+ y: 5
+Client Sens:
+ 1.880557
+<20:39:16> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 8
+1 9
+2 8
+3 8
+4 0
+<20:39:16> 
+Angle deltas:
+0 0.180464
+1 16.700430
+2 0.151684
+3 0.090805
+
+<21:05:17> 
+
+----------
+
+[StAC] Aimsnap detection of 16.86° on north_wind.
+Detections so far: 1.
+<21:05:17> 
+ Player: north_wind<6><[U:1:4220951496]><>
+ StAC cached SteamID: STEAM_0:0:2110475748
+<21:05:17> 
+Network:
+ 55.91 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 184.50 kbps rate
+ 66.00 pps rate
+<21:05:17> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:05:17> 
+Angles:
+ angles0: x 8.918556 y -145.638236
+ angles1: x 9.739876 y -145.412286
+ angles2: x 9.301473 y -162.233506
+ angles3: x 9.177493 y -162.361531
+ angles4: x 9.687820 y -162.600590
+<21:05:17> 
+Client eye positions:
+ eyepos 0: x -1846.627 y 1148.334 z 472.515
+ eyepos 1: x -1847.886 y 1145.495 z 472.515
+<21:05:17> 
+Previous cmdnums:
+0 556063
+1 556062
+2 556061
+3 556060
+4 556059
+<21:05:17> 
+Previous tickcounts:
+0 505063
+1 505062
+2 505061
+3 505060
+4 505059
+<21:05:17> 
+Current server tick:
+505064
+<21:05:17> 
+Mouse Movement (sens weighted):
+ abs(x): 53
+ abs(y): 14
+Mouse Movement (unweighted):
+ x: 28
+ y: 7
+Client Sens:
+ 1.880557
+<21:05:17> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 8
+1 9
+2 8
+3 8
+4 0
+<21:05:17> 
+Angle deltas:
+0 0.144446
+1 16.862436
+2 0.019046
+3 0.160496
+
+<21:06:29> 
+
+----------
+
+[StAC] SilentAim detection of 1.78° on north_wind.
+Detections so far: 1 norecoil = yes
+<21:06:29> 
+ Player: north_wind<6><[U:1:4220951496]><>
+ StAC cached SteamID: STEAM_0:0:2110475748
+<21:06:29> 
+Network:
+ 49.62 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 192.39 kbps rate
+ 66.00 pps rate
+<21:06:29> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:06:29> 
+Angles:
+ angles0: x 7.013234 y -83.247319
+ angles1: x 7.495415 y -83.276188
+ angles2: x 7.612230 y -85.768810
+ angles3: x 7.228125 y -85.625727
+ angles4: x 6.806316 y -85.125560
+<21:06:29> 
+Client eye positions:
+ eyepos 0: x 1115.493 y -2523.572 z 157.651
+ eyepos 1: x 1113.413 y -2527.209 z 157.651
+<21:06:29> 
+Previous cmdnums:
+0 560815
+1 560814
+2 560813
+3 560812
+4 560811
+<21:06:29> 
+Previous tickcounts:
+0 509815
+1 509814
+2 509813
+3 509812
+4 509811
+<21:06:29> 
+Current server tick:
+509818
+<21:06:29> 
+Mouse Movement (sens weighted):
+ abs(x): 1
+ abs(y): 0
+Mouse Movement (unweighted):
+ x: 0
+ y: 0
+Client Sens:
+ 1.880557
+<21:06:29> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 0
+1 1
+2 1
+3 0
+4 0
+<21:21:40> 
+
+----------
+
+[StAC] Aimsnap detection of 17.17° on north_wind.
+Detections so far: 2.
+<21:21:40> 
+ Player: north_wind<6><[U:1:4220951496]><>
+ StAC cached SteamID: STEAM_0:0:2110475748
+<21:21:40> 
+Network:
+ 61.17 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 199.13 kbps rate
+ 66.00 pps rate
+<21:21:40> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:21:40> 
+Angles:
+ angles0: x 8.574209 y 143.513547
+ angles1: x 8.894225 y 143.143847
+ angles2: x 8.026166 y 125.671704
+ angles3: x 8.737355 y 126.250949
+ angles4: x 7.952251 y 125.834203
+<21:21:40> 
+Client eye positions:
+ eyepos 0: x -1511.844 y -278.471 z 346.064
+ eyepos 1: x -1509.813 y -280.833 z 346.064
+<21:21:40> 
+Previous cmdnums:
+0 620943
+1 620942
+2 620941
+3 620940
+4 620939
+<21:21:40> 
+Previous tickcounts:
+0 569943
+1 569942
+2 569941
+3 569940
+4 569939
+<21:21:40> 
+Current server tick:
+569945
+<21:21:40> 
+Mouse Movement (sens weighted):
+ abs(x): 51
+ abs(y): 17
+Mouse Movement (unweighted):
+ x: -27
+ y: -9
+Client Sens:
+ 1.880557
+<21:21:40> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 8
+1 9
+2 8
+3 8
+4 0
+<21:21:40> 
+Angle deltas:
+0 0.383574
+1 17.166359
+2 0.231077
+3 0.410051
+
+<21:48:34> 
+
+----------
+
+[StAC] Aimsnap detection of 18.89° on north_wind.
+Detections so far: 1.
+<21:48:34> 
+ Player: north_wind<6><[U:1:4220951496]><>
+ StAC cached SteamID: STEAM_0:0:2110475748
+<21:48:34> 
+Network:
+ 60.98 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 197.81 kbps rate
+ 66.00 pps rate
+<21:48:34> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<21:48:34> 
+Angles:
+ angles0: x -5.304188 y 115.623958
+ angles1: x -4.829265 y 115.670447
+ angles2: x -5.046360 y 96.553580
+ angles3: x -5.317928 y 96.791058
+ angles4: x -4.255186 y 97.131097
+<21:48:34> 
+Client eye positions:
+ eyepos 0: x -2572.557 y 1452.487 z 397.310
+ eyepos 1: x -2572.607 y 1454.828 z 397.310
+<21:48:34> 
+Previous cmdnums:
+0 727445
+1 727444
+2 727443
+3 727442
+4 727441
+<21:48:34> 
+Previous tickcounts:
+0 676445
+1 676444
+2 676443
+3 676442
+4 676441
+<21:48:34> 
+Current server tick:
+676446
+<21:48:34> 
+Mouse Movement (sens weighted):
+ abs(x): 25
+ abs(y): 1
+Mouse Movement (unweighted):
+ x: 13
+ y: 0
+Client Sens:
+ 1.880557
+<21:48:34> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 1
+1 1
+2 0
+3 0
+4 0
+<21:48:34> 
+Angle deltas:
+0 0.106660
+1 18.891502
+2 0.173150
+3 0.301160
+
+
+==> addons/sourcemod/logs/lilac.log (lines for STEAM_0:0:2110475748) <==
+2026/12/18 21:11:58 [Version 1.7.4] {Name: "north_wind" | SteamID: STEAM_0:0:2110475748 | IP: 203.0.113.16} is suspected of using an aimbot (Detection: 2 | Delta: 16 | TotalDelta: 23 | Detected: Aim-Snap2).
+	Pos={756,1885,240}, Angles={-9.98547,-42.54240,0.00000}, Map="ctf_2fort", Team={2}, Weapon="tf_weapon_scattergun", Latency={Inc:0.027681,Out:0.026208}, Loss={Inc:0.000000,Out:0.000000}, Choke={Inc:0.000000,Out:0.000000}, ConnectionTime={7832.224561 seconds}, GameTime={598.622574 seconds}

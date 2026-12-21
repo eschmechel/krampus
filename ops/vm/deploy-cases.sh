@@ -7,8 +7,8 @@
 # case's history only on a fresh state, and a sweep must not inherit another sweep's sanctions,
 # so the old state is moved to /var/lib/krampus/server-<time>. Nothing is touched until every
 # source checks out; if the server then fails to start or a route check fails, the old cases
-# and state come back. It takes the sweep lock, so it won't run during a sweep. Runs as elliott
-# on the Krampus VM.
+# and state come back. It takes the sweep lock, so it won't run during a sweep. Runs as the
+# operator on the Krampus VM.
 set -euo pipefail
 root=/var/lib/krampus
 live=$root/cases

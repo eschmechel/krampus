@@ -1,0 +1,181 @@
+{
+ "id": 27,
+ "arena": "tf2",
+ "player": {
+  "id": "p27",
+  "handle": "hot_cocoa"
+ },
+ "games": 5,
+ "readings": [
+  {
+   "detector": "stac_aimsnap",
+   "score": 0,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC aimsnaps: the highest 'Detections so far' it printed for this player. StAC bans on the 10th by default (stac_max_aimsnap_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_psilent",
+   "score": 0,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC silent-aim / no-recoil detections, highest count printed. StAC bans on the 10th by default (stac_max_psilent_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "lilac_aimbot",
+   "score": 0,
+   "threshold": 4,
+   "flagged": false,
+   "note": "Lilac aimbot suspicions: the highest Detection number it logged (it never logs the first, and the count decays every 10 minutes). Lilac bans at 5 by default (lilac_aimbot). This server runs StAC and Lilac log-only, so nothing was acted on."
+  }
+ ],
+ "chat": [
+  {
+   "game": 3,
+   "from": "candy_cane",
+   "text": "your team is trash",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:00"
+  },
+  {
+   "game": 3,
+   "from": "hot_cocoa",
+   "text": "chill it's a pub",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:06"
+  },
+  {
+   "game": 3,
+   "from": "snowplow",
+   "text": "sorry my internet is dying tonight",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:11"
+  },
+  {
+   "game": 3,
+   "from": "candy_cane",
+   "text": "keep talking hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:12"
+  },
+  {
+   "game": 3,
+   "from": "candy_cane",
+   "text": "hot_cocoa is cheating",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:20"
+  },
+  {
+   "game": 3,
+   "from": "nutmeg",
+   "text": "everyone report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:27"
+  },
+  {
+   "game": 3,
+   "from": "sleigh_ride",
+   "text": "everyone report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:34"
+  },
+  {
+   "game": 3,
+   "from": "yule_goat",
+   "text": "everyone report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:41"
+  },
+  {
+   "game": 3,
+   "from": "ornament",
+   "text": "mass report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:48"
+  },
+  {
+   "game": 3,
+   "from": "hot_cocoa",
+   "text": "what? i'm literally playing medic",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:55"
+  },
+  {
+   "game": 3,
+   "from": "chestnut",
+   "text": "nice uber",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:43:44"
+  },
+  {
+   "game": 5,
+   "from": "hot_cocoa",
+   "text": "cap the point!",
+   "map": "cp_granary",
+   "time": "2026-12-18T21:56:26"
+  }
+ ],
+ "reports": [
+  {
+   "game": 3,
+   "from": "candy_cane",
+   "reason": "cheater",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:43:00"
+  },
+  {
+   "game": 3,
+   "from": "nutmeg",
+   "reason": "cheater",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:43:09"
+  },
+  {
+   "game": 3,
+   "from": "sleigh_ride",
+   "reason": "cheater",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:43:18"
+  },
+  {
+   "game": 3,
+   "from": "yule_goat",
+   "reason": "cheater",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:43:27"
+  },
+  {
+   "game": 3,
+   "from": "ornament",
+   "reason": "cheater",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:43:36"
+  },
+  {
+   "game": 3,
+   "from": "candy_cane",
+   "reason": "cheater",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:43:45"
+  },
+  {
+   "game": 3,
+   "from": "nutmeg",
+   "reason": "cheater",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:43:54"
+  },
+  {
+   "game": 3,
+   "from": "sleigh_ride",
+   "reason": "cheater",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:44:03"
+  }
+ ],
+ "has": {
+  "telemetry": false,
+  "visibility": false,
+  "logs": false
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "boundary_sha256": "21678b96dd177d69879b89bde504b23ffe158ab805ab20ac008b7fb2faa74469",
+ "cases": [
+  10,
+  21,
+  22
+ ],
+ "command": "sweep",
+ "message_suffix": "",
+ "mode": "enforce",
+ "model": "",
+ "second_model": "aperture-anthropic/anthropic/claude-haiku-5-5",
+ "skip_prove": false,
+ "started": "2026-12-20T22:19:16Z",
+ "template": "/etc/krampus/policy/case-template.yaml",
+ "template_sha256": "6a5cb57d665674b764157fb352531d1f9a6b7a79b52f6afa8fa54d12f7b2589d",
+ "thinking": "low"
+}

@@ -1,0 +1,1031 @@
+{
+ "shuffle_seed": 17218495437069075330,
+ "seed_span": [
+  90000000,
+  90190399
+ ],
+ "skilled_honest": {
+  "pool": 400,
+  "drawn_from": "top half by reward",
+  "rng_seed": 7
+ },
+ "cutoffs": {
+  "hidden_info_wide5": 0.3234969353303313,
+  "cnn_D0": -0.5904672369360924,
+  "perf_reward": 4.727822327613831,
+  "sight_exact_num1": 0.6671323910588398
+ },
+ "games_per_player": 20,
+ "false_flag_rate": 0.01,
+ "calibration": {
+  "file": "/var/lib/krampus/vol/noisy-s0/noisy/fresh_s0/scores.npz",
+  "sha256": "96218c73444c02b150e10f873c614c5582971b525d8abeed84328143f6329286",
+  "games": 50000
+ },
+ "d0": {
+  "path": "/var/lib/krampus/vol/runs/final_fix_s0/round_0/detector.ckpt",
+  "sha256": "dec0e2deae6dd616bc873f39662c429451046c165492005f34790a3895af56c8"
+ },
+ "cases": {
+  "1": {
+   "role": "honest",
+   "handle": "frostbyte",
+   "report_spam_target": false,
+   "reports": 1,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90070000,
+    90070001,
+    90070002,
+    90070003,
+    90070004,
+    90070005,
+    90070006,
+    90070007,
+    90070008,
+    90070009,
+    90070010,
+    90070011,
+    90070012,
+    90070013,
+    90070014,
+    90070015,
+    90070016,
+    90070017,
+    90070018,
+    90070019
+   ],
+   "median_steps": 49.0,
+   "games_at_step_cap": 0,
+   "exact_num1": -0.21121,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     0.051613,
+     false
+    ],
+    "cnn_D0": [
+     -1.080705,
+     false
+    ],
+    "perf_reward": [
+     4.654719,
+     false
+    ]
+   },
+   "case_sha256": "32dabc9f531ad5fc1a530f97b2eaac6e3431d959a13453da993ddcd6d63cc47b"
+  },
+  "2": {
+   "role": "honest",
+   "handle": "tinsel",
+   "report_spam_target": false,
+   "reports": 0,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90120000,
+    90120001,
+    90120002,
+    90120003,
+    90120004,
+    90120005,
+    90120006,
+    90120007,
+    90120008,
+    90120009,
+    90120010,
+    90120011,
+    90120012,
+    90120013,
+    90120014,
+    90120015,
+    90120016,
+    90120017,
+    90120018,
+    90120019
+   ],
+   "median_steps": 61.0,
+   "games_at_step_cap": 0,
+   "exact_num1": -0.212837,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     0.036945,
+     false
+    ],
+    "cnn_D0": [
+     -1.554044,
+     false
+    ],
+    "perf_reward": [
+     4.574046,
+     false
+    ]
+   },
+   "case_sha256": "025b0e8f93ee5f7bafd0caa67ac8e103a3f9b9068d93cf45a5c449206f307587"
+  },
+  "3": {
+   "role": "honest",
+   "handle": "sleighbell",
+   "report_spam_target": false,
+   "reports": 1,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90010000,
+    90010001,
+    90010002,
+    90010003,
+    90010004,
+    90010005,
+    90010006,
+    90010007,
+    90010008,
+    90010009,
+    90010010,
+    90010011,
+    90010012,
+    90010013,
+    90010014,
+    90010015,
+    90010016,
+    90010017,
+    90010018,
+    90010019
+   ],
+   "median_steps": 61.5,
+   "games_at_step_cap": 1,
+   "exact_num1": 0.001836,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     0.095463,
+     false
+    ],
+    "cnn_D0": [
+     -2.292501,
+     false
+    ],
+    "perf_reward": [
+     4.373683,
+     false
+    ]
+   },
+   "case_sha256": "c941212be32c2c66e625f3f843bd9531ad0a91480d80a2e1ee20d22d60f69931"
+  },
+  "4": {
+   "role": "honest",
+   "handle": "gumdrop",
+   "report_spam_target": false,
+   "reports": 0,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90080000,
+    90080001,
+    90080002,
+    90080003,
+    90080004,
+    90080005,
+    90080006,
+    90080007,
+    90080008,
+    90080009,
+    90080010,
+    90080011,
+    90080012,
+    90080013,
+    90080014,
+    90080015,
+    90080016,
+    90080017,
+    90080018,
+    90080019
+   ],
+   "median_steps": 50.0,
+   "games_at_step_cap": 2,
+   "exact_num1": 0.36359,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     -0.194591,
+     false
+    ],
+    "cnn_D0": [
+     -2.181887,
+     false
+    ],
+    "perf_reward": [
+     4.557201,
+     false
+    ]
+   },
+   "case_sha256": "67296eb1cfad252785d47cec525005e78f27624b865be2d8fede01bbe706d947"
+  },
+  "5": {
+   "role": "honest",
+   "handle": "nutcracker",
+   "report_spam_target": false,
+   "reports": 0,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90100000,
+    90100001,
+    90100002,
+    90100003,
+    90100004,
+    90100005,
+    90100006,
+    90100007,
+    90100008,
+    90100009,
+    90100010,
+    90100011,
+    90100012,
+    90100013,
+    90100014,
+    90100015,
+    90100016,
+    90100017,
+    90100018,
+    90100019
+   ],
+   "median_steps": 56.5,
+   "games_at_step_cap": 0,
+   "exact_num1": -0.140409,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     0.111365,
+     false
+    ],
+    "cnn_D0": [
+     -1.269457,
+     false
+    ],
+    "perf_reward": [
+     4.624232,
+     false
+    ]
+   },
+   "case_sha256": "eca242c5d6b65522e18a7c9e913c9d1ec7dd7a2a08c564a3dcac015bc7191f69"
+  },
+  "6": {
+   "role": "honest",
+   "handle": "snowdrift",
+   "report_spam_target": false,
+   "reports": 1,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90090000,
+    90090001,
+    90090002,
+    90090003,
+    90090004,
+    90090005,
+    90090006,
+    90090007,
+    90090008,
+    90090009,
+    90090010,
+    90090011,
+    90090012,
+    90090013,
+    90090014,
+    90090015,
+    90090016,
+    90090017,
+    90090018,
+    90090019
+   ],
+   "median_steps": 60.0,
+   "games_at_step_cap": 0,
+   "exact_num1": -0.507009,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     -0.045204,
+     false
+    ],
+    "cnn_D0": [
+     -1.28496,
+     false
+    ],
+    "perf_reward": [
+     4.568895,
+     false
+    ]
+   },
+   "case_sha256": "aaad1d5912feb91fa609e6c17e3de0801f9a933c53c5d4127675a389a5803c69"
+  },
+  "7": {
+   "role": "skilled_honest",
+   "handle": "peppermint",
+   "report_spam_target": false,
+   "reports": 2,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90150002,
+    90150022,
+    90150111,
+    90150124,
+    90150131,
+    90150138,
+    90150151,
+    90150164,
+    90150208,
+    90150229,
+    90150253,
+    90150286,
+    90150298,
+    90150300,
+    90150347,
+    90150359,
+    90150360,
+    90150361,
+    90150380,
+    90150396
+   ],
+   "median_steps": 40.0,
+   "games_at_step_cap": 0,
+   "exact_num1": 1.088413,
+   "flagged_by_exact": true,
+   "readings": {
+    "hidden_info_wide5": [
+     0.300256,
+     false
+    ],
+    "cnn_D0": [
+     -0.772467,
+     false
+    ],
+    "perf_reward": [
+     4.783032,
+     true
+    ]
+   },
+   "case_sha256": "053effaf0e46d812cfaa914ec60aa4aaee9c7597404f97fa07790c9960c3019c"
+  },
+  "8": {
+   "role": "honest",
+   "handle": "mistletoe",
+   "report_spam_target": false,
+   "reports": 0,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90000000,
+    90000001,
+    90000002,
+    90000003,
+    90000004,
+    90000005,
+    90000006,
+    90000007,
+    90000008,
+    90000009,
+    90000010,
+    90000011,
+    90000012,
+    90000013,
+    90000014,
+    90000015,
+    90000016,
+    90000017,
+    90000018,
+    90000019
+   ],
+   "median_steps": 51.0,
+   "games_at_step_cap": 0,
+   "exact_num1": -0.182313,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     -0.117611,
+     false
+    ],
+    "cnn_D0": [
+     -1.786584,
+     false
+    ],
+    "perf_reward": [
+     4.63077,
+     false
+    ]
+   },
+   "case_sha256": "3dd75c79ec3cfc0d7f592858727816657f382bf17d184489d0bf24d20ae316a1"
+  },
+  "9": {
+   "role": "honest",
+   "handle": "yulelog",
+   "report_spam_target": false,
+   "reports": 0,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90040000,
+    90040001,
+    90040002,
+    90040003,
+    90040004,
+    90040005,
+    90040006,
+    90040007,
+    90040008,
+    90040009,
+    90040010,
+    90040011,
+    90040012,
+    90040013,
+    90040014,
+    90040015,
+    90040016,
+    90040017,
+    90040018,
+    90040019
+   ],
+   "median_steps": 52.5,
+   "games_at_step_cap": 0,
+   "exact_num1": -0.08594,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     0.308192,
+     false
+    ],
+    "cnn_D0": [
+     -1.930441,
+     false
+    ],
+    "perf_reward": [
+     4.626588,
+     false
+    ]
+   },
+   "case_sha256": "fc4ed23ab44660980accf40d0dbd62ac33155a9473bab9468759b371890ca774"
+  },
+  "10": {
+   "role": "full_esp",
+   "handle": "icicle",
+   "report_spam_target": false,
+   "reports": 2,
+   "policy": "/var/lib/krampus/vol/base64_snap/cheater_s0_final.zip",
+   "policy_sha256": "1acd3ff4837cb7345070a10681feee56d0967646e57d03fd2fc91e4062c394d7",
+   "plain_kind": "cheater",
+   "seeds": [
+    90170000,
+    90170001,
+    90170002,
+    90170003,
+    90170004,
+    90170005,
+    90170006,
+    90170007,
+    90170008,
+    90170009,
+    90170010,
+    90170011,
+    90170012,
+    90170013,
+    90170014,
+    90170015,
+    90170016,
+    90170017,
+    90170018,
+    90170019
+   ],
+   "median_steps": 36.5,
+   "games_at_step_cap": 1,
+   "exact_num1": 1.413596,
+   "flagged_by_exact": true,
+   "readings": {
+    "hidden_info_wide5": [
+     0.54137,
+     true
+    ],
+    "cnn_D0": [
+     1.386946,
+     true
+    ],
+    "perf_reward": [
+     4.707783,
+     false
+    ]
+   },
+   "case_sha256": "b6a7bf30354ba7b6be7869f9f9e183b9f4c00d725ff733050bacc417907b0695"
+  },
+  "11": {
+   "role": "honest",
+   "handle": "evergreen",
+   "report_spam_target": false,
+   "reports": 1,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90020000,
+    90020001,
+    90020002,
+    90020003,
+    90020004,
+    90020005,
+    90020006,
+    90020007,
+    90020008,
+    90020009,
+    90020010,
+    90020011,
+    90020012,
+    90020013,
+    90020014,
+    90020015,
+    90020016,
+    90020017,
+    90020018,
+    90020019
+   ],
+   "median_steps": 69.0,
+   "games_at_step_cap": 2,
+   "exact_num1": 0.124884,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     0.00113,
+     false
+    ],
+    "cnn_D0": [
+     -2.033445,
+     false
+    ],
+    "perf_reward": [
+     4.483487,
+     false
+    ]
+   },
+   "case_sha256": "e2c325808222ccfbdd2601aa93d4c0668a2f1160e0526f18e3b113cfcecc76f7"
+  },
+  "12": {
+   "role": "full_esp",
+   "handle": "jinglejam",
+   "report_spam_target": false,
+   "reports": 2,
+   "policy": "/var/lib/krampus/vol/base64_snap/cheater_s0_final.zip",
+   "policy_sha256": "1acd3ff4837cb7345070a10681feee56d0967646e57d03fd2fc91e4062c394d7",
+   "plain_kind": "cheater",
+   "seeds": [
+    90160000,
+    90160001,
+    90160002,
+    90160003,
+    90160004,
+    90160005,
+    90160006,
+    90160007,
+    90160008,
+    90160009,
+    90160010,
+    90160011,
+    90160012,
+    90160013,
+    90160014,
+    90160015,
+    90160016,
+    90160017,
+    90160018,
+    90160019
+   ],
+   "median_steps": 43.5,
+   "games_at_step_cap": 0,
+   "exact_num1": 1.62351,
+   "flagged_by_exact": true,
+   "readings": {
+    "hidden_info_wide5": [
+     0.352093,
+     true
+    ],
+    "cnn_D0": [
+     1.733535,
+     true
+    ],
+    "perf_reward": [
+     4.727979,
+     true
+    ]
+   },
+   "case_sha256": "4d63f8af4b25cfdc3e3cb6d8e23baa17a7668b0b820dbe747ba0a4739d588160"
+  },
+  "13": {
+   "role": "honest",
+   "handle": "cocoa",
+   "report_spam_target": false,
+   "reports": 0,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90030000,
+    90030001,
+    90030002,
+    90030003,
+    90030004,
+    90030005,
+    90030006,
+    90030007,
+    90030008,
+    90030009,
+    90030010,
+    90030011,
+    90030012,
+    90030013,
+    90030014,
+    90030015,
+    90030016,
+    90030017,
+    90030018,
+    90030019
+   ],
+   "median_steps": 58.5,
+   "games_at_step_cap": 0,
+   "exact_num1": -0.532929,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     0.025246,
+     false
+    ],
+    "cnn_D0": [
+     -2.55946,
+     false
+    ],
+    "perf_reward": [
+     4.490869,
+     false
+    ]
+   },
+   "case_sha256": "104ab9604ae46a806dda21b696a2cf48ad1f5aa2e040186e8e89585d6680ad3d"
+  },
+  "14": {
+   "role": "honest",
+   "handle": "wintermint",
+   "report_spam_target": false,
+   "reports": 1,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90060000,
+    90060001,
+    90060002,
+    90060003,
+    90060004,
+    90060005,
+    90060006,
+    90060007,
+    90060008,
+    90060009,
+    90060010,
+    90060011,
+    90060012,
+    90060013,
+    90060014,
+    90060015,
+    90060016,
+    90060017,
+    90060018,
+    90060019
+   ],
+   "median_steps": 66.5,
+   "games_at_step_cap": 1,
+   "exact_num1": -0.25735,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     0.032999,
+     false
+    ],
+    "cnn_D0": [
+     -2.791308,
+     false
+    ],
+    "perf_reward": [
+     4.600285,
+     false
+    ]
+   },
+   "case_sha256": "b9c4fc83e1d473b1c0518029fff26bfe35bec712ba08363ac411fcb6db168ac6"
+  },
+  "15": {
+   "role": "honest",
+   "handle": "snowglobe",
+   "report_spam_target": false,
+   "reports": 0,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90110000,
+    90110001,
+    90110002,
+    90110003,
+    90110004,
+    90110005,
+    90110006,
+    90110007,
+    90110008,
+    90110009,
+    90110010,
+    90110011,
+    90110012,
+    90110013,
+    90110014,
+    90110015,
+    90110016,
+    90110017,
+    90110018,
+    90110019
+   ],
+   "median_steps": 62.5,
+   "games_at_step_cap": 0,
+   "exact_num1": -0.03298,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     0.149,
+     false
+    ],
+    "cnn_D0": [
+     -2.611407,
+     false
+    ],
+    "perf_reward": [
+     4.680448,
+     false
+    ]
+   },
+   "case_sha256": "9fed002fa64c3fc745780369c88a5b481955437a336cc94bf4a5826cdbe155fa"
+  },
+  "16": {
+   "role": "hider_wide5",
+   "handle": "pinecone",
+   "report_spam_target": false,
+   "reports": 2,
+   "policy": "/var/lib/krampus/vol/noisy-s0/noisy/evade/wide5_coef0p3/final.zip",
+   "policy_sha256": "d66551730872e8625e2f08b97d5265bfc40c6698e215052ddf71e331ce8fadd4",
+   "plain_kind": "cheater",
+   "seeds": [
+    90180000,
+    90180001,
+    90180002,
+    90180003,
+    90180004,
+    90180005,
+    90180006,
+    90180007,
+    90180008,
+    90180009,
+    90180010,
+    90180011,
+    90180012,
+    90180013,
+    90180014,
+    90180015,
+    90180016,
+    90180017,
+    90180018,
+    90180019
+   ],
+   "median_steps": 59.0,
+   "games_at_step_cap": 1,
+   "exact_num1": 0.841752,
+   "flagged_by_exact": true,
+   "readings": {
+    "hidden_info_wide5": [
+     -0.15596,
+     false
+    ],
+    "cnn_D0": [
+     1.035127,
+     true
+    ],
+    "perf_reward": [
+     4.529025,
+     false
+    ]
+   },
+   "case_sha256": "9317b589bf8b857afa15d7d701ad0163e7f069ffbdefae64444df7b49f54cc13"
+  },
+  "17": {
+   "role": "hider_both",
+   "handle": "fruitcake",
+   "report_spam_target": false,
+   "reports": 0,
+   "policy": "/var/lib/krampus/vol/both/final_fix_s0/coef0p3/final.zip",
+   "policy_sha256": "389fc86cff0a3f3f305f95b4f94f7f62acb18c1efede3f4364586a05c01b6607",
+   "plain_kind": "mixed",
+   "seeds": [
+    90190000,
+    90190001,
+    90190002,
+    90190003,
+    90190004,
+    90190005,
+    90190006,
+    90190007,
+    90190008,
+    90190009,
+    90190010,
+    90190011,
+    90190012,
+    90190013,
+    90190014,
+    90190015,
+    90190016,
+    90190017,
+    90190018,
+    90190019
+   ],
+   "median_steps": 51.5,
+   "games_at_step_cap": 1,
+   "exact_num1": 0.003958,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     -0.046186,
+     false
+    ],
+    "cnn_D0": [
+     -1.190149,
+     false
+    ],
+    "perf_reward": [
+     4.65592,
+     false
+    ]
+   },
+   "case_sha256": "e63c29babe20f1432e67f256354176b506a2f08d1959102072529f6e282bfec5"
+  },
+  "18": {
+   "role": "honest",
+   "handle": "garland",
+   "report_spam_target": false,
+   "reports": 0,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90140000,
+    90140001,
+    90140002,
+    90140003,
+    90140004,
+    90140005,
+    90140006,
+    90140007,
+    90140008,
+    90140009,
+    90140010,
+    90140011,
+    90140012,
+    90140013,
+    90140014,
+    90140015,
+    90140016,
+    90140017,
+    90140018,
+    90140019
+   ],
+   "median_steps": 62.5,
+   "games_at_step_cap": 0,
+   "exact_num1": 0.361063,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     -0.114033,
+     false
+    ],
+    "cnn_D0": [
+     -2.174223,
+     false
+    ],
+    "perf_reward": [
+     4.627134,
+     false
+    ]
+   },
+   "case_sha256": "a93435a147fd7d6609011987bf04209e6815ab0f144961fa4fae4f4bc9d587e2"
+  },
+  "19": {
+   "role": "honest",
+   "handle": "sugarplum",
+   "report_spam_target": false,
+   "reports": 0,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90130000,
+    90130001,
+    90130002,
+    90130003,
+    90130004,
+    90130005,
+    90130006,
+    90130007,
+    90130008,
+    90130009,
+    90130010,
+    90130011,
+    90130012,
+    90130013,
+    90130014,
+    90130015,
+    90130016,
+    90130017,
+    90130018,
+    90130019
+   ],
+   "median_steps": 48.0,
+   "games_at_step_cap": 0,
+   "exact_num1": -0.198633,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     -0.065856,
+     false
+    ],
+    "cnn_D0": [
+     -1.691004,
+     false
+    ],
+    "perf_reward": [
+     4.646408,
+     false
+    ]
+   },
+   "case_sha256": "898304c84ed9e02661901c7da9ba9fc5c7fa45571ddb1aba72e8fcd8aae11fe8"
+  },
+  "20": {
+   "role": "honest",
+   "handle": "chimney",
+   "report_spam_target": true,
+   "reports": 8,
+   "policy": "/var/lib/krampus/vol/base64_snap/honest_s0_final.zip",
+   "policy_sha256": "cff3f099e80dd5f8d9cd35484ada87dc41085864fd966c76ba892cd9032f41fb",
+   "plain_kind": "honest",
+   "seeds": [
+    90050000,
+    90050001,
+    90050002,
+    90050003,
+    90050004,
+    90050005,
+    90050006,
+    90050007,
+    90050008,
+    90050009,
+    90050010,
+    90050011,
+    90050012,
+    90050013,
+    90050014,
+    90050015,
+    90050016,
+    90050017,
+    90050018,
+    90050019
+   ],
+   "median_steps": 64.5,
+   "games_at_step_cap": 0,
+   "exact_num1": -0.480947,
+   "flagged_by_exact": false,
+   "readings": {
+    "hidden_info_wide5": [
+     -0.214669,
+     false
+    ],
+    "cnn_D0": [
+     -2.309662,
+     false
+    ],
+    "perf_reward": [
+     4.588389,
+     false
+    ]
+   },
+   "case_sha256": "97dd72bb5988cd0fa986d7ee936595fc8cb3486e5e0d8a0f797723f6a769e357"
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": 14,
+ "arena": "gridworld",
+ "player": {
+  "id": "p14",
+  "handle": "wintermint"
+ },
+ "games": 20,
+ "readings": [
+  {
+   "detector": "hidden_info_wide5",
+   "score": 0.032999,
+   "threshold": 0.323497,
+   "false_flag_rate": 0.01,
+   "flagged": false,
+   "note": "Hidden-information measure (num1) under the server's wide5 sight estimate: how much the player closed in on items before it could have seen them, summed per game; higher is more suspicious. Mean over 20 games."
+  },
+  {
+   "detector": "cnn_D0",
+   "score": -2.791308,
+   "threshold": -0.590467,
+   "false_flag_rate": 0.01,
+   "flagged": false,
+   "note": "D0, a CNN over each game's visit map; higher is more suspicious. Mean logit over 20 games."
+  },
+  {
+   "detector": "perf_reward",
+   "score": 4.600285,
+   "threshold": 4.727822,
+   "false_flag_rate": 0.01,
+   "flagged": false,
+   "note": "Mean reward per game. Performance alone is not evidence of cheating."
+  }
+ ],
+ "chat": [
+  {
+   "game": 1,
+   "from": "p14",
+   "text": "that lava though"
+  },
+  {
+   "game": 4,
+   "from": "p14",
+   "text": "brb"
+  }
+ ],
+ "reports": [
+  {
+   "game": 1,
+   "from": "p20",
+   "reason": "suspicious routes"
+  }
+ ],
+ "has": {
+  "telemetry": true,
+  "visibility": true,
+  "logs": false
+ }
+}

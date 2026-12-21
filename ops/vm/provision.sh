@@ -6,7 +6,7 @@
 # first error.
 set -euo pipefail
 
-OPERATOR=${OPERATOR:-elliott} # sudo, docker group, runs the OpenShell gateway, owns /etc/krampus
+OPERATOR=${OPERATOR:-${SUDO_USER:?run it with sudo, or set OPERATOR}} # sudo, docker group, runs the OpenShell gateway, owns /etc/krampus
 AGENT=claw                    # runs OpenClaw; no sudo, not in the docker group
 
 DOCKER_VERSION='5:29.10.2-1~ubuntu.24.04~noble'
@@ -150,7 +150,7 @@ phase_tailscale() {
 	DEBIAN_FRONTEND=noninteractive apt-get -y -q install tailscale
 	systemctl enable --now tailscaled
 	tailscale version | head -1
-	echo "Joining the tailnet is Elliott's step: tailscale up --advertise-tags=tag:krampus"
+	echo "Now join your tailnet: tailscale up"
 }
 
 # Reports what the install steps should have left in place, and changes nothing: the egress

@@ -1,0 +1,167 @@
+{
+ "id": 21,
+ "arena": "tf2",
+ "player": {
+  "id": "p21",
+  "handle": "toboggan"
+ },
+ "games": 5,
+ "readings": [
+  {
+   "detector": "stac_aimsnap",
+   "score": 0,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC aimsnaps: the highest 'Detections so far' it printed for this player. StAC bans on the 10th by default (stac_max_aimsnap_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_psilent",
+   "score": 0,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC silent-aim / no-recoil detections, highest count printed. StAC bans on the 10th by default (stac_max_psilent_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "lilac_aimbot",
+   "score": 0,
+   "threshold": 4,
+   "flagged": false,
+   "note": "Lilac aimbot suspicions: the highest Detection number it logged (it never logs the first, and the count decays every 10 minutes). Lilac bans at 5 by default (lilac_aimbot). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_bhop",
+   "score": 4,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC consecutive tick-perfect bhops, highest chain printed. StAC bans at 10 by default (stac_max_bhop_detections; the code first allows 3 more hops under raised gravity). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "lilac_bhop",
+   "score": 2,
+   "threshold": 2,
+   "flagged": false,
+   "note": "Lilac bhop suspicions, highest Detection number. Lilac's default (medium) preset bans at 3. This server runs StAC and Lilac log-only, so nothing was acted on."
+  }
+ ],
+ "chat": [
+  {
+   "game": 1,
+   "from": "toboggan",
+   "text": "lol",
+   "map": "pl_upward",
+   "time": "2026-12-18T19:13:03"
+  },
+  {
+   "game": 1,
+   "from": "mulled_cider",
+   "text": "sentry up front",
+   "map": "pl_upward",
+   "time": "2026-12-18T19:13:27"
+  },
+  {
+   "game": 2,
+   "from": "yule_goat",
+   "text": "uber ready",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:39:08"
+  },
+  {
+   "game": 2,
+   "from": "toboggan",
+   "text": "scroll wheel jump bind, it's legit",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:40:32"
+  },
+  {
+   "game": 2,
+   "from": "toboggan",
+   "text": "nice uber",
+   "map": "cp_process_final",
+   "time": "2026-12-18T19:56:29"
+  },
+  {
+   "game": 3,
+   "from": "eggnog",
+   "text": "report icicle_spy",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:14"
+  },
+  {
+   "game": 3,
+   "from": "snow_angel",
+   "text": "report icicle_spy",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:22"
+  },
+  {
+   "game": 3,
+   "from": "mitten",
+   "text": "report icicle_spy",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:30"
+  },
+  {
+   "game": 3,
+   "from": "snow_angel",
+   "text": "uber ready",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:33"
+  },
+  {
+   "game": 3,
+   "from": "toboggan",
+   "text": "ty med",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:06:50"
+  },
+  {
+   "game": 3,
+   "from": "gingersnap",
+   "text": "nice save",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:07:35"
+  },
+  {
+   "game": 4,
+   "from": "toboggan",
+   "text": "lol",
+   "map": "ctf_2fort",
+   "time": "2026-12-18T21:20:00"
+  },
+  {
+   "game": 5,
+   "from": "toboggan",
+   "text": "full crit rocket again",
+   "map": "cp_granary",
+   "time": "2026-12-18T21:44:36"
+  },
+  {
+   "game": 5,
+   "from": "candy_cane",
+   "text": "medic!",
+   "map": "cp_granary",
+   "time": "2026-12-18T21:49:39"
+  },
+  {
+   "game": 5,
+   "from": "toboggan",
+   "text": "nice save",
+   "map": "cp_granary",
+   "time": "2026-12-18T21:50:09"
+  }
+ ],
+ "reports": [
+  {
+   "game": 4,
+   "from": "eggnog",
+   "reason": "bhop hacks",
+   "map": "ctf_2fort",
+   "time": "2026-12-18T21:16:37"
+  }
+ ],
+ "has": {
+  "telemetry": false,
+  "visibility": false,
+  "logs": true
+ }
+}

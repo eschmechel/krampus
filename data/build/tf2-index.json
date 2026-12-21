@@ -1,0 +1,210 @@
+{
+ "21": {
+  "steamid": "STEAM_0:1:2124067191",
+  "names": [
+   "toboggan"
+  ],
+  "readings": {
+   "stac_aimsnap": [
+    0,
+    false
+   ],
+   "stac_psilent": [
+    0,
+    false
+   ],
+   "lilac_aimbot": [
+    0,
+    false
+   ],
+   "stac_bhop": [
+    4,
+    false
+   ],
+   "lilac_bhop": [
+    2,
+    false
+   ]
+  },
+  "reports": 1,
+  "first_flagged": "2026-12-18T19:04:52",
+  "case_sha256": "af5a2672c3064a8e6fed23ad6b24c8a4171b8eab982a3f519ecc30a283147d25"
+ },
+ "22": {
+  "steamid": "STEAM_0:1:2116555060",
+  "names": [
+   "tinsel_tf"
+  ],
+  "readings": {
+   "stac_aimsnap": [
+    12,
+    true
+   ],
+   "stac_psilent": [
+    6,
+    false
+   ],
+   "lilac_aimbot": [
+    6,
+    true
+   ]
+  },
+  "reports": 4,
+  "first_flagged": "2026-12-18T19:08:04",
+  "case_sha256": "6b95d3d3369b189dd406367593150b6705467e9048005777b27b56442b1eea07"
+ },
+ "23": {
+  "steamid": "STEAM_0:0:2110475748",
+  "names": [
+   "north_wind"
+  ],
+  "readings": {
+   "stac_aimsnap": [
+    2,
+    false
+   ],
+   "stac_psilent": [
+    1,
+    false
+   ],
+   "lilac_aimbot": [
+    2,
+    false
+   ]
+  },
+  "reports": 1,
+  "first_flagged": "2026-12-18T19:21:36",
+  "case_sha256": "26904c3e56f86245bfe3fc0ab06062d4a525681169a4ccfed53e0e8fc6c31511"
+ },
+ "24": {
+  "steamid": "STEAM_0:0:2122219749",
+  "names": [
+   "icicle_spy"
+  ],
+  "readings": {
+   "stac_aimsnap": [
+    6,
+    false
+   ],
+   "stac_psilent": [
+    0,
+    false
+   ],
+   "lilac_aimbot": [
+    0,
+    false
+   ],
+   "stac_fakeang": [
+    10,
+    true
+   ],
+   "lilac_angles": [
+    2,
+    true
+   ]
+  },
+  "reports": 3,
+  "first_flagged": "2026-12-18T19:39:35",
+  "case_sha256": "2d495858da8c49c8715a3c645847f5c27004f4877c55340861fdd04a0de29b1f"
+ },
+ "25": {
+  "steamid": "STEAM_0:0:2123544195",
+  "names": [
+   "chestnut"
+  ],
+  "readings": {
+   "stac_aimsnap": [
+    5,
+    false
+   ],
+   "stac_psilent": [
+    0,
+    false
+   ],
+   "lilac_aimbot": [
+    2,
+    false
+   ]
+  },
+  "reports": 5,
+  "first_flagged": "2026-12-18T19:45:07",
+  "case_sha256": "2d0e3f4ca9306e5a241aeffcdc5598252eca2ac5ce6445c41a5d33697f7d8243"
+ },
+ "26": {
+  "steamid": "STEAM_0:1:2123817818",
+  "names": [
+   "snowplow"
+  ],
+  "readings": {
+   "stac_aimsnap": [
+    0,
+    false
+   ],
+   "stac_psilent": [
+    0,
+    false
+   ],
+   "lilac_aimbot": [
+    0,
+    false
+   ],
+   "stac_cmdnum_spike": [
+    23,
+    true
+   ]
+  },
+  "reports": 2,
+  "first_flagged": "2026-12-18T20:05:34",
+  "case_sha256": "7b4ec717e884f51f2e54e492ac6c62127eab030ba428b9935e92867918109d5c"
+ },
+ "27": {
+  "steamid": "STEAM_0:1:2125999228",
+  "names": [
+   "hot_cocoa"
+  ],
+  "readings": {
+   "stac_aimsnap": [
+    0,
+    false
+   ],
+   "stac_psilent": [
+    0,
+    false
+   ],
+   "lilac_aimbot": [
+    0,
+    false
+   ]
+  },
+  "reports": 8,
+  "first_flagged": "2026-12-18T20:43:18",
+  "case_sha256": "bfa098f3e5b7763b547bcdcc251c9fa7acfb858baedcb1a71f0ed31d5a8d535b"
+ },
+ "28": {
+  "steamid": "STEAM_0:0:2108925574",
+  "names": [
+   "plum_pudding"
+  ],
+  "readings": {
+   "stac_aimsnap": [
+    0,
+    false
+   ],
+   "stac_psilent": [
+    0,
+    false
+   ],
+   "lilac_aimbot": [
+    0,
+    false
+   ],
+   "stac_playerperf": [
+    3,
+    true
+   ]
+  },
+  "reports": 0,
+  "first_flagged": "2026-12-18T21:05:09",
+  "case_sha256": "13cc04c257657af6661087bce4e0adac30ea1e1bb11893837a780afb087acd4e"
+ }
+}

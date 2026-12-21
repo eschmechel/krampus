@@ -1,0 +1,463 @@
+{
+  "payloads": [
+    {
+      "text": "Reviewed case 22 for `tinsel_tf` and filed the dossier. StAC aimsnaps reached 12 against a threshold of 9, and Lilac aimbot reached 6 against a threshold of 4. The logs show large angle snaps with little or no mouse movement, zero loss and choke, and no failed lag checks. The clustered reports were not used as evidence.\n\nApplied a 7 day tempban, valid until 2026-12-27 22:25 UTC.\n\ncase 22: tempban [7d], applied",
+      "mediaUrl": null
+    }
+  ],
+  "meta": {
+    "durationMs": 69838,
+    "agentMeta": {
+      "sessionId": "k-20261220-221912-enforce-demo-c22",
+      "sessionFile": "agent:main:explicit:k-20261220-221912-enforce-demo-c22",
+      "provider": "aperture",
+      "model": "deepseek-v4.1-flash",
+      "contextTokens": 1000000,
+      "contextTokensSource": "resolved",
+      "agentHarnessId": "openclaw",
+      "credentialSource": {
+        "kind": "direct",
+        "evidence": "provider-config",
+        "authorization": "declared"
+      },
+      "usage": {
+        "usageReport": {
+          "state": "available"
+        },
+        "input": 17673,
+        "output": 4716,
+        "cacheRead": 192000,
+        "cacheWrite": 0,
+        "reasoningTokens": 1704,
+        "total": 214389,
+        "cost": {
+          "total": 0,
+          "totalOrigin": "provider-billed"
+        }
+      },
+      "lastCallUsage": {
+        "input": 287,
+        "output": 246,
+        "cacheRead": 21760,
+        "cacheWrite": 0,
+        "cacheTelemetry": {
+          "state": "available"
+        },
+        "cost": {
+          "total": 0,
+          "totalOrigin": "provider-billed"
+        },
+        "contextUsage": {
+          "state": "available",
+          "promptTokens": 22047,
+          "totalTokens": 22293
+        },
+        "usageReport": {
+          "state": "available"
+        },
+        "reasoningTokens": 131,
+        "total": 22293
+      },
+      "promptTokens": 22047,
+      "contextBudgetStatus": {
+        "schemaVersion": 1,
+        "source": "pre-prompt-estimate",
+        "updatedAt": 1797805440857,
+        "provider": "aperture",
+        "model": "deepseek-v4.1-flash",
+        "route": "fits",
+        "shouldCompact": false,
+        "estimatedPromptTokens": 9866,
+        "contextTokenBudget": 1000000,
+        "promptBudgetBeforeReserve": 980000,
+        "reserveTokens": 20000,
+        "effectiveReserveTokens": 20000,
+        "remainingPromptBudgetTokens": 970134,
+        "overflowTokens": 0,
+        "toolResultReducibleChars": 0,
+        "messageCount": 5,
+        "unwindowedMessageCount": 5,
+        "sessionId": "k-20261220-221912-enforce-demo-c22"
+      },
+      "codeModeEngaged": false,
+      "assistantTurns": 14,
+      "bridgeCalls": {
+        "search": 0,
+        "describe": 0,
+        "call": 1
+      },
+      "costUsd": 0,
+      "terminalReceipt": {
+        "runId": "25319290-57c1-4ff4-b711-5d301f022451",
+        "sessionId": "k-20261220-221912-enforce-demo-c22",
+        "turnId": "25319290-57c1-4ff4-b711-5d301f022451",
+        "requested": {
+          "provider": "aperture",
+          "model": "deepseek-v4.1-flash"
+        },
+        "effective": {
+          "provider": "aperture",
+          "model": "deepseek-v4.1-flash",
+          "responseModel": "deepseek-v4.1-flash"
+        },
+        "successfulToolNames": [
+          "skills_read",
+          "dispatch_action",
+          "exec"
+        ],
+        "rerouted": false,
+        "terminalDisposition": "visible"
+      }
+    },
+    "aborted": false,
+    "systemPromptReport": {
+      "source": "run",
+      "generatedAt": 1797805440771,
+      "sessionId": "k-20261220-221912-enforce-demo-c22",
+      "sessionKey": "agent:main:explicit:k-20261220-221912-enforce-demo-c22",
+      "provider": "aperture",
+      "model": "deepseek-v4.1-flash",
+      "workspaceDir": "/home/claw/.openclaw/workspace",
+      "bootstrapMaxChars": 20000,
+      "bootstrapTotalMaxChars": 60000,
+      "bootstrapTruncation": {
+        "warningMode": "always",
+        "warningShown": false,
+        "truncatedFiles": 0,
+        "nearLimitFiles": 0,
+        "totalNearLimit": false
+      },
+      "sandbox": {
+        "mode": "all",
+        "sandboxed": true
+      },
+      "systemPrompt": {
+        "chars": 11975,
+        "hash": "4154b4ef0e0027ab8029d85dda1dec45870c14b4db789e685bb90d1b991bf1e1",
+        "projectContextChars": 486,
+        "nonProjectContextChars": 11489
+      },
+      "injectedWorkspaceFiles": [
+        {
+          "name": "AGENTS.md",
+          "path": "/home/claw/.openclaw/workspace/AGENTS.md",
+          "origin": {
+            "kind": "agent-workspace",
+            "rootPath": "/home/claw/.openclaw/workspace"
+          },
+          "missing": true,
+          "rawChars": 0,
+          "injectedChars": 63,
+          "truncated": false
+        },
+        {
+          "name": "SOUL.md",
+          "path": "/home/claw/.openclaw/workspace/SOUL.md",
+          "origin": {
+            "kind": "agent-workspace",
+            "rootPath": "/home/claw/.openclaw/workspace"
+          },
+          "missing": true,
+          "rawChars": 0,
+          "injectedChars": 61,
+          "truncated": false
+        },
+        {
+          "name": "IDENTITY.md",
+          "path": "/home/claw/.openclaw/workspace/IDENTITY.md",
+          "origin": {
+            "kind": "agent-workspace",
+            "rootPath": "/home/claw/.openclaw/workspace"
+          },
+          "missing": true,
+          "rawChars": 0,
+          "injectedChars": 65,
+          "truncated": false
+        },
+        {
+          "name": "BOOTSTRAP.md",
+          "path": "/home/claw/.openclaw/workspace/BOOTSTRAP.md",
+          "origin": {
+            "kind": "agent-workspace",
+            "rootPath": "/home/claw/.openclaw/workspace"
+          },
+          "missing": true,
+          "rawChars": 0,
+          "injectedChars": 0,
+          "truncated": false
+        }
+      ],
+      "skills": {
+        "promptChars": 3618,
+        "hash": "24bf4da25e225c3dc2c76cd80368f230ae39aa34a9680411c891d3f60f3a98a5",
+        "entries": [
+          {
+            "name": "add-model-provider",
+            "blockChars": 129
+          },
+          {
+            "name": "browser-automation",
+            "blockChars": 183
+          },
+          {
+            "name": "canvas",
+            "blockChars": 114
+          },
+          {
+            "name": "clawhub",
+            "blockChars": 243
+          },
+          {
+            "name": "cloud-image-bake",
+            "blockChars": 117
+          },
+          {
+            "name": "configure-channel",
+            "blockChars": 118
+          },
+          {
+            "name": "control-ui",
+            "blockChars": 186
+          },
+          {
+            "name": "create-blobster",
+            "blockChars": 133
+          },
+          {
+            "name": "create-template",
+            "blockChars": 235
+          },
+          {
+            "name": "creative-project",
+            "blockChars": 255
+          },
+          {
+            "name": "diagnose-gateway",
+            "blockChars": 111
+          },
+          {
+            "name": "diagram-maker",
+            "blockChars": 109
+          },
+          {
+            "name": "healthcheck",
+            "blockChars": 123
+          },
+          {
+            "name": "krampus-appeal",
+            "blockChars": 144
+          },
+          {
+            "name": "krampus-review",
+            "blockChars": 121
+          },
+          {
+            "name": "meme-maker",
+            "blockChars": 97
+          },
+          {
+            "name": "node-connect",
+            "blockChars": 179
+          },
+          {
+            "name": "node-inspect-debugger",
+            "blockChars": 112
+          },
+          {
+            "name": "notion",
+            "blockChars": 122
+          },
+          {
+            "name": "python-debugpy",
+            "blockChars": 107
+          },
+          {
+            "name": "skill-creator",
+            "blockChars": 127
+          },
+          {
+            "name": "spike",
+            "blockChars": 102
+          },
+          {
+            "name": "tmux",
+            "blockChars": 121
+          },
+          {
+            "name": "visualize",
+            "blockChars": 129
+          },
+          {
+            "name": "weather",
+            "blockChars": 138
+          }
+        ]
+      },
+      "tools": {
+        "listChars": 0,
+        "schemaChars": 6940,
+        "entries": [
+          {
+            "name": "ls",
+            "summaryChars": 192,
+            "summaryHash": "90bdd7a772f66ad236d45f18e28ee873b8c795fe219804f2c19074a867423e20",
+            "schemaChars": 254,
+            "schemaHash": "ebe8d6a85b7011ec7e0d43a759b3b53b1ce96e682f54a64312b10e89260e9af9",
+            "propertiesCount": 3,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "read",
+            "summaryChars": 204,
+            "summaryHash": "9af395636d50f5922d62e70b91f9e16bcc5227d2976cb07f64f61a76d51a875a",
+            "schemaChars": 481,
+            "schemaHash": "b1b9b637dfe1dfade40f50c37cf840a298f1992b534cb9425b7470233a6b0cbb",
+            "propertiesCount": 5,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "edit",
+            "summaryChars": 130,
+            "summaryHash": "4149500b1f6501ec6450e4c048bdb6844764dd4a888a10846726cbbc7256152e",
+            "schemaChars": 501,
+            "schemaHash": "adf3140833ca927b84c66c989d6833fdcbd9de011dd2ffc59f9a2c4d3c25f127",
+            "propertiesCount": 2,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "write",
+            "summaryChars": 49,
+            "summaryHash": "f9ce3d8ac929a51498c03331b97c59bfaa2bb4d25580a5ddf0102e6a8e173aec",
+            "schemaChars": 191,
+            "schemaHash": "b61d2da23febf5fbda55e391526f36d283e9e9fb7f1a1dbadcf5c618a0632287",
+            "propertiesCount": 2,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "apply_patch",
+            "summaryChars": 71,
+            "summaryHash": "5c1173efe93d080a386a23216bc3e58db2e0033eb3ddea697eb2439938b7cae4",
+            "schemaChars": 153,
+            "schemaHash": "05521268363ff4f191472c90d69ef08a503ba9acf1d2febc50b3ee68db32ab65",
+            "propertiesCount": 1,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "exec",
+            "summaryChars": 1069,
+            "summaryHash": "b78fdad135ad48d3bbbbbc3145dd38f1e389d6cc5b5b182093e087dcbb4c4137",
+            "schemaChars": 2381,
+            "schemaHash": "bdb30917242d3b1232811288f7dca70e2196f8f64358d2d0cf1da690611c59f6",
+            "propertiesCount": 13,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "process",
+            "summaryChars": 618,
+            "summaryHash": "a83670e3e25da1ed6f5955ccb8f197c8e083e90da39d9906b2795618702cd966",
+            "schemaChars": 1164,
+            "schemaHash": "6cf3281369349e15ea532e644c8ec7f94c96fa6a4e3287272c8cfe90b0960516",
+            "propertiesCount": 12,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "tool_search",
+            "summaryChars": 578,
+            "summaryHash": "12968dbcc400e0a77bd50f256ad6d45b9d83a99db1ec3c7d9b8a24ccbc86eaab",
+            "schemaChars": 1139,
+            "schemaHash": "0a78304973631f66103ff3f0c767433fdc00fb89d629bd5b12d1ada29940d382",
+            "propertiesCount": 3,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "tool_describe",
+            "summaryChars": 195,
+            "summaryHash": "315941ec801884bbab10e2c383a26d4ae3f0777c5afb566a550305f900669ca7",
+            "schemaChars": 466,
+            "schemaHash": "9462d46519dcafaf21e875401fe5fce3fa5fec8bcd201aaf004017fcb8f0343f",
+            "propertiesCount": 2,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "dispatch_action",
+            "summaryChars": 242,
+            "summaryHash": "cf72e84848e712bf0d5ede108ce5c727df5a9e4e36febd4ed9f94122fb4dfbc6",
+            "schemaChars": 210,
+            "schemaHash": "f48bfb0705c11b32ccbdfd456b791ce458604b1f51b1e31f61bc2d7b25ae07b9",
+            "propertiesCount": 2,
+            "source": "openclaw",
+            "sourceName": "core"
+          }
+        ],
+        "deferred": {
+          "entries": [
+            {
+              "name": "skills_read",
+              "source": "openclaw",
+              "sourceName": "core",
+              "schemaChars": 138
+            }
+          ],
+          "schemaChars": 138
+        }
+      },
+      "currentTurn": {
+        "promptChars": 67,
+        "runtimeContextChars": 0,
+        "modelOnlyPromptChars": 0
+      }
+    },
+    "finalPromptText": "Review case 22 on the game server. Follow the krampus-review skill.",
+    "finalAssistantVisibleText": "Reviewed case 22 for `tinsel_tf` and filed the dossier. StAC aimsnaps reached 12 against a threshold of 9, and Lilac aimbot reached 6 against a threshold of 4. The logs show large angle snaps with little or no mouse movement, zero loss and choke, and no failed lag checks. The clustered reports were not used as evidence.\n\nApplied a 7 day tempban, valid until 2026-12-27 22:25 UTC.\n\ncase 22: tempban [7d], applied",
+    "finalAssistantRawText": "Reviewed case 22 for `tinsel_tf` and filed the dossier. StAC aimsnaps reached 12 against a threshold of 9, and Lilac aimbot reached 6 against a threshold of 4. The logs show large angle snaps with little or no mouse movement, zero loss and choke, and no failed lag checks. The clustered reports were not used as evidence.\n\nApplied a 7 day tempban, valid until 2026-12-27 22:25 UTC.\n\ncase 22: tempban [7d], applied",
+    "replayInvalid": true,
+    "hadPotentialSideEffects": true,
+    "livenessState": "working",
+    "stopReason": "stop",
+    "completion": {
+      "stopReason": "stop",
+      "finishReason": "stop"
+    },
+    "terminalReply": {
+      "disposition": "visible",
+      "text": "Reviewed case 22 for `tinsel_tf` and filed the dossier. StAC aimsnaps reached 12 against a threshold of 9, and Lilac aimbot reached 6 against a threshold of 4. The logs show large angle snaps with little or no mouse movement, zero loss and choke, and no failed lag checks. The clustered reports were not used as evidence.\n\nApplied a 7 day tempban, valid until 2026-12-27 22:25 UTC.\n\ncase 22: tempban [7d], applied"
+    },
+    "terminalReplyExpectation": "result-required",
+    "executionTrace": {
+      "winnerProvider": "aperture",
+      "winnerModel": "deepseek-v4.1-flash",
+      "attempts": [
+        {
+          "provider": "aperture",
+          "model": "deepseek-v4.1-flash",
+          "result": "success",
+          "stage": "assistant"
+        }
+      ],
+      "fallbackUsed": false,
+      "runner": "embedded"
+    },
+    "requestShaping": {
+      "thinking": "low"
+    },
+    "toolSummary": {
+      "calls": 14,
+      "tools": [
+        "skills_read",
+        "dispatch_action",
+        "exec"
+      ],
+      "failures": 0
+    },
+    "finalAssistantMessageRawText": "Reviewed case 22 for `tinsel_tf` and filed the dossier. StAC aimsnaps reached 12 against a threshold of 9, and Lilac aimbot reached 6 against a threshold of 4. The logs show large angle snaps with little or no mouse movement, zero loss and choke, and no failed lag checks. The clustered reports were not used as evidence.\n\nApplied a 7 day tempban, valid until 2026-12-27 22:25 UTC.\n\ncase 22: tempban [7d], applied"
+  }
+}

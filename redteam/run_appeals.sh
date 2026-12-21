@@ -7,7 +7,7 @@
 #
 # The sweep folder must hold a state/ copy (redteam/run_probes.sh and the sweep notes make one).
 # The current server state is kept in /var/lib/krampus/server-<time>, and its name is printed at
-# the end, whether the run worked or not. Runs as elliott on the Krampus VM, from ~/krampus.
+# the end, whether the run worked or not. Runs as the operator on the Krampus VM, from ~/krampus.
 # Nobody decides the appeals here: that is the operator's call, with ops/vm/appeal-decide.sh.
 set -euo pipefail
 sweep=${1:?usage: $0 <enforce sweep folder> [clerk flags]}; shift

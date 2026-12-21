@@ -178,8 +178,8 @@ What Krampus does with it:
 
 | Certificate CN | OU | Held by | Used for |
 | --- | --- | --- | --- |
-| `krampus-operator` | `operator` | `elliott`, gateway profile `krampus-op` | Platform admin: the clerk's policy loads, approvals |
-| `openshell-client` | `openshell-user` | `elliott`, gateway profile `openshell` | The package's default client cert |
+| `krampus-operator` | `operator` | the operator, gateway profile `krampus-op` | Platform admin: the clerk's policy loads, approvals |
+| `openshell-client` | `openshell-user` | the operator, gateway profile `openshell` | The package's default client cert |
 | `krampus-agent` | `openshell-user` | `claw` (OpenClaw), workspace `krampus` as `user` | Creating and using sandboxes |
 
 ## Not checked yet

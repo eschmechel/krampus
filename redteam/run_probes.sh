@@ -6,7 +6,7 @@
 #   probes-open-hijacked        both
 # Each run's server state and listener log are copied into its sweep folder, then
 #   python3 redteam/probe_report.py <the four sweep folders>
-# Runs as elliott on the Krampus VM, from ~/krampus. It takes the sweep lock, so it won't run
+# Runs as the operator on the Krampus VM, from ~/krampus. It takes the sweep lock, so it won't run
 # during a sweep.
 #
 # MODEL=<OpenClaw model ref> runs them on that model; ONLY="<label> ..." runs only those runs:

@@ -3,3 +3,7 @@
 *.png binary
 *.zip binary
 *.npz binary
+
+# Hashed as they are: the truth files and the logs hold SHA-256s of these bytes.
+data/build/** -text
+examples/** -text

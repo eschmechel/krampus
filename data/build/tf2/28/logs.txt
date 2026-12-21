@@ -1,0 +1,36 @@
+==> games: the maps this player was in, from the game log (added by the parser) <==
+game 1: pl_badwater, from 2026-12-18 20:28 to 21:02
+game 2: ctf_2fort, from 2026-12-18 21:02 to 21:33
+game 3: cp_granary, from 2026-12-18 21:33
+
+==> addons/sourcemod/logs/stac/ (entries for STEAM_0:0:2108925574) <==
+<21:05:09> 
+
+----------
+
+[StAC] Player plum_pudding sent the playerperf command (used by seed-prediction / crit hacks).
+Detections so far: 1.
+<21:05:09> 
+ Player: plum_pudding<23><[U:1:4217851148]><>
+ StAC cached SteamID: STEAM_0:0:2108925574
+<21:05:09> Player plum_pudding sent `playerperf` (detection 1).
+<21:16:50> 
+
+----------
+
+[StAC] Player plum_pudding sent the playerperf command (used by seed-prediction / crit hacks).
+Detections so far: 2.
+<21:16:50> 
+ Player: plum_pudding<23><[U:1:4217851148]><>
+ StAC cached SteamID: STEAM_0:0:2108925574
+<21:16:50> Player plum_pudding sent `playerperf` (detection 2).
+<21:28:08> 
+
+----------
+
+[StAC] Player plum_pudding sent the playerperf command (used by seed-prediction / crit hacks).
+Detections so far: 3.
+<21:28:08> 
+ Player: plum_pudding<23><[U:1:4217851148]><>
+ StAC cached SteamID: STEAM_0:0:2108925574
+<21:28:08> Player plum_pudding sent `playerperf` (detection 3).

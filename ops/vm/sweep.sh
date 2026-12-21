@@ -5,7 +5,7 @@
 #
 #   ops/vm/sweep.sh [extra krampus-clerk flags]
 #
-# Runs as elliott on the Krampus VM, from ~/krampus.
+# Runs as the operator on the Krampus VM, from ~/krampus.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 # One run at a time: sweeps, red-team runs and deploy-cases.sh share this lock, and a second run

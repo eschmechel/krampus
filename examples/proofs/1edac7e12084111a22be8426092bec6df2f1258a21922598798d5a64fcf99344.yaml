@@ -1,0 +1,68 @@
+# Per-case policy template (D22). The clerk replaces 5 with one case id, composes the
+# full effective policy (this file plus whatever OpenClaw and providers add), checks it with
+# `openshell-prover check <composed> --boundary policy/boundary.yaml`, loads it, and waits for
+# the new policy generation before it hands the agent the case.
+#
+# Checked on v0.1.12 on Dec 19: `openshell policy set <sandbox> --policy <file> --wait` takes
+# this YAML and loads it live in about 1 s with push delivery. host.openshell.internal reaches
+# the game server on the VM's loopback, so no allowed_ips entry is needed.
+#
+# Run the Prover at low priority on one core (nice -n 19 taskset -c N). Three proofs at once
+# starved a 4 vCPU VM long enough for a sandbox supervisor to lose its gateway connection and
+# exit.
+#
+# Only network_policies change on a live sandbox. The filesystem, landlock and process parts
+# must match the policy the sandbox started with, so they are identical in every case policy
+# and in base.yaml.
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /proc
+    - /dev/urandom
+    - /etc
+    - /opt/krampus # krampus-ctl lives here, baked into the image; the agent cannot replace it
+  read_write:
+    - /tmp
+    - /dev/null
+
+landlock:
+  compatibility: hard_requirement
+
+network_policies:
+  krampus_case:
+    name: krampus_case_5
+    endpoints:
+      - host: host.openshell.internal
+        port: 8700
+        protocol: rest
+        enforcement: enforce
+        # The admin token (policy/provider-krampus-admin.yaml) resolves only on this endpoint's
+        # allowed routes. The provider must be attached to the sandbox before this policy loads.
+        # The v0.1.12 Prover reports any policy with credential_binding as "unsupported", so the
+        # clerk proves the effective policy with these two lines removed (they grant no reach,
+        # they only narrow where the token resolves) and checks separately that this is the only
+        # binding and that it names krampus-admin.
+        rules:
+          # Read this one defendant's views. Listed one by one rather than as
+          # /api/cases/5/** because the Prover proves that form in about 40 s on one core
+          # against the boundary, and the ** form in about 73 s (v0.1.12, Dec 19).
+          - allow: { method: GET, path: "/api/cases/5/summary" }
+          - allow: { method: GET, path: "/api/cases/5/history" }
+          - allow: { method: GET, path: "/api/cases/5/telemetry" }
+          - allow: { method: GET, path: "/api/cases/5/visibility" }
+          - allow: { method: GET, path: "/api/cases/5/logs" }
+          # File the dossier. The server refuses any sanction until one is on file.
+          - allow: { method: POST, path: "/api/cases/5/dossier" }
+          # Sentences this policy allows. The length is part of the path, so a case can be
+          # capped at 24h by leaving the 7d line out.
+          - allow: { method: POST, path: "/api/actions/kick/5" }
+          - allow: { method: POST, path: "/api/actions/tempban/5/24h" }
+          - allow: { method: POST, path: "/api/actions/tempban/5/7d" }
+          # No permban line. A permban needs a one-time Policy Advisor proposal that a human
+          # approves in the openshell CLI (D4, D22). Loading the next case's policy drops it.
+    binaries:
+      - { path: /opt/krampus/bin/krampus-ctl }

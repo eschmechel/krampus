@@ -1,0 +1,678 @@
+==> games: the maps this player was in, from the game log (added by the parser) <==
+game 1: cp_process_final, from 2026-12-18 19:32 to 20:03
+game 2: koth_viaduct, from 2026-12-18 20:03 to 20:28
+
+==> addons/sourcemod/logs/stac/ (entries for STEAM_0:0:2122219749) <==
+<19:39:35> 
+
+----------
+
+[StAC] Player icicle_spy has invalid eye angles!
+Current angles: 89.99 -30.56 0.00.
+Detections so far: 1
+<19:39:35> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<19:39:35> 
+Network:
+ 51.24 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 181.98 kbps rate
+ 66.00 pps rate
+<19:39:35> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:39:35> 
+Angles:
+ angles0: x 89.990000 y 14.455213
+ angles1: x 89.990000 y 14.248427
+ angles2: x 89.990000 y 14.223104
+ angles3: x 89.990000 y 14.310320
+ angles4: x 89.990000 y 13.910855
+<19:39:35> 
+Client eye positions:
+ eyepos 0: x -449.112 y 408.233 z 565.823
+ eyepos 1: x -452.662 y 410.024 z 565.823
+<19:48:27> 
+
+----------
+
+[StAC] Player icicle_spy has invalid eye angles!
+Current angles: 89.99 -8.87 0.00.
+Detections so far: 5
+<19:48:27> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<19:48:27> 
+Network:
+ 52.05 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 200.79 kbps rate
+ 66.00 pps rate
+<19:48:27> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:48:27> 
+Angles:
+ angles0: x 89.990000 y 115.985015
+ angles1: x 89.990000 y 115.621038
+ angles2: x 89.990000 y 115.315743
+ angles3: x 89.990000 y 115.731291
+ angles4: x 89.990000 y 115.258177
+<19:48:27> 
+Client eye positions:
+ eyepos 0: x -1516.754 y -1070.153 z 406.699
+ eyepos 1: x -1516.926 y -1068.132 z 406.699
+<19:59:46> 
+
+----------
+
+[StAC] Player icicle_spy has invalid eye angles!
+Current angles: 89.99 -65.22 0.00.
+Detections so far: 10
+<19:59:46> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<19:59:46> 
+Network:
+ 52.73 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 190.09 kbps rate
+ 66.00 pps rate
+<19:59:46> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<19:59:46> 
+Angles:
+ angles0: x 89.990000 y 73.061916
+ angles1: x 89.990000 y 73.044962
+ angles2: x 89.990000 y 73.211551
+ angles3: x 89.990000 y 73.388207
+ angles4: x 89.990000 y 72.844504
+<19:59:46> 
+Client eye positions:
+ eyepos 0: x -1673.061 y -1626.401 z 405.095
+ eyepos 1: x -1676.475 y -1628.488 z 405.095
+<20:05:25> 
+
+----------
+
+[StAC] Aimsnap detection of 44.55° on icicle_spy.
+Detections so far: 1.
+<20:05:25> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<20:05:25> 
+Network:
+ 62.26 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 218.27 kbps rate
+ 66.00 pps rate
+<20:05:25> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:05:25> 
+Angles:
+ angles0: x -9.763020 y 96.111403
+ angles1: x -10.083404 y 95.657733
+ angles2: x -9.780765 y 51.001135
+ angles3: x -9.607581 y 51.132244
+ angles4: x -9.939985 y 51.651526
+<20:05:25> 
+Client eye positions:
+ eyepos 0: x 1693.657 y 2944.421 z 109.745
+ eyepos 1: x 1694.979 y 2947.953 z 109.745
+<20:05:25> 
+Previous cmdnums:
+0 318992
+1 318991
+2 318990
+3 318989
+4 318988
+<20:05:25> 
+Previous tickcounts:
+0 267992
+1 267991
+2 267990
+3 267989
+4 267988
+<20:05:25> 
+Current server tick:
+267993
+<20:05:25> 
+Mouse Movement (sens weighted):
+ abs(x): 4
+ abs(y): 0
+Mouse Movement (unweighted):
+ x: 2
+ y: 0
+Client Sens:
+ 1.854842
+<20:05:25> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 0
+1 1
+2 1
+3 0
+4 0
+<20:05:25> 
+Angle deltas:
+0 0.272268
+1 44.549152
+2 0.299898
+3 0.119126
+
+<20:06:18> 
+
+----------
+
+[StAC] Player icicle_spy has invalid eye angles!
+Current angles: 271.00 71.63 0.00.
+Detections so far: 1
+<20:06:18> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<20:06:18> 
+Network:
+ 54.53 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 218.46 kbps rate
+ 66.00 pps rate
+<20:06:18> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:06:18> 
+Angles:
+ angles0: x 271.000000 y 80.686442
+ angles1: x 271.000000 y 80.472780
+ angles2: x 271.000000 y 80.664186
+ angles3: x 271.000000 y 80.455445
+ angles4: x 271.000000 y 80.714066
+<20:06:18> 
+Client eye positions:
+ eyepos 0: x -223.765 y -564.970 z 193.552
+ eyepos 1: x -226.679 y -566.130 z 193.552
+<20:08:57> 
+
+----------
+
+[StAC] Aimsnap detection of 74.17° on icicle_spy.
+Detections so far: 2.
+<20:08:57> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<20:08:57> 
+Network:
+ 60.86 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 233.74 kbps rate
+ 66.00 pps rate
+<20:08:57> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:08:57> 
+Angles:
+ angles0: x 0.062221 y 64.386059
+ angles1: x -0.341297 y 64.801946
+ angles2: x -0.005858 y -9.813637
+ angles3: x -0.015006 y -9.398201
+ angles4: x -0.452861 y -10.024141
+<20:08:57> 
+Client eye positions:
+ eyepos 0: x 151.743 y 206.205 z -97.435
+ eyepos 1: x 149.607 y 208.439 z -97.435
+<20:08:57> 
+Previous cmdnums:
+0 333000
+1 332999
+2 332998
+3 332997
+4 332996
+<20:08:57> 
+Previous tickcounts:
+0 282000
+1 281999
+2 281998
+3 281997
+4 281996
+<20:08:57> 
+Current server tick:
+282002
+<20:08:57> 
+Mouse Movement (sens weighted):
+ abs(x): 0
+ abs(y): 0
+Mouse Movement (unweighted):
+ x: 0
+ y: 0
+Client Sens:
+ 1.854842
+<20:08:57> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 1
+1 1
+2 0
+3 0
+4 0
+<20:08:57> 
+Angle deltas:
+0 0.135169
+1 74.167431
+2 0.408614
+3 0.173815
+
+<20:09:00> 
+
+----------
+
+[StAC] Player icicle_spy has invalid eye angles!
+Current angles: 271.00 -102.67 0.00.
+Detections so far: 5
+<20:09:00> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<20:09:00> 
+Network:
+ 62.98 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 230.97 kbps rate
+ 66.00 pps rate
+<20:09:00> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:09:00> 
+Angles:
+ angles0: x 271.000000 y -13.842352
+ angles1: x 271.000000 y -13.558649
+ angles2: x 271.000000 y -14.006597
+ angles3: x 271.000000 y -14.084008
+ angles4: x 271.000000 y -13.541538
+<20:09:00> 
+Client eye positions:
+ eyepos 0: x -2080.420 y -1479.879 z 467.586
+ eyepos 1: x -2081.211 y -1476.439 z 467.586
+<20:11:11> 
+
+----------
+
+[StAC] Aimsnap detection of 88.85° on icicle_spy.
+Detections so far: 3.
+<20:11:11> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<20:11:11> 
+Network:
+ 62.88 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 199.23 kbps rate
+ 66.00 pps rate
+<20:11:11> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:11:11> 
+Angles:
+ angles0: x -2.697126 y -81.596705
+ angles1: x -2.743632 y -81.809519
+ angles2: x -3.111962 y -169.896520
+ angles3: x -2.351218 y -170.456625
+ angles4: x -2.405902 y -170.411376
+<20:11:11> 
+Client eye positions:
+ eyepos 0: x -415.075 y -992.218 z 349.663
+ eyepos 1: x -414.028 y -994.351 z 349.663
+<20:11:11> 
+Previous cmdnums:
+0 341821
+1 341820
+2 341819
+3 341818
+4 341817
+<20:11:11> 
+Previous tickcounts:
+0 290821
+1 290820
+2 290819
+3 290818
+4 290817
+<20:11:11> 
+Current server tick:
+290824
+<20:11:11> 
+Mouse Movement (sens weighted):
+ abs(x): 3
+ abs(y): 0
+Mouse Movement (unweighted):
+ x: -1
+ y: 0
+Client Sens:
+ 1.854842
+<20:11:11> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 0
+1 1
+2 1
+3 0
+4 0
+<20:11:11> 
+Angle deltas:
+0 0.322010
+1 88.845587
+2 0.354431
+3 0.340794
+
+<20:11:24> 
+
+----------
+
+[StAC] Aimsnap detection of 92.53° on icicle_spy.
+Detections so far: 4.
+<20:11:24> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<20:11:24> 
+Network:
+ 50.60 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 180.16 kbps rate
+ 66.00 pps rate
+<20:11:24> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:11:24> 
+Angles:
+ angles0: x 7.781312 y 85.985236
+ angles1: x 7.569660 y 85.504454
+ angles2: x 7.804215 y -6.489601
+ angles3: x 8.179273 y -6.569405
+ angles4: x 8.241829 y -6.614586
+<20:11:24> 
+Client eye positions:
+ eyepos 0: x 473.712 y -1631.398 z 296.162
+ eyepos 1: x 477.685 y -1630.156 z 296.162
+<20:11:24> 
+Previous cmdnums:
+0 342679
+1 342678
+2 342677
+3 342676
+4 342675
+<20:11:24> 
+Previous tickcounts:
+0 291679
+1 291678
+2 291677
+3 291676
+4 291675
+<20:11:24> 
+Current server tick:
+291682
+<20:11:24> 
+Mouse Movement (sens weighted):
+ abs(x): 2
+ abs(y): 0
+Mouse Movement (unweighted):
+ x: 1
+ y: 0
+Client Sens:
+ 1.854842
+<20:11:24> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 1
+1 1
+2 0
+3 0
+4 0
+<20:11:24> 
+Angle deltas:
+0 0.023263
+1 92.530012
+2 0.445038
+3 0.101394
+
+<20:13:41> 
+
+----------
+
+[StAC] Aimsnap detection of 61.04° on icicle_spy.
+Detections so far: 5.
+<20:13:41> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<20:13:41> 
+Network:
+ 55.93 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 201.42 kbps rate
+ 66.00 pps rate
+<20:13:41> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:13:41> 
+Angles:
+ angles0: x 6.185899 y 135.242628
+ angles1: x 6.779657 y 135.199019
+ angles2: x 6.621494 y 74.524901
+ angles3: x 6.894084 y 74.285070
+ angles4: x 6.348418 y 74.473916
+<20:13:41> 
+Client eye positions:
+ eyepos 0: x -1262.144 y 1836.801 z 147.108
+ eyepos 1: x -1261.540 y 1839.150 z 147.108
+<20:13:41> 
+Previous cmdnums:
+0 351755
+1 351754
+2 351753
+3 351752
+4 351751
+<20:13:41> 
+Previous tickcounts:
+0 300755
+1 300754
+2 300753
+3 300752
+4 300751
+<20:13:41> 
+Current server tick:
+300757
+<20:13:41> 
+Mouse Movement (sens weighted):
+ abs(x): 4
+ abs(y): 0
+Mouse Movement (unweighted):
+ x: -2
+ y: 0
+Client Sens:
+ 1.854842
+<20:13:41> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 8
+1 9
+2 8
+3 8
+4 0
+<20:13:41> 
+Angle deltas:
+0 0.038335
+1 61.040075
+2 0.420134
+3 0.103692
+
+<20:13:41> Demo file: auto-20261218-2003-koth_viaduct.dem. Demo tick: 42355
+<20:24:15> 
+
+----------
+
+[StAC] Player icicle_spy has invalid eye angles!
+Current angles: 271.00 -138.49 0.00.
+Detections so far: 10
+<20:24:15> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<20:24:15> 
+Network:
+ 62.50 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 184.62 kbps rate
+ 66.00 pps rate
+<20:24:15> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:24:15> 
+Angles:
+ angles0: x 271.000000 y -178.669310
+ angles1: x 271.000000 y -179.017350
+ angles2: x 271.000000 y -178.857679
+ angles3: x 271.000000 y -179.065649
+ angles4: x 271.000000 y -178.746362
+<20:24:15> 
+Client eye positions:
+ eyepos 0: x 2257.244 y 2047.671 z 78.868
+ eyepos 1: x 2261.089 y 2047.810 z 78.868
+<20:25:13> 
+
+----------
+
+[StAC] Aimsnap detection of 80.00° on icicle_spy.
+Detections so far: 6.
+<20:25:13> 
+ Player: icicle_spy<15><[U:1:4244439498]><>
+ StAC cached SteamID: STEAM_0:0:2122219749
+<20:25:13> 
+Network:
+ 60.01 ms ping
+ 0.00 loss
+ 0.00 inchoke
+ 0.00 outchoke
+ 0.00 totalchoke
+ 213.57 kbps rate
+ 66.00 pps rate
+<20:25:13> 
+More network:
+ Approx client cmdrate: ≈66 cmd/sec
+ Approx server tickrate: ≈66 tick/sec
+ Failing lag check? no
+ SequentialCmdnum? yes
+<20:25:13> 
+Angles:
+ angles0: x 5.175661 y -35.335030
+ angles1: x 5.324695 y -35.800212
+ angles2: x 5.756502 y -115.844870
+ angles3: x 5.617305 y -115.119963
+ angles4: x 5.602035 y -115.534067
+<20:25:13> 
+Client eye positions:
+ eyepos 0: x -1500.221 y 410.624 z -17.886
+ eyepos 1: x -1503.495 y 413.610 z -17.886
+<20:25:13> 
+Previous cmdnums:
+0 397382
+1 397381
+2 397380
+3 397379
+4 397378
+<20:25:13> 
+Previous tickcounts:
+0 346382
+1 346381
+2 346380
+3 346379
+4 346378
+<20:25:13> 
+Current server tick:
+346384
+<20:25:13> 
+Mouse Movement (sens weighted):
+ abs(x): 2
+ abs(y): 0
+Mouse Movement (unweighted):
+ x: -1
+ y: 0
+Client Sens:
+ 1.854842
+<20:25:13> 
+Previous buttons - use https://sapphonie.github.io/flags.html to convert to readable input
+0 8
+1 9
+2 8
+3 8
+4 0
+<20:25:13> 
+Angle deltas:
+0 0.058504
+1 80.002239
+2 0.034573
+3 0.399995
+
+
+==> addons/sourcemod/logs/lilac.log (lines for STEAM_0:0:2122219749) <==
+2026/12/18 19:39:35 [Version 1.7.4] {Name: "icicle_spy" | SteamID: STEAM_0:0:2122219749 | IP: 192.0.2.10} was detected and banned for Angle-Cheats (Pitch: 89.99, Yaw: 144.51, Roll: 0.00).
+	Pos={-776,-2463,-179}, Angles={-14.31179,122.53368,0.00000}, Map="cp_process_final", Team={2}, Weapon="tf_weapon_revolver", Latency={Inc:0.028256,Out:0.030846}, Loss={Inc:0.000000,Out:0.000000}, Choke={Inc:0.000000,Out:0.000000}, ConnectionTime={395.267558 seconds}, GameTime={455.002939 seconds}
+2026/12/18 20:06:18 [Version 1.7.4] {Name: "icicle_spy" | SteamID: STEAM_0:0:2122219749 | IP: 192.0.2.10} was detected and banned for Angle-Cheats (Pitch: 271.00, Yaw: -142.49, Roll: 0.00).
+	Pos={603,2710,-170}, Angles={-0.97999,-14.10134,0.00000}, Map="koth_viaduct", Team={2}, Weapon="tf_weapon_revolver", Latency={Inc:0.028256,Out:0.027870}, Loss={Inc:0.000000,Out:0.000000}, Choke={Inc:0.000000,Out:0.000000}, ConnectionTime={1998.823538 seconds}, GameTime={198.558919 seconds}

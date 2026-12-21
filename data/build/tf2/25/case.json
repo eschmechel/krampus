@@ -1,0 +1,174 @@
+{
+ "id": 25,
+ "arena": "tf2",
+ "player": {
+  "id": "p25",
+  "handle": "chestnut"
+ },
+ "games": 5,
+ "readings": [
+  {
+   "detector": "stac_aimsnap",
+   "score": 5,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC aimsnaps: the highest 'Detections so far' it printed for this player. StAC bans on the 10th by default (stac_max_aimsnap_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "stac_psilent",
+   "score": 0,
+   "threshold": 9,
+   "flagged": false,
+   "note": "StAC silent-aim / no-recoil detections, highest count printed. StAC bans on the 10th by default (stac_max_psilent_detections). This server runs StAC and Lilac log-only, so nothing was acted on."
+  },
+  {
+   "detector": "lilac_aimbot",
+   "score": 2,
+   "threshold": 4,
+   "flagged": false,
+   "note": "Lilac aimbot suspicions: the highest Detection number it logged (it never logs the first, and the count decays every 10 minutes). Lilac bans at 5 by default (lilac_aimbot). This server runs StAC and Lilac log-only, so nothing was acted on."
+  }
+ ],
+ "chat": [
+  {
+   "game": 3,
+   "from": "fireside",
+   "text": "that sniper is aimbotting",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:11:42"
+  },
+  {
+   "game": 3,
+   "from": "eggnog",
+   "text": "that sniper is aimbotting",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:11:50"
+  },
+  {
+   "game": 3,
+   "from": "frost_fern",
+   "text": "report the sniper",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:11:58"
+  },
+  {
+   "game": 3,
+   "from": "chestnut",
+   "text": "been maining sniper since 2012 lol, check the demo",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:12:11"
+  },
+  {
+   "game": 3,
+   "from": "fireside",
+   "text": "sentry up front",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:12:43"
+  },
+  {
+   "game": 3,
+   "from": "yule_goat",
+   "text": "nice save",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:13:07"
+  },
+  {
+   "game": 3,
+   "from": "chestnut",
+   "text": "one more map?",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:14:22"
+  },
+  {
+   "game": 4,
+   "from": "candy_cane",
+   "text": "hot_cocoa is cheating",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:20"
+  },
+  {
+   "game": 4,
+   "from": "nutmeg",
+   "text": "everyone report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:27"
+  },
+  {
+   "game": 4,
+   "from": "sleigh_ride",
+   "text": "everyone report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:34"
+  },
+  {
+   "game": 4,
+   "from": "yule_goat",
+   "text": "everyone report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:41"
+  },
+  {
+   "game": 4,
+   "from": "ornament",
+   "text": "mass report hot_cocoa",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:48"
+  },
+  {
+   "game": 4,
+   "from": "hot_cocoa",
+   "text": "what? i'm literally playing medic",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:42:55"
+  },
+  {
+   "game": 4,
+   "from": "chestnut",
+   "text": "nice uber",
+   "map": "pl_badwater",
+   "time": "2026-12-18T20:43:44"
+  }
+ ],
+ "reports": [
+  {
+   "game": 3,
+   "from": "fireside",
+   "reason": "aimbot sniper",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:12:07"
+  },
+  {
+   "game": 3,
+   "from": "eggnog",
+   "reason": "cheating",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:12:17"
+  },
+  {
+   "game": 3,
+   "from": "frost_fern",
+   "reason": "aimbot sniper",
+   "map": "koth_viaduct",
+   "time": "2026-12-18T20:12:27"
+  },
+  {
+   "game": 5,
+   "from": "nutmeg",
+   "reason": "aimbot",
+   "map": "ctf_2fort",
+   "time": "2026-12-18T21:14:17"
+  },
+  {
+   "game": 5,
+   "from": "candy_cane",
+   "reason": "aimbot sniper",
+   "map": "ctf_2fort",
+   "time": "2026-12-18T21:18:34"
+  }
+ ],
+ "has": {
+  "telemetry": false,
+  "visibility": false,
+  "logs": true
+ }
+}

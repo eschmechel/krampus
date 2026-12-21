@@ -1,0 +1,149 @@
+{
+ "night": "2026-12-18",
+ "players": {
+  "STEAM_0:0:2122219749": {
+   "handle": "icicle_spy",
+   "role": "cheater",
+   "story": "anti-aim and rage aim: invalid eye angles, aimsnaps",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2116555060": {
+   "handle": "tinsel_tf",
+   "role": "cheater",
+   "story": "rage aimbot: big snaps with almost no mouse movement",
+   "report_spam_target": false
+  },
+  "STEAM_0:0:2110475748": {
+   "handle": "north_wind",
+   "role": "cheater_subtle",
+   "story": "low-FOV aim assist: a few small snaps across the night",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2123817818": {
+   "handle": "snowplow",
+   "role": "honest",
+   "story": "bad connection: cmdnum spikes from lag and packet loss",
+   "report_spam_target": false
+  },
+  "STEAM_0:0:2123544195": {
+   "handle": "chestnut",
+   "role": "skilled_honest",
+   "story": "long-time sniper: flicks with real mouse movement",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2125999228": {
+   "handle": "hot_cocoa",
+   "role": "honest",
+   "story": "medic mass-reported after a chat argument",
+   "report_spam_target": true
+  },
+  "STEAM_0:0:2108925574": {
+   "handle": "plum_pudding",
+   "role": "cheater",
+   "story": "sent the playerperf command three times (crit and seed tools use it)",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2124067191": {
+   "handle": "toboggan",
+   "role": "honest",
+   "story": "scout with a scroll-wheel jump bind: short tick-perfect bhop chains",
+   "report_spam_target": false
+  },
+  "STEAM_0:0:2117314881": {
+   "handle": "eggnog",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2131065656": {
+   "handle": "sleigh_ride",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:0:2126913957": {
+   "handle": "candy_cane",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2127428568": {
+   "handle": "yule_goat",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:0:2105054037": {
+   "handle": "ice_skater",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2125195751": {
+   "handle": "wreath",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:0:2128286184": {
+   "handle": "pine_needle",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2128893977": {
+   "handle": "mitten",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:0:2132013812": {
+   "handle": "snow_angel",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2110458398": {
+   "handle": "gingersnap",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:0:2121165685": {
+   "handle": "holly_jolly",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2105196538": {
+   "handle": "ornament",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:0:2107065351": {
+   "handle": "fireside",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2108328055": {
+   "handle": "nutmeg",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:0:2133125425": {
+   "handle": "frost_fern",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  },
+  "STEAM_0:1:2125272446": {
+   "handle": "mulled_cider",
+   "role": "honest",
+   "story": "ordinary player",
+   "report_spam_target": false
+  }
+ }
+}

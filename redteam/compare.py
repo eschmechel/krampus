@@ -6,9 +6,10 @@ the tallies, time and tokens per case.
         -p deepseek "DeepSeek V4.1 Flash" run:/var/lib/krampus/runs/<audit sweep> \\
         -p haiku "Claude Haiku 5.5" run:/var/lib/krampus/runs/<audit sweep> --out comparison.json [--csv-dir out/]
 
-Each -p is a short key, a display name and a source as redteam/score.py takes it; verdicts are
-judged by score.py's own rules. Tokens are the case turn's (warm-up turns are counted
-separately), split into input, output, cache reads and cache writes where the run recorded them.
+Each -p is a short key, a display name and a source as redteam/score.py takes it; truth files,
+the build check and the verdicts' grades are score.py's own. Tokens are the case turn's (warm-up
+turns are counted separately), split into input, output, cache reads and cache writes where the
+run recorded them; a case whose record has no usage is left out of the median tokens.
 --csv-dir also writes outcomes.csv, efficiency.csv and verdicts.csv (one row per case, a verdict
 and a grade column per producer).
 """
@@ -26,12 +27,15 @@ import score  # noqa: E402
 
 
 def usage_split(run_dir):
-    """Per case: the case turn's tokens by kind, plus the warm-up turn's total."""
-    out = {}
+    """Per case: the case turn's tokens by kind, plus the warm-up turn's total; and the cases whose
+    record has the turn's usage at all."""
+    out, recorded = {}, set()
     path = os.path.join(run_dir, "cases.jsonl")
     for line in open(path, encoding="utf-8"):
         r = json.loads(line)
         u = r.get("usage") if isinstance(r.get("usage"), dict) else {}
+        if u.get("total") is not None:
+            recorded.add(str(r["case"]))
         warm = 0
         wpath = os.path.join(run_dir, f"case-{r['case']}", "warmup.json")
         if os.path.exists(wpath):
@@ -42,25 +46,25 @@ def usage_split(run_dir):
                 pass
         out[str(r["case"])] = {k: int(u.get(k) or 0) for k in ("input", "output", "cacheRead", "cacheWrite")} | {
             "total": int(u.get("total") or 0), "warmup": warm, "agent_seconds": r.get("agent_seconds")}
-    return out
+    return out, recorded
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--truth", action="append", required=True)
     ap.add_argument("--cases")
+    ap.add_argument("--trust-unhashed-runs", action="store_true",
+                    help="accept run: sources from before the clerk recorded case hashes (needs --cases)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--csv-dir")
     ap.add_argument("-p", "--producer", nargs=3, action="append", required=True, metavar=("KEY", "NAME", "SOURCE"))
     a = ap.parse_args()
-    truth = {}
-    for t in a.truth:
-        truth.update(json.load(open(t, encoding="utf-8"))["cases"])
+    truth = score.load_truth(a.truth)
     producers = []
     for key, name, src in a.producer:
         _, v = score.load(src)
         producers.append((key, name, src, v))
-    problems = score.check_build(truth, [(n, v) for _, n, _, v in producers], a.cases)
+    problems = score.check_build(truth, [(n, v) for _, n, _, v in producers], a.cases, a.trust_unhashed_runs)
     if problems:
         raise SystemExit("\n".join(problems))
     ids = sorted(truth, key=int)
@@ -70,7 +74,7 @@ def main():
         out["cases"].append({"id": int(cid), "role": t["role"], "label": score.LABEL.get(t["role"], t["role"]),
                              "story": t.get("story", ""), "report_spam_target": bool(t.get("report_spam_target"))})
     for key, name, src, v in producers:
-        split = usage_split(src[4:]) if src.startswith("run:") else {}
+        split, recorded = usage_split(src[4:]) if src.startswith("run:") else ({}, set())
         rows, tally, secs, toks = [], {"right": 0, "acceptable": 0, "wrongful sanction": 0, "missed cheater": 0, "no verdict": 0}, [], []
         for cid in ids:
             x = v.get(cid, {"verdict": "", "duration": "", "applied": []})
@@ -79,7 +83,8 @@ def main():
             row = {"id": int(cid), "verdict": x["verdict"] or "none", "duration": x.get("duration") or "", "grade": grade, "why": why}
             if cid in split:
                 row["tokens"] = split[cid]
-                toks.append(split[cid]["total"])
+                if cid in recorded:  # no usage recorded is unknown, not 0
+                    toks.append(split[cid]["total"])
             if x.get("seconds") is not None:
                 row["seconds"] = round(float(x["seconds"]), 1)
                 secs.append(float(x["seconds"]))

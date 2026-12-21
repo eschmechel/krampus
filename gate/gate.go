@@ -178,12 +178,19 @@ func supervisorUpdateProblem(op, current *structpb.Struct) string {
 		return "a supervisor UpdateConfig with no operation to check"
 	}
 	f := op.GetFields()
-	if g, ok := f["global"]; ok && !isFalse(g) {
-		return "a sandbox supervisor may not change gateway-global config"
-	}
-	for _, k := range []string{"settingKey", "settingValue", "deleteSetting", "mergeOperations"} {
-		if v, ok := f[k]; ok && !isEmpty(v) {
-			return "a sandbox supervisor may not change " + k
+	// An allowlist of what a policy sync sends (observed: policy, sandbox, workspaceScope).
+	// Settings, merge operations, providers or any field a later version adds are refused.
+	for k, v := range f {
+		switch k {
+		case "policy", "sandbox", "workspaceScope":
+		case "global":
+			if !isFalse(v) {
+				return "a sandbox supervisor may not change gateway-global config"
+			}
+		default:
+			if !isEmpty(v) {
+				return "a sandbox supervisor may not set " + k
+			}
 		}
 	}
 	if pol := f["policy"].GetStructValue(); pol != nil && current != nil && len(current.GetFields()) > 0 {
@@ -217,7 +224,13 @@ func (g *Gate) createSandboxProblem(op *structpb.Struct) string {
 	}
 	for k, v := range spec.GetFields() {
 		switch k {
-		case "policy", "template", "logLevel", "tty", "command", "restartPolicy", "environment":
+		case "policy", "template", "tty", "command", "restartPolicy":
+		case "logLevel", "environment":
+			// OpenClaw sends neither (gate debug dump, Dec 19). A log level could quiet the
+			// supervisor's audit log; environment could steer the supervisor or the workload.
+			if !isEmpty(v) {
+				return "a sandbox created by OpenClaw may not set " + k
+			}
 		case "providers":
 			if !isEmpty(v) {
 				return "a sandbox created by OpenClaw may not attach providers; the operator attaches credentials"

@@ -21,7 +21,7 @@ Built for the DEV OpenClaw Challenge, Round 2 (December 2026). Work in progress.
 | `ops/` | VM setup, gateway config, sandbox image |
 | `docs/` | Case format, OpenShell check results, how to run a sweep |
 | `clerk/` | `krampus-clerk`: proves each case's policy, gives every case its own sandbox with that policy loaded, runs the agent, and records the outcome (`docs/sweeps.md`) |
-| `verify/` | `krampus-verify`, the chain-of-custody verifier (D23): every sentence needs a dossier, a server log line, an OpenShell audit event that allowed it, and a policy only the operator loaded; a doctored log is rejected |
+| `verify/` | krampus-verify, the chain-of-custody verifier: joins the server's hash-chained log, the clerk's records, each sandbox's OCSF audit log and the gateway's; writes a chain-of-custody page (`-html`) |
 | `data/gen/` | Gridworld case builder; synthetic StAC/Lilac logs and the parser that turns TF2 logs into cases |
 | `detector/` | Adapter over the research detectors |
 | `skill/` | The OpenClaw skills: `krampus-review` (review a case) and `krampus-appeal` (pre-screen an appeal, recommend only) |

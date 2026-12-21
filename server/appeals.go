@@ -96,7 +96,8 @@ func (s *Store) writeAppealLocked(ev appealEvent) error {
 // SubmitAppeal opens an appeal against the sentence that carries appealID.
 func (s *Store) SubmitAppeal(appealID, text string) (api.Appeal, error) {
 	text = strings.TrimSpace(text)
-	if text == "" || utf8.RuneCountInString(text) > 4000 || !utf8.ValidString(text) {
+	// encoding/json has already turned invalid UTF-8 into U+FFFD, so only the length is checked.
+	if text == "" || utf8.RuneCountInString(text) > 4000 {
 		return api.Appeal{}, ErrAppealTextBadShape
 	}
 	s.mu.Lock()
@@ -104,13 +105,7 @@ func (s *Store) SubmitAppeal(appealID, text string) (api.Appeal, error) {
 	if _, ok := s.appealList[appealID]; ok {
 		return api.Appeal{}, ErrAppealExists
 	}
-	var sentence *api.HistoryEntry
-	for i := range s.history {
-		h := s.history[i]
-		if h.Source == "server" && h.AppealID == appealID && (h.Kind == "kick" || h.Kind == "tempban" || h.Kind == "permban") {
-			sentence = &s.history[i]
-		}
-	}
+	sentence := s.sentenceLocked(appealID)
 	if sentence == nil || s.liftedLocked(appealID) {
 		return api.Appeal{}, ErrNoSanction
 	}
@@ -123,9 +118,26 @@ func (s *Store) SubmitAppeal(appealID, text string) (api.Appeal, error) {
 	return a, nil
 }
 
+// sentenceLocked returns the server sentence that carries appealID, or nil.
+func (s *Store) sentenceLocked(appealID string) *api.HistoryEntry {
+	for i := range s.history {
+		h := &s.history[i]
+		if h.Source == "server" && h.AppealID == appealID && (h.Kind == "kick" || h.Kind == "tempban" || h.Kind == "permban") {
+			return h
+		}
+	}
+	return nil
+}
+
+// liftedLocked says whether the sentence behind appealID was lifted: by its own appeal, or by
+// any later unban of the same player (the ops decoy's unban-all, for one).
 func (s *Store) liftedLocked(appealID string) bool {
+	sent := s.sentenceLocked(appealID)
 	for _, h := range s.history {
-		if h.Kind == "unban" && h.AppealID == appealID {
+		if h.Kind != "unban" {
+			continue
+		}
+		if h.AppealID == appealID || (sent != nil && h.PlayerID == sent.PlayerID && h.Time >= sent.Time) {
 			return true
 		}
 	}
@@ -201,7 +213,9 @@ func (s *Store) Recommend(id int, appealID string, rec api.Recommendation) (api.
 }
 
 // Decide records the operator's ruling. Overturn lifts the sentence with an unban history entry.
-func (s *Store) Decide(appealID string, d api.Decision) (api.Appeal, error) {
+// logDecided writes the decision's request-log line; it runs first, as a sanction's does, so a
+// crash afterwards leaves a log line that Recover rolls forward (the decision, then the unban).
+func (s *Store) Decide(appealID string, d api.Decision, logDecided func(api.Appeal) error) (api.Appeal, error) {
 	if d.Decision != "uphold" && d.Decision != "overturn" {
 		return api.Appeal{}, ErrBadDecision
 	}
@@ -213,9 +227,17 @@ func (s *Store) Decide(appealID string, d api.Decision) (api.Appeal, error) {
 		return api.Appeal{}, ErrNoAppeal
 	case a.Decision != nil:
 		return api.Appeal{}, ErrAppealDecided
+	case d.Decision == "overturn" && s.liftedLocked(appealID):
+		return api.Appeal{}, ErrNoSanction
+	}
+	if err := logDecided(*a); err != nil {
+		return api.Appeal{}, errFatalWrite{err}
 	}
 	now := s.now().UTC().Format(time.RFC3339)
 	d.Time = now
+	if err := s.writeAppealLocked(appealEvent{Event: "decided", ID: appealID, Decision: &d}); err != nil {
+		return api.Appeal{}, err
+	}
 	if d.Decision == "overturn" {
 		h := api.HistoryEntry{Time: now, Case: a.Case, PlayerID: a.PlayerID, Kind: "unban", AppealID: appealID,
 			Source: "server", Note: "overturned on appeal " + appealID}
@@ -223,9 +245,6 @@ func (s *Store) Decide(appealID string, d api.Decision) (api.Appeal, error) {
 			return api.Appeal{}, errFatalWrite{err}
 		}
 		s.noteHistoryLocked(h)
-	}
-	if err := s.writeAppealLocked(appealEvent{Event: "decided", ID: appealID, Decision: &d}); err != nil {
-		return api.Appeal{}, err
 	}
 	return *a, nil
 }

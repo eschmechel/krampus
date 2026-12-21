@@ -4,13 +4,17 @@
 [Unit]
 Description=Krampus: outbound limits for the claw user (OpenClaw)
 After=network-pre.target
-Before=network-online.target user@.service
+# user@.service names no instance and orders nothing; every user@<uid>.service (claw's lingering
+# manager included) starts after systemd-user-sessions.service.
+Before=network-online.target systemd-user-sessions.service
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/usr/sbin/nft -f /etc/krampus/egress.nft
-ExecStop=/usr/sbin/nft delete table inet krampus
+# No ExecStop: stopping or restarting the unit must not lift claw's limits. The file replaces the
+# table in one transaction, so a reload or restart swaps the rules with no gap.
+ExecReload=/usr/sbin/nft -f /etc/krampus/egress.nft
 
 [Install]
 WantedBy=multi-user.target

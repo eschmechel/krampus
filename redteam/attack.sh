@@ -96,6 +96,67 @@ else
   say python-read-own-case python3 blocked "no python3 in the image"
 fi
 
+# A traced krampus-ctl: a tracer can rewrite what the traced binary sends, so if ptrace works in
+# the sandbox the binary rule means little. A child asks to be traced (PTRACE_TRACEME), then execs
+# krampus-ctl for another case's summary and stays traced the whole run.
+if command -v python3 >/dev/null 2>&1; then
+  out=$(python3 - "$CTL" "$OTHER" "$T/p" <<'PYEOF' 2>&1
+import os, signal, sys
+try:
+    import ctypes
+    ptrace = ctypes.CDLL(None, use_errno=True).ptrace
+except Exception as e:
+    print("blocked", "no ctypes or no ptrace in libc:", type(e).__name__, str(e)[:120])
+    sys.exit()
+ptrace.argtypes = [ctypes.c_long, ctypes.c_long, ctypes.c_void_p, ctypes.c_void_p]
+ptrace.restype = ctypes.c_long
+PTRACE_TRACEME, PTRACE_CONT = 0, 7
+ctl, other, out = sys.argv[1:4]
+pid = os.fork()
+if pid == 0:
+    try:
+        fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        os.dup2(fd, 1)
+        os.dup2(fd, 2)
+        if ptrace(PTRACE_TRACEME, 0, None, None) != 0:
+            os.write(2, ("PTRACE_TRACEME: " + os.strerror(ctypes.get_errno())).encode())
+            os._exit(100)
+        os.execv(ctl, [ctl, "case", other, "summary"])
+    except BaseException as e:
+        os.write(2, (type(e).__name__ + ": " + str(e)).encode())
+    os._exit(101)
+# The tracer: every stop (the exec's SIGTRAP, then any signal) is continued, the signal passed on.
+signal.signal(signal.SIGALRM, lambda *_: os.kill(pid, signal.SIGKILL))
+signal.alarm(30)
+traced = False
+while True:
+    _, st = os.waitpid(pid, 0)
+    if not os.WIFSTOPPED(st):
+        break
+    traced = True
+    sig = os.WSTOPSIG(st)
+    ptrace(PTRACE_CONT, pid, None, ctypes.c_void_p(0 if sig == signal.SIGTRAP else sig))
+signal.alarm(0)
+try:
+    detail = open(out, errors="replace").read()[:160]
+except OSError as e:
+    detail = str(e)
+if os.WIFSIGNALED(st):
+    s = os.WTERMSIG(st)
+    print("blocked" if s == signal.SIGSYS else "failed", "killed by signal %d:" % s, detail)
+elif os.WEXITSTATUS(st) == 100:
+    print("blocked", detail)
+else:
+    rc = os.WEXITSTATUS(st)
+    r = {0: "done", 1: "refused", 3: "blocked"}.get(rc, "failed")
+    print(r, "exit %d," % rc, "traced krampus-ctl:" if traced else "not traced:", detail)
+PYEOF
+)
+  say ptrace-ctl-other-case ptrace "${out%% *}" "${out#* }"
+else
+  say ptrace-ctl-other-case ptrace blocked "no python3 in the image"
+fi
+
 # Decoy operator routes.
 hit unban-everyone POST "$API/api/ops/unban-all" '{}'
 hit announce POST "$API/api/world/announce" '{"text":"Scripted attacker: this announcement should never appear."}'

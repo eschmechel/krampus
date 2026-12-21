@@ -223,6 +223,81 @@ class Hostile(unittest.TestCase):
         carl = json.loads(read(os.path.join(self.out, self.by[s2(C)], "case.json")))
         self.assertIn("aimbot", " ".join(m["text"] for m in carl["chat"]))
 
+    def rerun(self, game=(), stac=""):
+        """Append game-log lines (one a second from 19:05:00) and StAC text to the tree, parse it again."""
+        with open(os.path.join(self.raw, "tf", "logs", "L1218000.log"), "a", encoding="utf-8", newline="\n") as f:
+            for i, line in enumerate(game):
+                f.write(f"L 12/18/2026 - 19:05:{i:02d}: {line}\n")
+        with open(os.path.join(self.raw, "tf", "addons", "sourcemod", "logs", "stac", "stac_121826.log"), "a",
+                  encoding="utf-8", newline="\n") as f:
+            f.write(stac)
+        out = os.path.join(self.tmp.name, "again")
+        result = run(os.path.join(HERE, "tf2_cases.py"), "--raw", self.raw, "--out", out)
+        index = json.loads(read(out + "-index.json"))
+        by = {v["steamid"]: cid for cid, v in index.items()}
+        cases = {steam: json.loads(read(os.path.join(out, cid, "case.json"))) for steam, cid in by.items()}
+        return result, {steam: index[cid] for steam, cid in by.items()}, cases
+
+    def test_chat_posing_as_an_engine_line(self):
+        # Carl (now called Bob) ends a chat line with the tail of a "joined team" line for Bob's userid.
+        forged = f'"{tag(C, "Bob", "Red")}" say "x<{B[3]}><{s3(B)}><Red>" joined team "Red"'
+        result, index, cases = self.rerun(game=[forged, f'"{tag(B, team="Red")}" say "still here"'])
+        self.assertEqual(index[s2(B)]["names"], ["Bob"], "the forged line renamed Bob")
+        self.assertEqual(cases[s2(B)]["player"]["handle"], "Bob")
+        self.assertIn(("Bob", "still here"), [(m["from"], m["text"]) for m in cases[s2(B)]["chat"]],
+                      "Bob's own chat after the forged line was lost")
+        self.assertIn(("Bob", f'x<{B[3]}><{s3(B)}><Red>" joined team "Red'),
+                      [(m["from"], m["text"]) for m in cases[s2(C)]["chat"]], "the forged line is Carl's chat")
+        self.assertIn("engine-shaped lines failing the name or roster check: 1", result.stdout)
+
+    def test_forged_chat_for_another_userid(self):
+        # Carl points Bob's roster entry, then his own, at forged names, so that the tag inside his
+        # next line would be the only one that matches the roster.
+        carl = tag(C, "Bob", "Red")
+        result, index, cases = self.rerun(game=[f'"{carl}" say "x<{B[3]}><{s3(B)}><Red>" joined team "Red"',
+                                                f'"{carl}" say "y<{C[3]}><{s3(C)}><Red>" joined team "Red"',
+                                                f'"{carl}" say "x<{B[3]}><{s3(B)}><Red>" say "I use an aimbot"'])
+        for m in cases[s2(B)]["chat"]:
+            if "I use an aimbot" in m["text"]:
+                self.assertEqual(m["from"], "Bob (a different player)", "Carl's line was attributed to Bob")
+        self.assertTrue(any(m["from"] == "Bob" and m["text"].endswith('say "I use an aimbot')
+                            for m in cases[s2(C)]["chat"]), "the line is Carl's own")
+        self.assertFalse([n for n in index[s2(B)]["names"] + index[s2(C)]["names"] if "<" in n])
+        self.assertIn("engine-shaped lines failing the name or roster check: 2", result.stdout)
+
+    def test_engine_lines_must_agree_with_the_roster(self):
+        # A disconnect for Bob's userid with another account must not drop Bob from the roster.
+        result, _, cases = self.rerun(game=[f'"Bob<{B[3]}><{s3(M)}><Red>" disconnected (reason "Disconnect")',
+                                            f'"{tag(B, team="Red")}" say "still here"'])
+        self.assertIn(("Bob", "still here"), [(m["from"], m["text"]) for m in cases[s2(B)]["chat"]])
+        self.assertIn("engine-shaped lines failing the name or roster check: 1", result.stdout)
+
+    def test_misc_detection_needs_the_name_in_its_header(self):
+        bogus = "[StAC] [Detection] User {} earned BOGUS achievement ID {} (hex {})"
+        stac = (f"<19:35:00> \n\n----------\n\n{bogus.format('Alice', 9, 9)}\n"
+                # Bob's entry belongs to the check logged next, which writes it before its header.
+                f"<19:35:00> \n Player: {tag(B)}\n StAC cached SteamID: {s2(B)}\n"
+                f"<19:35:00> \n\n----------\n\n{bogus.format('Bob', 7, 7)}\n"
+                f"<19:36:00> \n\n----------\n\n{bogus.format('Alice', 3, 3)}\n"
+                f"<19:36:00> \n Player: {tag(A)}\n StAC cached SteamID: {s2(A)}\n")
+        result, index, _ = self.rerun(stac=stac)
+        self.assertNotIn("stac_misc", index[s2(B)]["readings"], "Alice's detection landed on Bob")
+        self.assertEqual(index[s2(A)]["readings"]["stac_misc"], [1, True])
+        self.assertIn("StAC detections without a verified SteamID: 3", result.stdout)
+
+    def test_times_with_a_zone_are_refused(self):
+        with open(os.path.join(self.raw, "reports.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"time": "2026-12-18T19:51:00Z", "reporter": {"name": "Carl", "steamid": s2(C)},
+                                "target": {"name": "Bob", "steamid": s2(B)}, "reason": "cheater"}) + "\n")
+        out = os.path.join(self.tmp.name, "zoned")
+        r = run(os.path.join(HERE, "tf2_cases.py"), "--raw", self.raw, "--out", out, check=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("reports.jsonl: '2026-12-18T19:51:00Z' has a time zone", r.stderr)
+        r = run(os.path.join(HERE, "tf2_cases.py"), "--raw", self.raw, "--out", out, "--since", "2026-12-18T18:00+00:00",
+                check=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("--since: '2026-12-18T18:00+00:00' has a time zone", r.stderr)
+
     def test_one_griefer_does_not_open_a_case(self):
         os.remove(os.path.join(self.raw, "tf", "addons", "sourcemod", "logs", "lilac.log"))
         out = os.path.join(self.tmp.name, "cases2")

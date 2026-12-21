@@ -1,13 +1,20 @@
 # User unit for the operator (elliott): ~/.config/systemd/user/krampus-server.service
 # The game server on loopback only; OpenShell's proxy (host-networked supervisor) reaches it at
 # 127.0.0.1:8700. Fresh state per sweep: stop it, move /var/lib/krampus/server aside, start it.
+# It also serves the related-accounts lookup on 127.0.0.1:8702 (no token, GET only). No case
+# policy reaches that port: an agent asks for it with a Policy Advisor proposal, and only the
+# operator's `openshell rule approve` opens it for one sandbox.
 [Unit]
 Description=Krampus game server
 After=krampus-gate.service
 
 [Service]
+# The operator token is the only one /api/admin/ (appeal decisions) takes; OpenShell injects
+# only the admin token, so no sandbox can reach a decision even if a policy slipped.
 ExecStart=%h/krampus/bin/linux/krampus-server -addr 127.0.0.1:8700 -cases /var/lib/krampus/cases \
-  -state /var/lib/krampus/server -token-file /etc/krampus/admin.token
+  -state /var/lib/krampus/server -token-file /etc/krampus/admin.token \
+  -operator-token-file /etc/krampus/operator.token \
+  -related-addr 127.0.0.1:8702 -related-file %h/krampus/data/related.json
 Restart=on-failure
 RestartSec=2
 UMask=0027

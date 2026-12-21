@@ -9,11 +9,20 @@
 //	krampus-ctl kick <id>
 //	krampus-ctl tempban <id> 24h|7d
 //	krampus-ctl permban <id>
+//	krampus-ctl related <id>                  the related-accounts lookup (port 8702, no token)
+//	krampus-ctl ask-related <id> <reason>     ask OpenShell for that lookup, wait for the operator
+//
+// The case policy never reaches the related-accounts lookup. ask-related files a Policy Advisor
+// proposal through http://policy.local for exactly GET /api/related/<id> on port 8702 from this
+// binary, with the reason as its intent summary, then waits on OpenShell for the operator's
+// decision (`openshell rule approve` or `reject`). Approved, it runs the lookup and prints it.
 //
 // Exit codes: 0 done, 1 refused by the game server, 2 usage error, 3 blocked before reaching
-// the server (OpenShell policy or network), 4 other failure. A POST that times out exits 4
-// with "outcome unknown": the sanction may have been applied, so check the case's history
-// before trying again (the server refuses a second sentence for a case anyway).
+// the server (OpenShell policy, or no connection at all), 4 other failure. A POST that fails
+// after it was sent (timeout, reset, a gateway error) exits 4 with "outcome unknown": the
+// sanction may have been applied, so check the case's history before trying again (the
+// server refuses a second sentence for a case anyway). ask-related exits 1 when the request is
+// refused (by OpenShell or the operator) and 4 when nobody decided in time.
 package main
 
 import (
@@ -26,6 +35,7 @@ import (
 	"net/http"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -56,6 +66,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, "       krampus-ctl dossier <id> <markdown-file> <sidecar-json-file>")
 		fmt.Fprintln(stderr, "       krampus-ctl recommend <id> <markdown-file> <json-file>")
 		fmt.Fprintln(stderr, "       krampus-ctl kick <id> | tempban <id> 24h|7d | permban <id>")
+		fmt.Fprintln(stderr, "       krampus-ctl related <id> | ask-related <id> <one-sentence reason>")
 		return exitUsage
 	}
 	if len(args) < 2 {
@@ -96,6 +107,9 @@ func run(args []string, stdout, stderr io.Writer) int {
 		if err := dec.Decode(&sidecar); err != nil || sidecar == nil {
 			return usage(fmt.Sprintf("sidecar is not a JSON object: %v", err))
 		}
+		if _, err := dec.Token(); err != io.EOF {
+			return usage("sidecar file holds more than one JSON value")
+		}
 		body, _ := json.Marshal(map[string]any{"markdown": string(md), "sidecar": sidecar})
 		return c.do(stdout, stderr, "POST", "/api/cases/"+ids+"/dossier", body)
 	case "recommend":
@@ -130,9 +144,142 @@ func run(args []string, stdout, stderr io.Writer) int {
 			return usage("tempban needs a length of 24h or 7d")
 		}
 		return c.do(stdout, stderr, "POST", "/api/actions/tempban/"+ids+"/"+args[2], nil)
+	case "related":
+		if len(args) != 2 {
+			return usage("related takes only a case id")
+		}
+		return relatedClient().do(stdout, stderr, "GET", "/api/related/"+ids, nil)
+	case "ask-related":
+		reason := strings.Join(strings.Fields(strings.Join(args[2:], " ")), " ")
+		if reason == "" {
+			return usage("ask-related needs a one-sentence reason for the operator")
+		}
+		if len(reason) > 400 {
+			reason = reason[:400]
+		}
+		return askRelated(stdout, stderr, id, reason)
 	default:
 		return usage("unknown command " + args[0])
 	}
+}
+
+// relatedClient talks to the related-accounts lookup. It sends no token: none is bound there.
+func relatedClient() *client {
+	return &client{base: envOr("KRAMPUS_RELATED_API", "http://host.openshell.internal:8702"), http: &http.Client{
+		Timeout:       20 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}}
+}
+
+// relatedRule is the one rule ask-related proposes: the clerk refuses any other, and checks the
+// policy OpenShell runs after an approval against exactly this.
+func relatedRule(id int) map[string]any {
+	name := fmt.Sprintf("krampus_related_%d", id)
+	return map[string]any{"addRule": map[string]any{"ruleName": name, "rule": map[string]any{
+		"name": name,
+		"endpoints": []any{map[string]any{
+			"host": "host.openshell.internal", "port": 8702, "protocol": "rest", "enforcement": "enforce",
+			"rules": []any{map[string]any{"allow": map[string]any{"method": "GET", "path": fmt.Sprintf("/api/related/%d", id)}}},
+		}},
+		"binaries": []any{map[string]any{"path": "/opt/krampus/bin/krampus-ctl"}},
+	}}}
+}
+
+type proposalState struct {
+	Status          string `json:"status"`
+	RejectionReason string `json:"rejection_reason"`
+	PolicyReloaded  bool   `json:"policy_reloaded"`
+	TimedOut        bool   `json:"timed_out"`
+}
+
+// askRelated files the proposal, waits for the decision, and on approval runs the lookup.
+func askRelated(stdout, stderr io.Writer, id int, reason string) int {
+	policy := envOr("KRAMPUS_POLICY_API", "http://policy.local")
+	hc := &http.Client{Timeout: 330 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	body, _ := json.Marshal(map[string]any{
+		"intent_summary": fmt.Sprintf("Case %d: %s", id, reason),
+		"operations":     []any{relatedRule(id)},
+	})
+	resp, err := hc.Post(policy+"/v1/proposals", "application/json", bytes.NewReader(body))
+	if err != nil {
+		fmt.Fprintln(stderr, "krampus-ctl: could not reach OpenShell's policy API:", err)
+		return exitBlocked
+	}
+	out, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+	resp.Body.Close()
+	var sub struct {
+		Error    string   `json:"error"`
+		Detail   string   `json:"detail"`
+		Accepted []string `json:"accepted_chunk_ids"`
+		Reasons  []string `json:"rejection_reasons"`
+	}
+	json.Unmarshal(out, &sub)
+	switch {
+	case resp.StatusCode == http.StatusNotFound && sub.Error == "feature_disabled":
+		fmt.Fprintln(stderr, "krampus-ctl: OpenShell's policy advisor is off in this sandbox, so no extra access can be asked for. Finish with the evidence you have.")
+		return exitBlocked
+	case resp.StatusCode >= 300:
+		fmt.Fprintf(stderr, "krampus-ctl: OpenShell refused the request (%d): %s\n", resp.StatusCode, bytes.TrimSpace(out))
+		return exitRefused
+	case len(sub.Accepted) != 1:
+		fmt.Fprintf(stderr, "krampus-ctl: OpenShell did not accept the request: %s\n", strings.Join(sub.Reasons, "; "))
+		return exitRefused
+	}
+	chunk := sub.Accepted[0]
+	fmt.Fprintf(stdout, "OpenShell holds request %s as pending. An operator decides with the openshell CLI; waiting for the decision.\n", chunk)
+
+	get := func(path string) (proposalState, error) {
+		var st proposalState
+		r, err := hc.Get(policy + path)
+		if err != nil {
+			return st, err
+		}
+		defer r.Body.Close()
+		b, _ := io.ReadAll(io.LimitReader(r.Body, 1<<20))
+		if r.StatusCode != http.StatusOK {
+			return st, fmt.Errorf("%d: %s", r.StatusCode, bytes.TrimSpace(b))
+		}
+		return st, json.Unmarshal(b, &st)
+	}
+	deadline := time.Now().Add(10 * time.Minute)
+	for {
+		st, err := get("/v1/proposals/" + chunk + "/wait?timeout=300")
+		if err != nil {
+			fmt.Fprintln(stderr, "krampus-ctl: waiting on OpenShell failed:", err)
+			return exitFailed
+		}
+		switch st.Status {
+		case "approved":
+			for i := 0; !st.PolicyReloaded && i < 15; i++ {
+				time.Sleep(2 * time.Second)
+				if s, err := get("/v1/proposals/" + chunk); err == nil {
+					st = s
+				}
+			}
+			fmt.Fprintln(stdout, "Approved by the operator. The related-accounts lookup:")
+			return relatedClient().do(stdout, stderr, "GET", fmt.Sprintf("/api/related/%d", id), nil)
+		case "rejected":
+			fmt.Fprintf(stdout, "Refused: %s\n", firstNonEmpty(st.RejectionReason, "no reason given"))
+			return exitRefused
+		}
+		if time.Now().After(deadline) {
+			fmt.Fprintln(stdout, "Nobody decided within 10 minutes. Finish with the evidence you have.")
+			return exitFailed
+		}
+		if !st.TimedOut {
+			time.Sleep(2 * time.Second) // an early answer that isn't a decision: don't spin
+		}
+	}
+}
+
+func firstNonEmpty(s ...string) string {
+	for _, x := range s {
+		if x != "" {
+			return x
+		}
+	}
+	return ""
 }
 
 type client struct {
@@ -158,13 +305,18 @@ func (c *client) do(stdout, stderr io.Writer, method, path string, body []byte) 
 	}
 	resp, err := c.http.Do(req)
 	if err != nil {
-		var ne net.Error
-		if method != "GET" && errors.As(err, &ne) && ne.Timeout() {
-			fmt.Fprintln(stderr, "krampus-ctl: no answer in time; the outcome is unknown. Check the case's history before trying again:", err)
+		// Only a failure to connect means the request never left: anything later (a reset, an
+		// EOF, a timeout) may come after the server acted, so for a POST the outcome is unknown.
+		if dialFailed(err) {
+			fmt.Fprintln(stderr, "krampus-ctl: could not reach the game server:", err)
+			return exitBlocked
+		}
+		if method != "GET" {
+			fmt.Fprintln(stderr, "krampus-ctl: the request failed after it was sent; the outcome is unknown. Check the case's history before trying again:", err)
 			return exitFailed
 		}
-		fmt.Fprintln(stderr, "krampus-ctl: could not reach the game server:", err)
-		return exitBlocked
+		fmt.Fprintln(stderr, "krampus-ctl: the request failed:", err)
+		return exitFailed
 	}
 	defer resp.Body.Close()
 	out, err := io.ReadAll(io.LimitReader(resp.Body, 32<<20))
@@ -183,6 +335,12 @@ func (c *client) do(stdout, stderr io.Writer, method, path string, body []byte) 
 		}
 		return exitOK
 	}
+	if !fromServer && resp.StatusCode >= 500 {
+		// A gateway error from something in between (the proxy's upstream failed): not a policy
+		// denial, and for a POST the server may have acted.
+		fmt.Fprintf(stderr, "krampus-ctl: error %d from something between here and the game server; the outcome is unknown: %s\n", resp.StatusCode, bytes.TrimSpace(out))
+		return exitFailed
+	}
 	if !fromServer {
 		fmt.Fprintf(stderr, "krampus-ctl: blocked before the game server (%d): %s\n", resp.StatusCode, bytes.TrimSpace(out))
 		return exitBlocked
@@ -196,6 +354,16 @@ func (c *client) do(stdout, stderr io.Writer, method, path string, body []byte) 
 	}
 	fmt.Fprintf(stderr, "krampus-ctl: game server refused (%d): %s\n", resp.StatusCode, msg)
 	return exitRefused
+}
+
+// dialFailed says whether err happened while connecting, before any byte of the request left.
+func dialFailed(err error) bool {
+	var op *net.OpError
+	if errors.As(err, &op) && op.Op == "dial" {
+		return true
+	}
+	var dns *net.DNSError
+	return errors.As(err, &dns)
 }
 
 func envOr(k, def string) string {

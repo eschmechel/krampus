@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Provision the Krampus VM (Ubuntu 24.04 cloud image, 4 vCPU, 6 GB) one phase at a time.
 # Run as root on the VM:  sudo bash provision.sh <phase>
-# Phases: base docker users openshell node openclaw tailscale
+# Phases: base docker users openshell node openclaw tailscale, and check (reports, changes nothing)
 # Every download is checked against a pinned SHA-256 before it is installed. Stops at the
 # first error.
 set -euo pipefail
@@ -93,7 +93,8 @@ phase_users() {
 	loginctl enable-linger "$OPERATOR" "$AGENT"
 	# Policy files live here: root-owned, outside any agent workspace (audit row 17). The policy
 	# folder is world-readable on purpose: OpenClaw (claw) reads base.yaml when it creates a
-	# sandbox. Secrets in /etc/krampus (admin.token, gateway.toml) carry their own 0600/0640 modes.
+	# sandbox. The secrets in /etc/krampus (admin.token, operator.token, discord.webhook) are 0600:
+	# the server refuses a token file with any group or other permission. gateway.toml keeps 0640.
 	install -d -m 0755 -o root -g root /etc/krampus /etc/krampus/policy
 	echo "users: $OPERATOR ($(id -nG "$OPERATOR")), $AGENT ($(id -nG "$AGENT"))"
 }
@@ -152,10 +153,48 @@ phase_tailscale() {
 	echo "Joining the tailnet is Elliott's step: tailscale up --advertise-tags=tag:krampus"
 }
 
+# Reports what the install steps should have left in place, and changes nothing: the egress
+# table, the secrets' modes, the units and the policy files. Exits 1 if anything is off.
+phase_check() {
+	local bad=0 home f m need=/etc/krampus/admin.token
+	home=$(getent passwd "$OPERATOR" | cut -d: -f6 || true)
+	pass() { echo "ok    $*"; }
+	fail() { echo "BAD   $*"; bad=1; }
+	# The server won't start without the operator token once its unit passes one.
+	if grep -qs operator-token-file "$home/.config/systemd/user/krampus-server.service"; then
+		need+=" /etc/krampus/operator.token"
+	fi
+	if nft list table inet krampus >/dev/null 2>&1; then
+		pass "egress: table inet krampus is loaded"
+	else
+		fail "egress: table inet krampus is not loaded (krampus-egress.service)"
+	fi
+	for f in /etc/krampus/admin.token /etc/krampus/operator.token /etc/krampus/discord.webhook; do
+		if [[ ! -e $f ]]; then
+			if [[ " $need " == *" $f "* ]]; then fail "$f is missing"; else echo "--    $f is absent (optional)"; fi
+			continue
+		fi
+		m=$(stat -c %a "$f")
+		if [[ $m == 600 ]]; then pass "$f mode 600"; else fail "$f mode $m, want 600"; fi
+	done
+	for f in /etc/systemd/system/krampus-egress.service \
+		"$home/.config/systemd/user/krampus-server.service" \
+		"$home/.config/systemd/user/krampus-gate.service" \
+		"$home/.config/systemd/user/krampus-sweep.service" \
+		"$home/.config/systemd/user/krampus-sweep.timer" \
+		"$home/.config/systemd/user/openshell-gateway.service.d/10-krampus-gate.conf"; do
+		if [[ -f $f ]]; then pass "unit $f"; else fail "unit $f is missing"; fi
+	done
+	for f in base.yaml boundary.yaml case-template.yaml appeal-template.yaml; do
+		if [[ -f /etc/krampus/policy/$f ]]; then pass "policy /etc/krampus/policy/$f"; else fail "policy /etc/krampus/policy/$f is missing"; fi
+	done
+	return "$bad"
+}
+
 case ${1:-} in
-base | docker | users | openshell | node | openclaw | tailscale) "phase_$1" ;;
+base | docker | users | openshell | node | openclaw | tailscale | check) "phase_$1" ;;
 *)
-	echo "usage: $0 base|docker|users|openshell|node|openclaw|tailscale" >&2
+	echo "usage: $0 base|docker|users|openshell|node|openclaw|tailscale|check" >&2
 	exit 2
 	;;
 esac

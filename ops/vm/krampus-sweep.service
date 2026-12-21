@@ -1,6 +1,8 @@
 [Unit]
 Description=Krampus scheduled sweep (D18)
-Requires=krampus-server.service
+# Wants, not Requires: sweep.sh stops and starts the server itself (deploy-cases.sh), and
+# Requires= would stop the sweep along with it.
+Wants=krampus-server.service
 After=krampus-server.service openshell-gateway.service
 
 [Service]

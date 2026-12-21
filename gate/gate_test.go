@@ -194,3 +194,25 @@ func TestSupervisorStartupSyncWithoutCurrentState(t *testing.T) {
 		t.Fatal("a setting change rode along on a supervisor sync")
 	}
 }
+
+func TestNewFieldsAreRefused(t *testing.T) {
+	g := newGate(nil)
+	ctx := context.Background()
+	sync := map[string]any{"sandbox": "oc-1", "policy": map[string]any{"version": 1}, "providers": []any{"krampus-admin"}}
+	if res, _ := g.Evaluate(ctx, eval("UpdateConfig", supervisor, sync, nil)); res.GetAllowed() {
+		t.Error("a supervisor sync carrying providers was allowed")
+	}
+	for _, k := range []string{"logLevel", "environment"} {
+		spec := goodSpec()
+		spec[k] = map[string]any{"RUST_LOG": "off"}
+		if k == "logLevel" {
+			spec[k] = "off"
+		}
+		if res, _ := g.Evaluate(ctx, eval("CreateSandbox", agent, create(spec), nil)); res.GetAllowed() {
+			t.Errorf("a create setting %s was allowed", k)
+		}
+	}
+	if res, _ := g.Evaluate(ctx, eval("CreateSandbox", agent, create(goodSpec()), nil)); !res.GetAllowed() {
+		t.Errorf("the plain create was refused: %s", res.GetReason())
+	}
+}

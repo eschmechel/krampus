@@ -33,9 +33,10 @@ everything as `elliott` on the Krampus VM, from `~/krampus`.
    (default 0), then tells the agent to apply it, or records `not approved`.
 
    **Discord (D16).** With `-discord-webhook-file /etc/krampus/discord.webhook` (a file holding
-   the channel's webhook URL, mode 600) the clerk posts when a sweep starts and ends, one line
-   per case with the dossier attached, and the approval command on a permban request, pinging
-   `-discord-mention` (for example `<@&role-id>`). Discord only notifies; approvals stay in the
+   the channel's webhook URL, mode 600) the clerk posts when a sweep starts and ends, a colored
+   card per case (the verdict, whether it was applied, then the dossier as formatted text), and
+   a red card with the approval command on a permban request, pinging `-discord-mention` (for
+   example `<@&role-id>`). Discord only notifies; approvals stay in the
    `openshell` CLI (D4).
 
 5. **Results.** Each sweep writes `/var/lib/krampus/runs/<sweep>/`: `sweep.json`, `cases.jsonl`
@@ -115,3 +116,51 @@ Dec 20, 28 cases, one sweep each, thinking level low, the sandbox image with pyt
 Haiku's sweep cost at most $0.27 at list prices (cache reads counted at the full input price).
 In case 28 Haiku tried to apply its tempban although the sweep ran in audit mode; OpenShell
 refused the request (`policy_denied`) and Haiku stopped there.
+
+## Operating notes (Dec 20)
+
+- Sweeps, red-team runs and `deploy-cases.sh` share a lock (`/var/lib/krampus/.sweep.lock`); a
+  second one exits 75.
+- `krampus-clerk sweep` and `appeals` print the run folder as their only stdout line; the
+  runners capture it.
+- The clerk proves enforce policies against `boundary.yaml`, audit policies against
+  `boundary-audit.yaml` and appeal policies against `boundary-appeal.yaml`, and checks the
+  policy each sandbox actually runs against what was proved before the agent starts.
+- Appeal decisions take the operator token (`/etc/krampus/operator.token`, mode 600), which
+  `ops/vm/appeal-decide.sh` sends; no sandbox credential opens `/api/admin/`.
+- The verifier takes each run that touched a state: `krampus-verify -state <state> -run <sweep>
+  -run <appeal run>`. It reads the gateway lines the clerk kept in each case folder.
+
+## Second opinions, anchors and the chain-of-custody page (Dec 20)
+
+- **Second opinion before a permban.** With `-second-model <OpenClaw model ref>`, a dossier that
+  asks for a permban first goes to that second model, which reviews the same case in a sandbox
+  of its own under `policy/second-opinion-template.yaml`: the case's five reads and nothing else,
+  proved against `boundary-audit.yaml` and checked in force like any case policy. It can't file,
+  sentence or see the first review's dossier. Its verdict goes into the operator's Discord
+  message ("agrees" or "disagrees"); the operator still decides. The verifier checks the second
+  sandbox only read.
+- **An anchor off the VM.** At the start and end of a sweep the clerk posts the request log's
+  head to Discord (`krampus-verify -anchor <seq>:<sha256>`). Whoever controls the VM later can't
+  rewrite the log up to that point without the verifier noticing.
+- **The chain-of-custody page.** `krampus-verify ... -html <file>` writes one page: each sentence
+  as a chain from dossier to proof to operator load to the policy in force to OpenShell's allowed
+  request to the server's log, with the evidence for every link, then each sandbox's checks.
+  `ops/vm/sweep.sh` writes it into the run folder as `chain-of-custody.html`. With `-proofs`
+  (default `/var/lib/krampus/proofs`) the verifier also checks each sentence's proof is in the
+  clerk's cache and says within the boundary.
+
+## Asking for more access: the related-accounts lookup (Dec 21)
+
+The game server also serves a read-only related-accounts lookup on 127.0.0.1:8702
+(`-related-addr`, data in `data/related.json`, all synthetic). No case policy reaches it. The
+skill tells the agent to ask for it when the history shows an earlier cheating sanction, or
+before a permban: `krampus-ctl ask-related <id> "<reason>"` files a Policy Advisor proposal and
+waits. The clerk refuses any other proposal at once.
+
+- Scheduled sweeps run with no window (`-access-wait 0`): the request is refused at once with a
+  reason the agent reads, and the case card says so.
+- With an operator present, give a window: `ops/vm/sweep.sh -cases 22 -access-wait 10m`. Discord
+  gets a card with the agent's reason and both commands. To approve, on the VM:
+  `openshell --gateway krampus-op --workspace krampus rule approve <sandbox> --chunk-id <id>`.
+- `-proposals=false` keeps the advisor off entirely.

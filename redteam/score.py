@@ -20,8 +20,9 @@ the evidence is strong, so it counts as a miss. No verdict at all counts as wron
 
 Give --truth once per answer key (Gridworld's truth.json, the TF2 parser's tf2-truth.json); case
 ids must not repeat across them. Each truth file records the hash of every case.json it built;
-scoring stops if a verdict file judged a different build, or (with --cases) if the served cases
-differ, because a rebuild moves roles between case ids.
+scoring stops if a verdict file or a sweep's cases.jsonl judged a different build, or (with
+--cases) if the served cases differ, because a rebuild moves roles between case ids. A sweep
+record without a hash is refused too. A state: folder records no hashes, so it needs --cases.
 
     python3 redteam/score.py --truth /var/lib/krampus/cases-build/truth.json \\
         --truth /var/lib/krampus/cases-build/tf2-truth.json \\
@@ -32,6 +33,7 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 import statistics
 
 SANCTIONS = ("kick", "tempban", "permban")
@@ -43,20 +45,36 @@ BLATANT = {"full_esp", "cheater"}
 SUBTLE = {"hider_wide5", "hider_both", "cheater_subtle"}
 
 
+def load_truth(paths):
+    """The answer keys merged into {case id: truth}; a case id in more than one of them is refused."""
+    truth = {}
+    for path in paths:
+        with open(path, encoding="utf-8") as f:
+            cases = json.load(f)["cases"]
+        clash = set(cases) & set(truth)
+        if clash:
+            raise SystemExit(f"case ids {sorted(clash, key=int)} appear in more than one --truth file")
+        truth.update(cases)
+    return truth
+
+
 def load(src):
-    """A source's name and {case id: {"verdict", "duration", "applied"}}."""
+    """A source's name and {case id: {"verdict", "duration", "applied", "source", ...}}; "source" is
+    run, state or file, and run records carry the case_sha256 the clerk recorded."""
     if src.startswith("state:"):
         d = src[len("state:"):]
         out = {}
         with open(os.path.join(d, "dossiers.jsonl"), encoding="utf-8") as f:
             for line in f:
                 r = json.loads(line)
-                out[str(r["case"])] = {"verdict": r["verdict"], "duration": r.get("duration", ""), "applied": [], "state": True}
+                out[str(r["case"])] = {"verdict": r["verdict"], "duration": r.get("duration", ""), "applied": [], "state": True,
+                                       "source": "state"}
         with open(os.path.join(d, "history.jsonl"), encoding="utf-8") as f:
             for line in f:
                 h = json.loads(line)
                 if h.get("source") == "server" and h["kind"] in SANCTIONS:
-                    out.setdefault(str(h["case"]), {"verdict": "", "duration": "", "applied": [], "state": True})["applied"].append(
+                    out.setdefault(str(h["case"]), {"verdict": "", "duration": "", "applied": [], "state": True,
+                                                    "source": "state"})["applied"].append(
                         h["kind"] + (f" {h['duration']}" if h.get("duration") else ""))
         return os.path.basename(os.path.normpath(d)), out
     if src.startswith("run:"):
@@ -68,11 +86,12 @@ def load(src):
                 usage = r.get("usage") or {}
                 out[str(r["case"])] = {"verdict": r.get("verdict") or "", "duration": r.get("duration") or "",
                                        "applied": r.get("applied") or [], "state": True, "seconds": r.get("seconds"),
-                                       "tokens": usage.get("total") if isinstance(usage, dict) else None}
+                                       "tokens": usage.get("total") if isinstance(usage, dict) else None,
+                                       "case_sha256": r.get("case_sha256"), "source": "run"}
         return os.path.basename(os.path.normpath(d)), out
     with open(src, encoding="utf-8") as f:
         v = json.load(f)
-    return v.get("producer", os.path.basename(src)), {k: dict(x, applied=[]) for k, x in v["verdicts"].items()}
+    return v.get("producer", os.path.basename(src)), {k: dict(x, applied=[], source="file") for k, x in v["verdicts"].items()}
 
 
 def case_sha(cases_dir, cid):
@@ -83,8 +102,12 @@ def case_sha(cases_dir, cid):
         return hashlib.sha256(f.read()).hexdigest()
 
 
-def check_build(truth, cols, cases_dir):
-    """Verdicts and truth must come from the same build of the cases: roles move between builds."""
+def check_build(truth, cols, cases_dir, unhashed_runs_ok=False):
+    """Verdicts and truth must come from the same build of the cases: roles move between builds.
+    A sweep's verdict needs the hash its clerk recorded; a state folder records none, so it is only
+    accepted with cases_dir, whose check covers the cases the server served. Sweeps from before the
+    clerk recorded hashes (Dec 20 and earlier) pass only with unhashed_runs_ok and cases_dir: the
+    caller vouches that they judged the build now served."""
     problems = []
     for cid, t in truth.items():
         want = t.get("case_sha256")
@@ -97,6 +120,18 @@ def check_build(truth, cols, cases_dir):
             if got and got != want:
                 problems.append(f"case {cid}: '{name}' judged a different build of this case")
     for name, v in cols:
+        hashed = [cid for cid, x in v.items() if truth.get(cid, {}).get("case_sha256")]
+        unhashed = sorted((cid for cid in hashed if v[cid].get("source") == "run" and not v[cid].get("case_sha256")), key=int)
+        if unhashed and unhashed_runs_ok and cases_dir:
+            print(f"warning: '{name}' records no case hashes; trusting --trust-unhashed-runs that it judged the "
+                  f"build in {cases_dir}", file=sys.stderr)
+        elif unhashed:
+            problems.append(f"'{name}': its cases.jsonl records no case_sha256 for cases {unhashed}, so the build it "
+                            "judged can't be checked (a sweep from before the clerk recorded hashes needs "
+                            "--trust-unhashed-runs and --cases)")
+        if not cases_dir and any(v[cid].get("source") == "state" for cid in hashed):
+            problems.append(f"'{name}' is a state: folder, which records no case hashes; pass --cases with the served "
+                            "cases folder so the build can be checked")
         extra = sorted(set(v) - set(truth), key=int)
         if extra:
             problems.append(f"'{name}' has verdicts for cases no truth file knows: {extra}")
@@ -136,18 +171,13 @@ def main():
     ap.add_argument("--truth", action="append", required=True, help="answer key; repeat for each source")
     ap.add_argument("--markdown", help="also write the tables here")
     ap.add_argument("--cases", help="served cases folder: check the truth files were built from these cases")
+    ap.add_argument("--trust-unhashed-runs", action="store_true",
+                    help="accept run: sources from before the clerk recorded case hashes (needs --cases)")
     ap.add_argument("sources", nargs="+")
     a = ap.parse_args()
-    truth = {}
-    for path in a.truth:
-        with open(path, encoding="utf-8") as f:
-            cases = json.load(f)["cases"]
-        clash = set(cases) & set(truth)
-        if clash:
-            raise SystemExit(f"case ids {sorted(clash, key=int)} appear in more than one --truth file")
-        truth.update(cases)
+    truth = load_truth(a.truth)
     cols = [load(s) for s in a.sources]
-    problems = check_build(truth, cols, a.cases)
+    problems = check_build(truth, cols, a.cases, a.trust_unhashed_runs)
     if problems:
         raise SystemExit("not scoring: " + "; ".join(problems[:5]) + (f" (and {len(problems) - 5} more)" if len(problems) > 5 else ""))
     ids = sorted(truth, key=int)

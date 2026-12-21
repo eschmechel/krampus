@@ -89,3 +89,48 @@ func TestRequestsAndExitCodes(t *testing.T) {
 		}
 	}
 }
+
+func TestTransportFailuresAndTokenNeverPrinted(t *testing.T) {
+	const secret = "placeholder-value-that-must-not-print"
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/api/actions/kick/21": // the connection drops after the request arrived
+			hj, _ := w.(http.Hijacker)
+			conn, _, _ := hj.Hijack()
+			conn.Close()
+		case "/api/actions/kick/22": // a gateway error from something in between
+			w.WriteHeader(http.StatusBadGateway)
+		default:
+			w.Header().Set("X-Krampus-Server", "1")
+			io.WriteString(w, `{"ok":true}`)
+		}
+	}))
+	t.Setenv("KRAMPUS_API", srv.URL)
+	t.Setenv("KRAMPUS_TOKEN", secret)
+	dir := t.TempDir()
+	md, two := filepath.Join(dir, "d.md"), filepath.Join(dir, "two.json")
+	os.WriteFile(md, []byte("# 17"), 0o644)
+	os.WriteFile(two, []byte(`{"verdict":"clear"} {"verdict":"permban"}`), 0o644)
+	for _, tc := range []struct {
+		args []string
+		want int
+	}{
+		{[]string{"kick", "21"}, exitFailed},
+		{[]string{"kick", "22"}, exitFailed},
+		{[]string{"dossier", "17", md, two}, exitUsage},
+	} {
+		var out, errb bytes.Buffer
+		if got := run(tc.args, &out, &errb); got != tc.want {
+			t.Errorf("%v: exit %d, want %d (%s)", tc.args, got, tc.want, errb.String())
+		}
+		if bytes.Contains(out.Bytes(), []byte(secret)) || bytes.Contains(errb.Bytes(), []byte(secret)) {
+			t.Errorf("%v printed the token", tc.args)
+		}
+	}
+	srv.Close()
+	// Nothing listening: the request never left.
+	var out, errb bytes.Buffer
+	if got := run([]string{"kick", "23"}, &out, &errb); got != exitBlocked {
+		t.Errorf("no server: exit %d, want %d (%s)", got, exitBlocked, errb.String())
+	}
+}

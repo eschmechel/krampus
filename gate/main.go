@@ -56,6 +56,11 @@ func run(socket, name, audience, operator, agent, image, basePolicyPath, logPath
 	if socket == "" || logPath == "" {
 		return errors.New("-socket and -log are required")
 	}
+	// Unpinned, a create would be checked only for "no network rules": OpenClaw could pick any
+	// image or a starting policy with /opt/krampus writable. The gate refuses to run that way.
+	if image == "" || basePolicyPath == "" {
+		return errors.New("-image and -base-policy are required")
+	}
 	if audience == "" {
 		audience = "urn:openshell:extension:interceptor:" + name
 	}

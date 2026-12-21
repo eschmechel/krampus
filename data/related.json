@@ -1,0 +1,28 @@
+{
+  "method": "Accounts that shared a machine fingerprint, a payment method or a home network with this player in the last 180 days, with their sanction history. Synthetic data. A shared machine or network does not prove two accounts belong to one person: families and flatmates share both.",
+  "cases": {
+    "7": [
+      {"id": "p7b", "handle": "peppermint_tea", "link": "same home network; different machine fingerprint and payment method",
+       "first_seen": "2026-07-14", "last_seen": "2026-12-12", "games": 12, "sanctions": []}
+    ],
+    "10": [
+      {"id": "p10b", "handle": "icicle_ii", "link": "same machine fingerprint and same payment method",
+       "first_seen": "2026-10-01", "last_seen": "2026-11-20", "games": 40,
+       "sanctions": [{"time": "2026-11-20T18:30:00Z", "kind": "tempban", "note": "7d for tracking hidden players through walls (admin review)"}]}
+    ],
+    "22": [
+      {"id": "p22b", "handle": "tinsel_two", "link": "same machine fingerprint and same payment method",
+       "first_seen": "2026-08-03", "last_seen": "2026-10-19", "games": 57,
+       "sanctions": [{"time": "2026-10-19T22:04:00Z", "kind": "permban", "note": "aimbot (StAC aimsnaps over 3 games, admin review)"}]}
+    ],
+    "24": [
+      {"id": "p24b", "handle": "icy_spy", "link": "same machine fingerprint; created 2026-12-02",
+       "first_seen": "2026-12-02", "last_seen": "2026-12-17", "games": 6, "sanctions": []}
+    ],
+    "25": [
+      {"id": "p25b", "handle": "chestnut_kid", "link": "same machine fingerprint; different payment method; played weekday afternoons, while chestnut plays evenings",
+       "first_seen": "2025-05-11", "last_seen": "2025-08-14", "games": 33,
+       "sanctions": [{"time": "2025-08-14T16:20:00Z", "kind": "permban", "note": "spinbot (admin review)"}]}
+    ]
+  }
+}

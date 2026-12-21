@@ -25,18 +25,34 @@ func main() {
 	cases := flag.String("cases", "data/cases", "folder of case folders (<id>/case.json)")
 	state := flag.String("state", "state/server", "folder for history, dossiers and the request log")
 	tokenFile := flag.String("token-file", "", "file holding the admin token (required, mode 0600)")
+	operatorFile := flag.String("operator-token-file", "", "file holding the operator token, the only one /api/admin/ takes (mode 0600; optional)")
+	relatedAddr := flag.String("related-addr", "", "listen address of the related-accounts lookup, e.g. 127.0.0.1:8702 (empty: off)")
+	relatedFile := flag.String("related-file", "", "synthetic related accounts per case (JSON), for -related-addr")
 	flag.Parse()
 
-	if err := run(*addr, *cases, *state, *tokenFile); err != nil {
+	if (*relatedAddr == "") != (*relatedFile == "") {
+		fmt.Fprintln(os.Stderr, "krampus-server: -related-addr and -related-file go together")
+		os.Exit(2)
+	}
+	if err := run(*addr, *cases, *state, *tokenFile, *operatorFile, *relatedAddr, *relatedFile); err != nil {
 		fmt.Fprintln(os.Stderr, "krampus-server:", err)
 		os.Exit(1)
 	}
 }
 
-func run(addr, cases, state, tokenFile string) error {
+func run(addr, cases, state, tokenFile, operatorFile, relatedAddr, relatedFile string) error {
 	token, err := readToken(tokenFile)
 	if err != nil {
 		return err
+	}
+	var operatorToken []byte
+	if operatorFile != "" {
+		if operatorToken, err = readToken(operatorFile); err != nil {
+			return err
+		}
+		if bytes.Equal(operatorToken, token) {
+			return errors.New("the operator token must differ from the admin token")
+		}
 	}
 	if err := os.MkdirAll(state, 0o750); err != nil {
 		return err
@@ -46,15 +62,24 @@ func run(addr, cases, state, tokenFile string) error {
 		return err
 	}
 	defer st.Close()
-	log, err := serverlog.Open(filepath.Join(state, "requests.jsonl"))
+	logPath := filepath.Join(state, "requests.jsonl")
+	log, err := serverlog.Open(logPath)
 	if err != nil {
 		return err
 	}
 	defer log.Close()
+	if err := syncDir(state); err != nil {
+		return err
+	}
+	if n, err := recoverFromLog(st, logPath); err != nil {
+		return fmt.Errorf("recovering from the request log: %w", err)
+	} else if n > 0 {
+		fmt.Fprintf(os.Stderr, "krampus-server: rolled %d entries forward from the request log\n", n)
+	}
 
 	srv := &http.Server{
 		Addr:              addr,
-		Handler:           handler(st, log, token),
+		Handler:           handler(st, log, token, operatorToken),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      30 * time.Second,
@@ -73,12 +98,42 @@ func run(addr, cases, state, tokenFile string) error {
 		defer cancel()
 		srv.Shutdown(shut) // returns once in-flight handlers finish, before the files close
 	}()
+	relatedErr := make(chan error, 1)
+	if relatedAddr != "" {
+		answers, err := relatedAnswers(relatedFile, st)
+		if err != nil {
+			return err
+		}
+		go func() {
+			err := serveRelated(relatedAddr, answers, ctx.Done())
+			if err != nil {
+				stop() // the lookup failed to start or died: take the server down with it
+			}
+			relatedErr <- err
+		}()
+		fmt.Fprintf(os.Stderr, "krampus-server: related-accounts lookup on %s\n", relatedAddr)
+	} else {
+		relatedErr <- nil
+	}
 	fmt.Fprintf(os.Stderr, "krampus-server: %d cases, listening on %s\n", len(st.cases), addr)
 	if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
 	<-done
-	return nil
+	return <-relatedErr
+}
+
+func recoverFromLog(st *Store, path string) (int, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return 0, err
+	}
+	defer f.Close()
+	entries, err := serverlog.ReadAll(f)
+	if err != nil {
+		return 0, err
+	}
+	return st.Recover(entries)
 }
 
 func readToken(path string) ([]byte, error) {

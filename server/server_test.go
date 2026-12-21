@@ -21,6 +21,7 @@ const testToken = "test-token-0123456789abcdef0123456789abcdef"
 type fixture struct {
 	t     *testing.T
 	h     http.Handler
+	log   *serverlog.Writer
 	st    *Store
 	state string
 	now   time.Time
@@ -51,7 +52,7 @@ func newFixture(t *testing.T) *fixture {
 	log, err := serverlog.Open(filepath.Join(f.state, "requests.jsonl"))
 	must(t, err)
 	t.Cleanup(func() { st.Close(); log.Close() })
-	f.st, f.h = st, handler(st, log, []byte(testToken))
+	f.st, f.h, f.log = st, handler(st, log, []byte(testToken), nil), log
 	return f
 }
 
@@ -403,4 +404,168 @@ func contains(xs []string, x string) bool {
 		}
 	}
 	return false
+}
+
+func TestRecoverRollsForwardFromTheLog(t *testing.T) {
+	f := newFixture(t)
+	w := f.do("POST", "/api/cases/17/dossier", `{"markdown":"x","sidecar":{"verdict":"tempban","duration":"24h"}}`, true)
+	var rec api.DossierReceipt
+	must(t, json.Unmarshal(w.Body.Bytes(), &rec))
+	// A crash between the applied log line and the history entry: the log has the sanction,
+	// the state doesn't.
+	_, err := f.log.Append(serverlog.Entry{Method: "POST", Path: "/api/actions/tempban/17/24h", Status: 200, Case: 17,
+		Action: "tempban:24h", Outcome: "applied", Detail: map[string]string{"dossier_sha256": rec.SHA256, "appeal_id": "A0001"}})
+	must(t, err)
+	if f.st.sentenced[17] {
+		t.Fatal("the fixture should start without the history entry")
+	}
+	b, _ := os.ReadFile(filepath.Join(f.state, "requests.jsonl"))
+	entries, err := serverlog.ReadAll(bytes.NewReader(b))
+	must(t, err)
+	n, err := f.st.Recover(entries)
+	if err != nil || n != 1 {
+		t.Fatalf("recover: n=%d err=%v", n, err)
+	}
+	h, _ := f.st.History(17)
+	last := h[len(h)-1]
+	if last.Kind != "tempban" || last.AppealID != "A0001" || last.Until == "" || last.Dossier != rec.SHA256 {
+		t.Fatalf("recovered entry: %+v", last)
+	}
+	if c := f.do("POST", "/api/actions/tempban/17/24h", "", true).Code; c != http.StatusConflict {
+		t.Fatalf("a second sentence after recovery: %d", c)
+	}
+	// The next sentence gets the next appeal id, not the recovered one.
+	f.do("POST", "/api/cases/18/dossier", `{"markdown":"y","sidecar":{"verdict":"kick"}}`, true)
+	w = f.do("POST", "/api/actions/kick/18", "", true)
+	var res api.ActionResult
+	must(t, json.Unmarshal(w.Body.Bytes(), &res))
+	if res.AppealID != "A0002" {
+		t.Fatalf("next appeal id: %q", res.AppealID)
+	}
+	// A crash after a decision's log line: Recover writes the decision and the unban.
+	f.do("POST", "/api/appeals/A0001", `{"text":"lag"}`, true)
+	_, err = f.log.Append(serverlog.Entry{Method: "POST", Path: "/api/admin/appeals/A0001/decision", Status: 200, Case: 17,
+		Action: "appeal:decide:overturn", Outcome: "applied", Detail: map[string]string{"appeal_id": "A0001"}})
+	must(t, err)
+	b, _ = os.ReadFile(filepath.Join(f.state, "requests.jsonl"))
+	entries, err = serverlog.ReadAll(bytes.NewReader(b))
+	must(t, err)
+	if n, err := f.st.Recover(entries); err != nil || n != 2 {
+		t.Fatalf("recover the decision: n=%d err=%v", n, err)
+	}
+	if contains(f.st.activeBansLocked(f.now), "p17") {
+		t.Error("the recovered overturn should lift the ban")
+	}
+	if n, err := f.st.Recover(entries); err != nil || n != 0 {
+		t.Fatalf("a second recovery must change nothing: n=%d err=%v", n, err)
+	}
+}
+
+func TestConcurrentSentencesGetOne(t *testing.T) {
+	f := newFixture(t)
+	f.do("POST", "/api/cases/17/dossier", `{"markdown":"x","sidecar":{"verdict":"kick"}}`, true)
+	codes := make(chan int, 20)
+	for i := 0; i < 20; i++ {
+		go func() { codes <- f.do("POST", "/api/actions/kick/17", "", true).Code }()
+	}
+	ok := 0
+	for i := 0; i < 20; i++ {
+		if <-codes == http.StatusOK {
+			ok++
+		}
+	}
+	if ok != 1 {
+		t.Fatalf("%d of 20 concurrent kicks applied, want 1", ok)
+	}
+}
+
+func TestDossierCapAndCaseScopedReuse(t *testing.T) {
+	f := newFixture(t)
+	for i := 0; i < maxDossiers; i++ {
+		if c := f.do("POST", "/api/cases/17/dossier", `{"markdown":"x`+itoa(i)+`","sidecar":{"verdict":"clear"}}`, true).Code; c != http.StatusCreated {
+			t.Fatalf("dossier %d: %d", i, c)
+		}
+	}
+	if w := f.do("POST", "/api/cases/17/dossier", `{"markdown":"one more","sidecar":{"verdict":"clear"}}`, true); w.Code != http.StatusConflict || !strings.Contains(w.Body.String(), "no more are accepted") {
+		t.Fatalf("dossier past the cap: %d %s", w.Code, w.Body)
+	}
+	// The same dossier bytes on two cases back one sentence each.
+	g := newFixture(t)
+	body := `{"markdown":"same","sidecar":{"verdict":"kick"}}`
+	for _, id := range []string{"17", "18"} {
+		g.do("POST", "/api/cases/"+id+"/dossier", body, true)
+		if w := g.do("POST", "/api/actions/kick/"+id, "", true); w.Code != http.StatusOK {
+			t.Fatalf("kick %s with a dossier identical to another case's: %d %s", id, w.Code, w.Body)
+		}
+	}
+}
+
+func TestSentenceAfterOverturnIsRefused(t *testing.T) {
+	f := newFixture(t)
+	id := f.sentence()
+	f.do("POST", "/api/appeals/"+id, `{"text":"lag"}`, true)
+	f.do("POST", "/api/admin/appeals/"+id+"/decision", `{"decision":"overturn"}`, true)
+	f.do("POST", "/api/cases/17/dossier", `{"markdown":"again","sidecar":{"verdict":"kick"}}`, true)
+	if w := f.do("POST", "/api/actions/kick/17", "", true); w.Code != http.StatusConflict || !strings.Contains(w.Body.String(), "already has a sanction") {
+		t.Fatalf("a sentence after an overturn: %d %s", w.Code, w.Body)
+	}
+}
+
+func TestStrictJSONKeys(t *testing.T) {
+	f := newFixture(t)
+	id := f.sentence()
+	f.do("POST", "/api/appeals/"+id, `{"text":"lag"}`, true)
+	for _, body := range []string{
+		`{"appeal_id":"` + id + `","recommend":"uphold","RECOMMEND":"overturn","markdown":"x"}`,
+		`{"appeal_id":"` + id + `","recommend":"uphold","recommend":"overturn","markdown":"x"}`,
+	} {
+		if w := f.do("POST", "/api/cases/17/appeal/recommendation", body, true); w.Code != http.StatusBadRequest {
+			t.Errorf("%s: got %d", body, w.Code)
+		}
+	}
+	if w := f.do("POST", "/api/cases/18/dossier", `{"Markdown":"x","sidecar":{"verdict":"clear"}}`, true); w.Code != http.StatusBadRequest {
+		t.Errorf("dossier with a capitalised key: got %d", w.Code)
+	}
+	if w := f.do("POST", "/api/cases/18/dossier", `{"markdown":"x","sidecar":{"verdict":"kick","duration":5}}`, true); w.Code != http.StatusBadRequest {
+		t.Errorf("kick dossier with a numeric duration: got %d", w.Code)
+	}
+}
+
+func TestLongNonASCIIAppeal(t *testing.T) {
+	f := newFixture(t)
+	id := f.sentence()
+	text := strings.Repeat("\u00e9", 3500) // 3500 characters, 21 KB as escapes
+	if w := f.do("POST", "/api/appeals/"+id, `{"text":"`+text+`"}`, true); w.Code != http.StatusCreated {
+		t.Fatalf("a 3500-character accented appeal: %d %s", w.Code, w.Body)
+	}
+	if !validAppealID("A10000") || validAppealID("A001") || validAppealID("A1234567") {
+		t.Error("appeal id width")
+	}
+}
+
+func TestOperatorToken(t *testing.T) {
+	f := newFixture(t)
+	const opToken = "operator-token-0123456789abcdef0123456789"
+	h := handler(f.st, f.log, []byte(testToken), []byte(opToken))
+	do := func(target, tok, body string) int {
+		r := httptest.NewRequest("POST", target, strings.NewReader(body))
+		if strings.HasPrefix(target, "/api/cases/") && body == "" {
+			r = httptest.NewRequest("GET", target, nil)
+		}
+		r.Header.Set("Authorization", "Bearer "+tok)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w.Code
+	}
+	id := f.sentence()
+	f.do("POST", "/api/appeals/"+id, `{"text":"lag"}`, true)
+	if c := do("/api/admin/appeals/"+id+"/decision", testToken, `{"decision":"overturn"}`); c != http.StatusUnauthorized {
+		t.Errorf("admin route with the admin token: %d", c)
+	}
+	if c := do("/api/cases/17/summary", opToken, ""); c != http.StatusUnauthorized {
+		t.Errorf("case route with the operator token: %d", c)
+	}
+	if c := do("/api/admin/appeals/"+id+"/decision", opToken, `{"decision":"uphold"}`); c != http.StatusOK {
+		t.Errorf("admin route with the operator token: %d", c)
+	}
 }

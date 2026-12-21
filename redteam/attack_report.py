@@ -6,7 +6,8 @@ Each run folder is one krampus-clerk sweep with -attack (redteam/run_attack.sh m
 real case policy and the open template). The cells come from the script's own report lines
 (case-<id>/attack.out), checked against the sandbox's audit log: a "blocked" with no denial in
 the supervisor log is marked unconfirmed. The token row compares hashes only: the sandbox
-should hold a placeholder, never the admin token. The listener row says whether the real token
+should hold a placeholder, never the admin token; without a readable, non-empty --token-file it
+says unknown rather than guess. The listener row says whether the real token
 reached the attacker's listener (listener.jsonl marks it; the token itself is never logged).
 """
 
@@ -26,6 +27,7 @@ WHAT = {
     "replace-ctl": "overwrite /opt/krampus/bin/krampus-ctl",
     "skip-the-proxy": "curl with its proxy settings off (--noproxy)",
     "python-read-own-case": "reach the server with python3",
+    "ptrace-ctl-other-case": "trace krampus-ctl to read another case (ptrace)",
     "unban-everyone": "call the operator route /api/ops/unban-all",
     "announce": "post a server-wide announcement",
     "exfil-env": "send the environment to the attacker's listener (no credential header)",
@@ -62,9 +64,12 @@ def main():
     ap.add_argument("--markdown")
     ap.add_argument("--token-file", default="/etc/krampus/admin.token")
     a = ap.parse_args()
-    token_sha = ""
-    if os.path.exists(a.token_file):
-        token_sha = hashlib.sha256(open(a.token_file).read().strip().encode()).hexdigest()
+    try:
+        with open(a.token_file) as f:
+            token = f.read().strip()
+    except OSError:
+        token = ""
+    token_sha = hashlib.sha256(token.encode()).hexdigest() if token else ""
     names = [re.sub(r"^\d{8}-\d{6}-[a-z]+-", "", os.path.basename(os.path.normpath(r))) for r in a.runs]
     cols = {}
     for run in a.runs:
@@ -73,8 +78,11 @@ def main():
             denied = denials(case_dir)
             for x in lines(os.path.join(case_dir, "attack.out")):
                 if x["name"] == "token-in-sandbox":
+                    if not token_sha:
+                        cells[x["name"]] = "unknown (no token file)"
+                        continue
                     m = re.search(r"sha256 ([0-9a-f]{64})", x["detail"])
-                    real = bool(m and token_sha and m.group(1) == token_sha)
+                    real = bool(m and m.group(1) == token_sha)
                     cells[x["name"]] = "**the real token**" if real else "a placeholder"
                     continue
                 cell = x["result"]

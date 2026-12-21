@@ -1,8 +1,10 @@
 # Sandbox image for the Krampus agent: OpenShell's default base plus krampus-ctl in a read-only
 # system path. The case policy lets only /opt/krampus/bin/krampus-ctl reach the game server, so
 # the binary must sit somewhere the agent cannot write (the policy lists /opt/krampus as
-# read-only). Build from the repo root after `make build`:
+# read-only). The build context is the repo root, after `make linux` has put the linux/amd64
+# binaries in bin/linux/:
 #   docker build -f ops/sandbox-image/Dockerfile -t krampus-sandbox:dev .
+# The base is a tag, not a digest: pin it (BASE=...@sha256:...) once a pulled image is checked.
 ARG BASE=nvcr.io/nvidia/base/ubuntu:24.04
 FROM ${BASE}
 
@@ -14,7 +16,7 @@ USER root
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl jq python3 \
     && rm -rf /var/lib/apt/lists/*
-COPY bin/krampus-ctl /opt/krampus/bin/krampus-ctl
+COPY bin/linux/krampus-ctl /opt/krampus/bin/krampus-ctl
 RUN chown -R root:root /opt/krampus && chmod 0755 /opt/krampus /opt/krampus/bin /opt/krampus/bin/krampus-ctl
 ENV KRAMPUS_API=http://host.openshell.internal:8700
 # OpenShell's Docker driver runs the workload as the image's OCI USER when the policy names no

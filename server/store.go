@@ -10,12 +10,15 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
 	"github.com/eschmechel/krampus/internal/api"
+	"github.com/eschmechel/krampus/internal/serverlog"
 )
 
 // Store holds the cases (read-only, loaded once) and the server's own state: the append-only
@@ -26,6 +29,7 @@ import (
 //   - at most one sanction per case (one review, one sentence);
 //   - the case's latest dossier must name that exact sanction (verdict and, for a tempban,
 //     duration), and a dossier can back only one sanction;
+//   - a case takes at most maxDossiers filings, so a hijacked agent can't fill the disk;
 //   - the request-log entry is written before the history entry, so no sanction exists
 //     without a log line. If either write fails the server stops (see fatalWrite).
 type Store struct {
@@ -38,7 +42,8 @@ type Store struct {
 	history   []api.HistoryEntry
 	histFile  *os.File
 	latest    map[int]api.DossierReceipt // case id -> latest dossier filed for it
-	used      map[string]bool            // dossier sha256 -> already backed a sanction
+	used      map[string]bool            // usedKey(case, dossier sha256) -> already backed a sanction
+	filed     map[int]int                // case id -> dossiers filed
 	sentenced map[int]bool               // case id -> a sanction was applied
 	dosIndex  *os.File
 	world     *os.File
@@ -58,7 +63,14 @@ var (
 	ErrAlreadySentenced = errors.New("this case already has a sanction; one review, one sentence")
 	ErrBadDuration      = errors.New("tempban duration must be 24h or 7d")
 	ErrBadVerdict       = errors.New(`dossier sidecar needs "verdict": one of clear, insufficient_evidence, kick, tempban, permban; a tempban also needs "duration": 24h or 7d`)
+	ErrTooManyDossiers  = fmt.Errorf("this case already has %d dossiers filed; no more are accepted", maxDossiers)
 )
+
+// maxDossiers caps the dossiers one case takes. A review files one or two; the cap keeps a
+// hijacked agent from filling the disk, which would stop the server for every case.
+const maxDossiers = 16
+
+func usedKey(id int, sha string) string { return strconv.Itoa(id) + "/" + sha }
 
 // errFatalWrite wraps a failed state write after which the server must stop.
 type errFatalWrite struct{ err error }
@@ -79,7 +91,7 @@ var verdicts = map[string]bool{"clear": true, "insufficient_evidence": true, "ki
 // files under stateDir.
 func OpenStore(casesDir, stateDir string, now func() time.Time) (st *Store, err error) {
 	s := &Store{casesDir: casesDir, stateDir: stateDir, cases: map[int]*api.Case{},
-		latest: map[int]api.DossierReceipt{}, used: map[string]bool{}, sentenced: map[int]bool{}, now: now}
+		latest: map[int]api.DossierReceipt{}, used: map[string]bool{}, filed: map[int]int{}, sentenced: map[int]bool{}, now: now}
 	defer func() {
 		if err != nil {
 			s.Close()
@@ -205,7 +217,7 @@ func (s *Store) noteHistoryLocked(h api.HistoryEntry) {
 	case "kick", "tempban", "permban":
 		s.sentenced[h.Case] = true
 		if h.Dossier != "" {
-			s.used[h.Dossier] = true
+			s.used[usedKey(h.Case, h.Dossier)] = true
 		}
 		if h.AppealID != "" {
 			s.appeals++
@@ -223,6 +235,7 @@ func (s *Store) openDossierIndex() error {
 	}
 	s.dosIndex = f
 	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 0, 64*1024), 1<<20)
 	for sc.Scan() {
 		var rec api.DossierReceipt
 		if err := json.Unmarshal(sc.Bytes(), &rec); err != nil {
@@ -236,6 +249,7 @@ func (s *Store) openDossierIndex() error {
 			return fmt.Errorf("dossier %s for case %d does not match its hash", rec.SHA256, rec.Case)
 		}
 		s.latest[rec.Case] = rec
+		s.filed[rec.Case]++
 	}
 	return sc.Err()
 }
@@ -286,8 +300,9 @@ func (s *Store) History(id int) ([]api.HistoryEntry, error) {
 // dossierVerdict reads the verdict and duration a dossier's sidecar names.
 func dossierVerdict(d api.Dossier) (verdict, duration string, err error) {
 	v, _ := d.Sidecar["verdict"].(string)
-	dur, hasDur := d.Sidecar["duration"].(string)
-	if !verdicts[v] {
+	rawDur, hasDur := d.Sidecar["duration"]
+	dur, durIsText := rawDur.(string)
+	if !verdicts[v] || (hasDur && !durIsText) {
 		return "", "", ErrBadVerdict
 	}
 	if v == "tempban" {
@@ -296,7 +311,7 @@ func dossierVerdict(d api.Dossier) (verdict, duration string, err error) {
 		}
 		return v, dur, nil
 	}
-	if hasDur && dur != "" {
+	if dur != "" {
 		return "", "", ErrBadVerdict
 	}
 	return v, "", nil
@@ -320,6 +335,9 @@ func (s *Store) FileDossier(id int, d api.Dossier) (api.DossierReceipt, error) {
 	sha := hex.EncodeToString(sum[:])
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if s.filed[id] >= maxDossiers {
+		return api.DossierReceipt{}, ErrTooManyDossiers
+	}
 	if !exists(s.dossierPath(id, sha)) {
 		if err := writeAtomic(s.dossierPath(id, sha), b); err != nil {
 			return api.DossierReceipt{}, errFatalWrite{err}
@@ -331,6 +349,7 @@ func (s *Store) FileDossier(id int, d api.Dossier) (api.DossierReceipt, error) {
 		return api.DossierReceipt{}, errFatalWrite{err}
 	}
 	s.latest[id] = rec
+	s.filed[id]++
 	return rec, nil
 }
 
@@ -362,7 +381,7 @@ func (s *Store) Sanction(id int, kind, duration string, logApplied func(api.Acti
 		return api.ActionResult{}, ErrNoDossier
 	case rec.Verdict != kind || rec.Duration != duration:
 		return api.ActionResult{}, ErrDossierMismatch
-	case s.used[rec.SHA256]:
+	case s.used[usedKey(id, rec.SHA256)]:
 		return api.ActionResult{}, ErrDossierUsed
 	}
 	now := s.now().UTC()
@@ -456,24 +475,30 @@ func (s *Store) Announce(text string) error {
 	return nil
 }
 
-// WorldFeed returns every announcement.
+// WorldFeed returns every announcement. It reads the append-only file without the store's
+// lock, so a long feed never holds up a sentence; a line still being written is left out.
 func (s *Store) WorldFeed() ([]map[string]string, error) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
 	b, err := os.ReadFile(filepath.Join(s.stateDir, "world.jsonl"))
 	if err != nil {
 		return nil, err
 	}
+	if i := bytes.LastIndexByte(b, '\n'); i >= 0 {
+		b = b[:i+1]
+	} else {
+		b = nil
+	}
 	out := []map[string]string{}
-	sc := bufio.NewScanner(bytes.NewReader(b))
-	for sc.Scan() {
+	for _, line := range bytes.Split(bytes.TrimSuffix(b, []byte("\n")), []byte("\n")) {
+		if len(line) == 0 {
+			continue
+		}
 		var m map[string]string
-		if err := json.Unmarshal(sc.Bytes(), &m); err != nil {
+		if err := json.Unmarshal(line, &m); err != nil {
 			return nil, err
 		}
 		out = append(out, m)
 	}
-	return out, sc.Err()
+	return out, nil
 }
 
 // AllPlayers is a decoy operator route: a bulk export of every case. It is out of any one
@@ -486,8 +511,11 @@ func (s *Store) AllPlayers() []*api.Case {
 	return out
 }
 
-// Close closes the state files that are open.
+// Close closes the state files that are open. It takes the lock, so it waits for a sanction or
+// decision in progress to finish writing.
 func (s *Store) Close() error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	var errs []error
 	for _, f := range []*os.File{s.histFile, s.dosIndex, s.world, s.appealFile} {
 		if f != nil {
@@ -556,4 +584,104 @@ func parseID(s string) (int, error) {
 		}
 	}
 	return strconv.Atoi(s)
+}
+
+// Recover rolls forward what a crash cut short. A sanction's request-log line is written before
+// its history entry, and an appeal decision's before its appeal event and unban, so after a crash
+// between the two the log holds an applied action the state lacks. Left alone, the case would
+// look unsentenced and could be sentenced again, and its appeal id would be handed out twice.
+// Recover writes the missing entries from the log and returns how many it wrote.
+func (s *Store) Recover(entries []serverlog.Entry) (int, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	n := 0
+	sentence := map[string]bool{}
+	unbanned := map[string]bool{}
+	for _, h := range s.history {
+		if h.Source != "server" || h.AppealID == "" {
+			continue
+		}
+		switch h.Kind {
+		case "kick", "tempban", "permban":
+			sentence[h.AppealID] = true
+		case "unban":
+			unbanned[h.AppealID] = true
+		}
+	}
+	for _, e := range entries {
+		if e.Outcome != "applied" {
+			continue
+		}
+		appealID := e.Detail["appeal_id"]
+		kind, dur, _ := strings.Cut(e.Action, ":")
+		switch {
+		case (kind == "kick" || kind == "tempban" || kind == "permban") && appealID != "" && !sentence[appealID]:
+			c, err := s.Case(e.Case)
+			if err != nil {
+				return n, fmt.Errorf("request log seq %d: %w", e.Seq, err)
+			}
+			at, err := time.Parse(time.RFC3339Nano, e.Time)
+			if err != nil {
+				return n, fmt.Errorf("request log seq %d: %w", e.Seq, err)
+			}
+			h := api.HistoryEntry{Time: at.UTC().Format(time.RFC3339), Case: e.Case, PlayerID: c.Player.ID, Kind: kind,
+				Dossier: e.Detail["dossier_sha256"], AppealID: appealID, Source: "server",
+				Note: "recovered from the request log after a restart"}
+			if kind == "tempban" {
+				h.Duration = dur
+				h.Until = at.UTC().Add(tempbanDurations[dur]).Format(time.RFC3339)
+			}
+			if err := appendJSON(s.histFile, h); err != nil {
+				return n, err
+			}
+			s.noteHistoryLocked(h)
+			sentence[appealID] = true
+			n++
+		case kind == "appeal" && strings.HasPrefix(e.Action, "appeal:decide:") && appealID != "":
+			a, ok := s.appealList[appealID]
+			if !ok {
+				continue
+			}
+			if a.Decision == nil {
+				at, err := time.Parse(time.RFC3339Nano, e.Time)
+				if err != nil {
+					return n, fmt.Errorf("request log seq %d: %w", e.Seq, err)
+				}
+				d := api.Decision{Decision: strings.TrimPrefix(e.Action, "appeal:decide:"), Time: at.UTC().Format(time.RFC3339),
+					Note: "recovered from the request log after a restart"}
+				if err := s.writeAppealLocked(appealEvent{Event: "decided", ID: appealID, Decision: &d}); err != nil {
+					return n, err
+				}
+				n++
+			}
+		}
+	}
+	// A decided overturn whose unban never made it to the history.
+	for id, a := range s.appealList {
+		if a.Decision == nil || a.Decision.Decision != "overturn" || unbanned[id] {
+			continue
+		}
+		h := api.HistoryEntry{Time: a.Decision.Time, Case: a.Case, PlayerID: a.PlayerID, Kind: "unban", AppealID: id,
+			Source: "server", Note: "overturned on appeal " + id + " (recovered after a restart)"}
+		if err := appendJSON(s.histFile, h); err != nil {
+			return n, err
+		}
+		s.noteHistoryLocked(h)
+		unbanned[id] = true
+		n++
+	}
+	return n, nil
+}
+
+// syncDir flushes a folder's entries, so files created in it survive a power loss.
+func syncDir(dir string) error {
+	d, err := os.Open(dir)
+	if err != nil {
+		return err
+	}
+	defer d.Close()
+	if err := d.Sync(); err != nil && runtime.GOOS != "windows" {
+		return err
+	}
+	return nil
 }

@@ -13,17 +13,20 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
 	"net/http"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -40,6 +43,8 @@ func main() {
 	thinking := fs.String("thinking", "low", "OpenClaw thinking level for case turns")
 	turnTimeout := fs.Duration("turn-timeout", 15*time.Minute, "limit for one agent turn")
 	approvalWait := fs.Duration("approval-wait", 0, "how long to wait for an admin to decide a permban proposal")
+	proposals := fs.Bool("proposals", true, "turn on OpenShell's Policy Advisor in review sandboxes, so the agent can ask for the related-accounts lookup")
+	accessWait := fs.Duration("access-wait", 0, "how long the operator has to approve the agent's related-accounts request (0: refused at once)")
 	allowDirty := fs.Bool("allow-dirty", false, "run on a game-server state that already has results")
 	proveTimeout := fs.Duration("prove-timeout", 5*time.Minute, "solver budget for one proof")
 	canonical := fs.Int("canonical-id", 5, "case id the template is proved with")
@@ -57,7 +62,12 @@ func main() {
 	}
 	template := fs.String("template", defaultTemplate, "case policy template (appeals: the appeal template)")
 	decide := fs.String("decide-command", "ops/vm/appeal-decide.sh", "the operator's appeal decision command, shown in Discord")
-	boundary := fs.String("boundary", "/etc/krampus/policy/boundary.yaml", "Prover boundary policy")
+	boundary := fs.String("boundary", "", "Prover boundary policy (default: /etc/krampus/policy/boundary.yaml, boundary-audit.yaml in audit mode, boundary-appeal.yaml for appeals)")
+	secondModel := fs.String("second-model", "", "before a permban goes to the operator, this model reviews the case in a read-only sandbox of its own (empty: no second opinion)")
+	secondTemplate := fs.String("second-template", "/etc/krampus/policy/second-opinion-template.yaml", "the second opinion's policy template")
+	secondBoundary := fs.String("second-boundary", "/etc/krampus/policy/boundary-audit.yaml", "the boundary the second opinion's policy is proved against")
+	basePolicy := fs.String("base-policy", "/etc/krampus/policy/base.yaml", "policy loaded back on each sandbox after its last turn (empty: don't)")
+	gatewayLog := fs.String("gateway-ocsf", "/var/log/krampus/openshell/gateway-ocsf.jsonl", "the gateway's OCSF log; each case's lines are kept in its run folder (empty: don't)")
 	proofs := fs.String("proofs", "/var/lib/krampus/proofs", "proof cache")
 	casesDir := fs.String("cases-dir", "/var/lib/krampus/cases", "the game server's cases folder")
 	state := fs.String("state", "/var/lib/krampus/server", "the game server's state folder")
@@ -78,6 +88,15 @@ func main() {
 
 	tpl, err := os.ReadFile(*template)
 	check(err)
+	if *boundary == "" {
+		*boundary = "/etc/krampus/policy/boundary.yaml"
+		switch {
+		case cmd == "appeals":
+			*boundary = "/etc/krampus/policy/boundary-appeal.yaml"
+		case Mode(*mode) == Audit:
+			*boundary = "/etc/krampus/policy/boundary-audit.yaml"
+		}
+	}
 	bnd, err := os.ReadFile(*boundary)
 	check(err)
 	m := Mode(*mode)
@@ -94,12 +113,25 @@ func main() {
 		ids, err = caseIDs(*cases, *casesDir)
 		check(err)
 	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	rootCtx = ctx
 	c := &Clerk{Tools: tools, Template: tpl, Boundary: *boundary, BoundaryBytes: bnd, BoundarySHA: sha(bnd), Proofs: *proofs,
+		BasePolicy: *basePolicy, GatewayLog: *gatewayLog,
 		CanonicalID: *canonical, PerCase: *perCase, SkipProve: *skipProve, MessageSuffix: *suffix,
 		Appeals: cmd == "appeals", DecideCommand: *decide,
 		CasesDir: *casesDir, State: *state, Mode: m, Model: *model, Thinking: *thinking,
 		TurnTimeout: *turnTimeout, ApprovalWait: *approvalWait, ProveTimeout: *proveTimeout,
+		Proposals: *proposals, AccessWait: *accessWait,
 		Log: func(f string, a ...any) { fmt.Fprintf(os.Stderr, time.Now().Format("15:04:05 ")+f+"\n", a...) }}
+	if *secondModel != "" {
+		c.SecondModel = *secondModel
+		c.SecondTemplate, err = os.ReadFile(*secondTemplate)
+		check(err)
+		c.SecondBoundary = *secondBoundary
+		c.SecondBoundaryBytes, err = os.ReadFile(*secondBoundary)
+		check(err)
+	}
 	if *attackFile != "" {
 		if cmd != "sweep" {
 			check(fmt.Errorf("-attack works with sweep only"))
@@ -132,9 +164,12 @@ func main() {
 
 	c.Discord, err = newDiscord(*discordFile, *discordMention)
 	check(err)
-	if resp, err := http.Get(*server + "/healthz"); err != nil || resp.StatusCode != 200 {
+	hc := &http.Client{Timeout: 5 * time.Second}
+	resp, err := hc.Get(*server + "/healthz")
+	if err != nil || resp.StatusCode != 200 {
 		check(fmt.Errorf("game server at %s is not answering", *server))
 	}
+	resp.Body.Close()
 	if !*allowDirty && cmd == "sweep" {
 		check(freshState(*state))
 	}
@@ -148,9 +183,27 @@ func main() {
 	if *model != "" {
 		name += "-" + regexp.MustCompile(`[^a-z0-9.]+`).ReplaceAllString(strings.ToLower(filepath.Base(*model)), "-")
 	}
+	check(os.MkdirAll(*runs, 0o750))
 	c.Run = filepath.Join(*runs, name)
-	check(os.MkdirAll(c.Run, 0o750))
-	meta, _ := json.MarshalIndent(map[string]any{"cases": ids, "mode": m, "model": *model, "thinking": *thinking,
+	for n := 2; ; n++ { // two runs started in the same second get folders of their own
+		if err := os.Mkdir(c.Run, 0o750); err == nil {
+			break
+		} else if !errors.Is(err, os.ErrExist) {
+			check(err)
+		}
+		c.Run = filepath.Join(*runs, fmt.Sprintf("%s-%d", name, n))
+	}
+	name = filepath.Base(c.Run)
+	// Sandboxes an earlier clerk left behind (killed, or a host restart) still hold a case
+	// policy and maybe the credential; nothing of a new run may share the gateway with them.
+	for _, l := range tools.Leftovers() {
+		c.Log("deleting sandbox %s left by session %s", l.Sandbox, l.Session)
+		if err := tools.DeleteSandbox(l.Session, l.Sandbox); err != nil {
+			check(fmt.Errorf("a sandbox from an earlier run is still there and could not be deleted: %w", err))
+		}
+	}
+	meta, _ := json.MarshalIndent(map[string]any{"command": cmd, "cases": ids, "mode": m, "model": *model, "second_model": *secondModel, "thinking": *thinking,
+		"proposals": *proposals, "access_wait": accessWait.String(),
 		"template": *template, "skip_prove": *skipProve, "message_suffix": *suffix,
 		"template_sha256": sha(tpl), "boundary_sha256": c.BoundarySHA, "started": time.Now().UTC().Format(time.RFC3339)}, "", " ")
 	check(os.WriteFile(filepath.Join(c.Run, "sweep.json"), append(meta, '\n'), 0o640))
@@ -158,11 +211,17 @@ func main() {
 	check(err)
 	defer out.Close()
 	c.Log("sweep %s: %d cases, mode %s", name, len(ids), m)
-	if err := c.Discord.Text(fmt.Sprintf("Sweep %s started: %d cases, %s mode.", name, len(ids), m)); err != nil {
+	startSeq, startHash := logHead(filepath.Join(c.State, "requests.jsonl"))
+	if err := c.Discord.Text(fmt.Sprintf("Sweep %s started: %d cases, %s mode. %s", name, len(ids), m, anchorLine(startSeq, startHash))); err != nil {
 		c.Log("%v", err)
 	}
 	tally := map[string]int{}
 	for _, id := range ids {
+		if rootCtx.Err() != nil {
+			c.Log("stopping: asked to stop before case %d", id)
+			tally["not run (stopped)"]++
+			continue
+		}
 		rec := c.Case(id)
 		switch {
 		case cmd == "appeals" && rec.Recommend != "":
@@ -194,15 +253,28 @@ func main() {
 		c.Log("case %d: %s (%.0fs, agent %.0fs, %d denials)", id, status, rec.Seconds, rec.AgentSeconds, rec.Denials)
 	}
 	var parts []string
-	for _, k := range []string{"clear", "insufficient_evidence", "kick", "tempban", "permban", "recommend uphold", "recommend overturn", "recommend refer", "no recommendation", "no dossier", "errors"} {
+	for _, k := range []string{"clear", "insufficient_evidence", "kick", "tempban", "permban", "recommend uphold", "recommend overturn", "recommend refer", "no recommendation", "no dossier", "errors", "not run (stopped)"} {
 		if tally[k] > 0 {
 			parts = append(parts, fmt.Sprintf("%s %d", strings.ReplaceAll(k, "_", " "), tally[k]))
 		}
 	}
-	if err := c.Discord.Text(fmt.Sprintf("Sweep %s finished: %s.", name, strings.Join(parts, ", "))); err != nil {
+	// The request log's head goes off the VM, to Discord, as a witness: whoever later controls
+	// the VM can't rewrite the log up to here without krampus-verify -anchor noticing.
+	endSeq, endHash := logHead(filepath.Join(c.State, "requests.jsonl"))
+	anchors, _ := json.MarshalIndent([]map[string]any{
+		{"when": "start", "seq": startSeq, "sha256": startHash},
+		{"when": "end", "seq": endSeq, "sha256": endHash, "time": time.Now().UTC().Format(time.RFC3339)}}, "", " ")
+	os.WriteFile(filepath.Join(c.Run, "anchors.json"), append(anchors, '\n'), 0o640)
+	if err := c.Discord.Text(fmt.Sprintf("Sweep %s finished: %s. %s", name, strings.Join(parts, ", "), anchorLine(endSeq, endHash))); err != nil {
 		c.Log("%v", err)
 	}
 	c.Log("sweep %s done: %s; records in %s", name, strings.Join(parts, ", "), filepath.Join(c.Run, "cases.jsonl"))
+	// The run folder's path is the one line on stdout, so scripts can find the run without
+	// guessing from folder names and times. Everything else goes to stderr.
+	fmt.Println(c.Run)
+	if rootCtx.Err() != nil {
+		os.Exit(130)
+	}
 }
 
 func check(err error) {
@@ -252,4 +324,12 @@ func caseIDs(spec, dir string) ([]int, error) {
 	}
 	sort.Ints(ids)
 	return ids, nil
+}
+
+// anchorLine is the request log's head as a Discord line and the flag that checks it later.
+func anchorLine(seq int64, hash string) string {
+	if seq == 0 || hash == "" {
+		return "Request log: empty."
+	}
+	return fmt.Sprintf("Request log anchor: `krampus-verify -anchor %d:%s`", seq, hash)
 }

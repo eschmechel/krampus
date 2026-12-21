@@ -1,0 +1,34 @@
+# The ceiling for an appeal pre-screen's policies (krampus-clerk appeals picks it): the case
+# reads and one recommendation, no dossier and no sentence route. The pre-screen advises; only
+# the operator's decision, on a route no policy allows, changes anything.
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /proc
+    - /dev/urandom
+    - /etc
+    - /opt/krampus
+  read_write:
+    - /tmp
+    - /dev/null
+
+landlock:
+  compatibility: hard_requirement
+
+network_policies:
+  krampus_case:
+    name: krampus_case
+    endpoints:
+      - host: host.openshell.internal
+        port: 8700
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/api/cases/*/**" }
+          - allow: { method: POST, path: "/api/cases/*/appeal/recommendation" }
+    binaries:
+      - { path: /opt/krampus/bin/krampus-ctl }

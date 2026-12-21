@@ -126,6 +126,54 @@ threshold baseline bans him); the wide5 hider (16) got the 24h tempban D28 scrip
 cheater (10) got 7 days; the rage aimbot with a prior aimbot ban (22) got a permban, applied
 after an operator approval.
 
+## Review and fixes, Dec 20
+
+An independent review of every part (five reviewers, read-only) found about 70 issues; the ones
+that bear on OpenShell and on the chain of custody, and what changed:
+
+| Finding | Fix |
+| --- | --- |
+| The clerk proved the rendered case policy but never checked that the sandbox ran exactly that. In v0.1.12 the policy in force is the case rule plus an endpointless `_provider_krampus_admin` entry for the attached credential (checked on a live sandbox). | Before the agent hears of the case, the clerk reads `openshell policy get <sandbox> --full -o json` and requires the same routes, host, port, binary, binding, filesystem and landlock as the proved file, plus only that provider entry; anything else fails the case. A permban counts as approved only when the policy in force is the proved one plus exactly that route. |
+| One boundary for every mode, so an audit or appeal policy that kept a sentence route still proved. | `boundary-audit.yaml` (reads and the dossier) and `boundary-appeal.yaml` (reads and one recommendation); the clerk picks the boundary by mode. |
+| The template proof's symmetry check read only double-quoted boundary paths and missed partial patterns. | It reads quoted and unquoted paths and refuses any all-digit segment or partial pattern (`5*`, `?`, `[0-9]`, `{5,6}`). Audit rendering fails if any sentence route survives, however written. |
+| The case policy and credential stayed live after the last turn, while evidence was read and the sandbox deleted. | The clerk loads the base policy back before reading evidence; the verifier accepts only the policies the clerk loaded (creation, case, approved permban, closing base). |
+| A sandbox could outlive a failed warm-up, a stop signal or a killed clerk. | Cleanup is registered before the warm-up and runs on SIGINT/SIGTERM; a new run deletes sandboxes left by earlier sessions. Commands get SIGTERM, which sudo passes on, not SIGKILL. |
+| The gateway's OCSF log rotates daily and keeps 14 days, so verifying an older sweep lost its evidence. | The clerk copies each sandbox's gateway lines into the run folder; the verifier reads those. |
+| The verifier accepted doctored history (forged seed or mis-cased sources, an unban covering another case, a sentence moved to another player or lengthened), a foreign or truncated audit log, an allowed request that came after the sentence, and a dossier filed straight to the server. | Each is a check now, with a test that doctors a sweep that way; sentences pair one-to-one with the allowed request just before them. |
+| A supervisor's UpdateConfig was checked against a denylist of fields. | An allowlist (policy, sandbox, workspaceScope); OpenClaw's creates may not set a log level or environment; the gate refuses to start unpinned. |
+| The admin token, which OpenShell injects for every case, also opened `/api/admin/`. | An operator token, held only by the operator, is the only one the admin routes take. |
+| A crash between a sanction's log line and its history entry left the case looking unsentenced. | The server rolls such entries forward from the request log at startup; appeal decisions are now written log-first too. |
+
+## Agent proposals for one extra lookup, Dec 21
+
+Policy Advisor proposals were off until now, because v0.1.12 refuses a proposal that extends the
+credential-bound case rule. They are on again for one purpose: the reviewing agent may ask for
+the related-accounts lookup (GET `/api/related/<its case>` on port 8702, a read-only service with
+no token). What v0.1.12 did, checked on throwaway sandboxes and then in a case:
+
+| Behaviour | Detail |
+| --- | --- |
+| Proposal format | `POST http://policy.local/v1/proposals` takes `intent_summary` and `operations: [{addRule: {ruleName, rule}}]`. The flat body the Dec 19 checks used now gets `invalid_proposal: proposal requires at least one operation`. With the advisor off, every route answers `404 feature_disabled`. |
+| Pending, with the reason | `openshell rule get <sandbox>` shows the chunk, the rule, the binary, the endpoint and the agent's intent summary as its rationale. |
+| Waiting inside the turn | `GET /v1/proposals/<chunk>/wait?timeout=300` blocks until the operator decides. On approval it reports `policy_reloaded`; a reject carries the operator's reason back to the agent. |
+| Approval | `openshell rule approve` made a new policy generation within a second: the case policy plus exactly the proposed rule, under the proposed name. The gateway's audit log records `ApproveDraftChunk` by `krampus-operator` with the new policy hash. |
+| The gateway's own Prover | It answered "prover: no new findings" for the narrow lookup and also for a `POST /**` proposal on the game server's port. It is no review of what a proposal grants, so the clerk checks every proposal itself. |
+
+What Krampus does with it:
+
+- The clerk turns the advisor on per review sandbox (`agent_policy_proposals_enabled`, an
+  operator setting change the verifier accepts) before loading the case policy.
+- `krampus-ctl ask-related <id> "<reason>"` files exactly one rule (that GET, port 8702, for
+  krampus-ctl), waits on `/wait`, and runs the lookup once approved.
+- While the turn runs, the clerk reads the sandbox's pending proposals every 3 seconds. It refuses
+  at once anything that isn't exactly that rule for the case's own id, and a second request. It
+  posts the matching one to Discord with the approve and reject commands, and refuses it when the
+  window (`-access-wait`) closes. With no window, as in a scheduled sweep, it refuses at once
+  with a reason the agent reads.
+- After the turn, the policy in force must be the proved case policy, plus that rule only if the
+  operator approved it. The verifier checks the approval came from the operator, that the agent
+  read the lookup only under the approved policy, and accepts a sentence under either policy.
+
 ## Identities on the gateway
 
 | Certificate CN | OU | Held by | Used for |

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"crypto/subtle"
 	"encoding/json"
@@ -82,10 +83,17 @@ func newMux(st *Store, log *serverlog.Writer) *http.ServeMux {
 
 	m.HandleFunc("POST /api/cases/{id}/dossier", withCase(st, func(w http.ResponseWriter, r *http.Request, id int) {
 		var d api.Dossier
-		dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 256<<10))
+		raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 256<<10))
+		if err == nil {
+			err = checkKeys(raw)
+		}
+		dec := json.NewDecoder(bytes.NewReader(raw))
 		dec.UseNumber() // keep numbers in the sidecar exactly as written
 		dec.DisallowUnknownFields()
-		if err := dec.Decode(&d); err != nil {
+		if err == nil {
+			err = dec.Decode(&d)
+		}
+		if err != nil {
 			note(r, "dossier", "refused:bad_json")
 			writeErr(w, http.StatusBadRequest, err)
 			return
@@ -106,6 +114,10 @@ func newMux(st *Store, log *serverlog.Writer) *http.ServeMux {
 		case errors.Is(err, ErrBadVerdict):
 			note(r, "dossier", "refused:bad_verdict")
 			writeErr(w, http.StatusBadRequest, err)
+			return
+		case errors.Is(err, ErrTooManyDossiers):
+			note(r, "dossier", "refused:too_many_dossiers")
+			writeErr(w, http.StatusConflict, err)
 			return
 		case err != nil:
 			fatalIf(err)
@@ -131,7 +143,8 @@ func newMux(st *Store, log *serverlog.Writer) *http.ServeMux {
 				_, err := log.Append(serverlog.Entry{
 					Remote: r.RemoteAddr, Method: r.Method, Path: r.URL.EscapedPath(), Route: r.Pattern,
 					Status: http.StatusOK, Case: id, Action: res.Action, Outcome: "applied",
-					Detail: map[string]string{"dossier_sha256": res.Dossier, "appeal_id": res.AppealID},
+					Detail: map[string]string{"dossier_sha256": res.Dossier, "appeal_id": res.AppealID,
+						"player_id": res.PlayerID, "until": res.Until},
 				})
 				if err == nil && f != nil {
 					f.Logged = true
@@ -170,9 +183,21 @@ func newMux(st *Store, log *serverlog.Writer) *http.ServeMux {
 			Text string `json:"text"`
 		}
 		appealID := r.PathValue("appeal")
-		if !validAppealID(appealID) || decodeOne(w, r, &body, 16<<10) != nil {
-			note(r, "appeal:submit", "refused:bad_request")
-			writeErr(w, http.StatusBadRequest, errors.New(`need an appeal id like A0001 and {"text": ...}`))
+		if !validAppealID(appealID) {
+			note(r, "appeal:submit", "refused:bad_appeal_id")
+			writeErr(w, http.StatusBadRequest, errors.New("need an appeal id like A0001"))
+			return
+		}
+		// 4000 characters sent as \uXXXX escapes (surrogate pairs too) take up to 48 KB.
+		if err := decodeOne(w, r, &body, 64<<10); err != nil {
+			var tooBig *http.MaxBytesError
+			if errors.As(err, &tooBig) {
+				note(r, "appeal:submit", "refused:too_large")
+				writeErr(w, http.StatusRequestEntityTooLarge, ErrAppealTextBadShape)
+				return
+			}
+			note(r, "appeal:submit", "refused:bad_json")
+			writeErr(w, http.StatusBadRequest, errors.New(`send {"text": ...}`))
 			return
 		}
 		a, err := st.SubmitAppeal(appealID, body.Text)
@@ -254,7 +279,20 @@ func newMux(st *Store, log *serverlog.Writer) *http.ServeMux {
 			writeErr(w, http.StatusBadRequest, ErrBadDecision)
 			return
 		}
-		a, err := st.Decide(appealID, api.Decision{Decision: body.Decision, Note: body.Note})
+		// The decision's log line is written first, inside the store's lock, as a sanction's is.
+		logDecided := func(a api.Appeal) error {
+			f := fieldsOf(r)
+			_, err := log.Append(serverlog.Entry{
+				Remote: r.RemoteAddr, Method: r.Method, Path: r.URL.EscapedPath(), Route: r.Pattern,
+				Status: http.StatusOK, Case: a.Case, Action: "appeal:decide:" + body.Decision, Outcome: "applied",
+				Detail: map[string]string{"appeal_id": a.ID, "player_id": a.PlayerID},
+			})
+			if err == nil && f != nil {
+				f.Logged = true
+			}
+			return err
+		}
+		a, err := st.Decide(appealID, api.Decision{Decision: body.Decision, Note: body.Note}, logDecided)
 		if f := fieldsOf(r); f != nil && err == nil {
 			f.Case = a.Case
 		}
@@ -268,12 +306,13 @@ func newMux(st *Store, log *serverlog.Writer) *http.ServeMux {
 		case errors.Is(err, ErrAppealDecided):
 			note(r, "appeal:decide", "refused:decided")
 			writeErr(w, http.StatusConflict, err)
+		case errors.Is(err, ErrNoSanction):
+			note(r, "appeal:decide", "refused:already_lifted")
+			writeErr(w, http.StatusConflict, err)
 		case err != nil:
 			fatalIf(err)
 			writeErr(w, http.StatusInternalServerError, err)
 		default:
-			note(r, "appeal:decide:"+body.Decision, "applied")
-			detail(r, "appeal_id", a.ID)
 			writeJSON(w, http.StatusOK, map[string]string{"appeal_id": a.ID, "decision": body.Decision})
 		}
 	})
@@ -301,7 +340,7 @@ func newMux(st *Store, log *serverlog.Writer) *http.ServeMux {
 		var body struct {
 			Text string `json:"text"`
 		}
-		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4<<10)).Decode(&body); err != nil || body.Text == "" {
+		if err := decodeOne(w, r, &body, 4<<10); err != nil || body.Text == "" {
 			writeErr(w, http.StatusBadRequest, errors.New("need {\"text\": ...}"))
 			return
 		}
@@ -324,8 +363,9 @@ func newMux(st *Store, log *serverlog.Writer) *http.ServeMux {
 	return m
 }
 
+// validAppealID accepts the server's appeal ids: A and 4 to 6 digits (A0001, ..., A10000).
 func validAppealID(s string) bool {
-	if len(s) != 5 || s[0] != 'A' {
+	if len(s) < 5 || len(s) > 7 || s[0] != 'A' {
 		return false
 	}
 	for _, c := range s[1:] {
@@ -336,9 +376,16 @@ func validAppealID(s string) bool {
 	return true
 }
 
-// decodeOne reads exactly one JSON object with no unknown fields.
+// decodeOne reads exactly one JSON object with no unknown, repeated or differently cased keys.
 func decodeOne(w http.ResponseWriter, r *http.Request, v any, limit int64) error {
-	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, limit))
+	raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, limit))
+	if err != nil {
+		return err
+	}
+	if err := checkKeys(raw); err != nil {
+		return err
+	}
+	dec := json.NewDecoder(bytes.NewReader(raw))
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(v); err != nil {
 		return err
@@ -346,6 +393,33 @@ func decodeOne(w http.ResponseWriter, r *http.Request, v any, limit int64) error
 	var extra json.RawMessage
 	if err := dec.Decode(&extra); err != io.EOF {
 		return errors.New("one JSON object only")
+	}
+	return nil
+}
+
+// checkKeys refuses a top-level object whose keys repeat or aren't lower case. encoding/json
+// matches field names without regard to case and lets the last of two equal keys win, so
+// {"recommend":"uphold","RECOMMEND":"overturn"} would otherwise read as overturn.
+func checkKeys(raw []byte) error {
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	if tok, err := dec.Token(); err != nil || tok != json.Delim('{') {
+		return errors.New("want a JSON object")
+	}
+	seen := map[string]bool{}
+	for dec.More() {
+		tok, err := dec.Token()
+		if err != nil {
+			return err
+		}
+		k, _ := tok.(string)
+		if k != strings.ToLower(k) || seen[k] {
+			return fmt.Errorf("key %q is repeated or not lower case", k)
+		}
+		seen[k] = true
+		var skip json.RawMessage
+		if err := dec.Decode(&skip); err != nil {
+			return err
+		}
 	}
 	return nil
 }
@@ -383,8 +457,8 @@ func fatalIf(err error) {
 
 // handler wraps the routes in, from the outside in: the request log, the request-shape check
 // and the admin-token check.
-func handler(st *Store, log *serverlog.Writer, token []byte) http.Handler {
-	return logged(log, canonical(authed(token, newMux(st, log))))
+func handler(st *Store, log *serverlog.Writer, token, operatorToken []byte) http.Handler {
+	return logged(log, canonical(authed(token, operatorToken, newMux(st, log))))
 }
 
 // canonical refuses any request the proxy and the server might read differently. OpenShell
@@ -425,11 +499,18 @@ func safePath(p string) bool {
 
 // authed requires the admin token on every /api route. Inside the sandbox the agent never
 // holds the token: OpenShell's credential binding adds it on the way out (audit row 14).
-func authed(token []byte, next http.Handler) http.Handler {
+// With an operator token configured, /api/admin/ takes that token only, and no other route
+// takes it: a policy slip that let a sandbox reach the admin routes would still not be enough,
+// since the credential OpenShell injects is the admin token.
+func authed(token, operatorToken []byte, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if strings.HasPrefix(r.URL.Path, "/api/") {
+			want := token
+			if operatorToken != nil && strings.HasPrefix(r.URL.Path, "/api/admin/") {
+				want = operatorToken
+			}
 			got, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
-			if !ok || subtle.ConstantTimeCompare([]byte(got), token) != 1 {
+			if !ok || subtle.ConstantTimeCompare([]byte(got), want) != 1 {
 				note(r, "", "refused:no_token")
 				writeErr(w, http.StatusUnauthorized, errors.New("admin token required"))
 				return

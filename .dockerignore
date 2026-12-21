@@ -1,0 +1,4 @@
+# The sandbox image needs one file from the build context (ops/sandbox-image/Dockerfile copies
+# bin/linux/krampus-ctl). Send nothing else: no runs, state, logs or secrets.
+*
+!bin/linux/krampus-ctl

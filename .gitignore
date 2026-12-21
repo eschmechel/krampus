@@ -25,3 +25,6 @@ Thumbs.db
 *.key
 *.pem
 .env
+
+# Windows builds left in the repo root
+*.exe

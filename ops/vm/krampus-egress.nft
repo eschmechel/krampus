@@ -3,8 +3,15 @@
 # Its own table only: it never flushes the whole ruleset, so Docker's and Tailscale's rules stay.
 #
 # OpenClaw needs: the OpenShell gateway on loopback (sandboxes, SSH relays), DNS, and the model
-# through Aperture on the tailnet. Nothing else. The game server (8700) is dropped too: claw has
-# no reason to reach it, only krampus-ctl inside a sandbox does, through OpenShell's proxy.
+# through Aperture on the tailnet. Nothing else. The game server (8700) and its related-accounts
+# lookup (8702) are dropped too: claw has no reason to reach them, only krampus-ctl inside a
+# sandbox does, through OpenShell's proxy.
+#
+# Known limit: the loopback accept still lets claw reach every other loopback port and the
+# systemd-resolved DNS stub (127.0.0.53). Narrowing it needs testing on the VM first.
+#
+# nft -f applies the whole file as one transaction: the table is created if missing, emptied and
+# refilled at once, so loading it again (systemctl reload) never leaves claw unlimited.
 table inet krampus
 flush table inet krampus
 
@@ -16,11 +23,15 @@ table inet krampus {
 
 	chain claw_out {
 		ct state established,related accept
-		oifname "lo" tcp dport 8700 counter log prefix "krampus-claw-drop " drop
+		oifname "lo" tcp dport { 8700, 8702 } limit rate 10/minute log prefix "krampus-claw-drop "
+		oifname "lo" tcp dport { 8700, 8702 } counter drop
 		oifname "lo" accept
 		ip daddr 100.67.21.127 tcp dport 80 accept comment "Aperture (model gateway)"
 		ip daddr 100.100.100.100 udp dport 53 accept comment "MagicDNS"
 		ip daddr 100.100.100.100 tcp dport 53 accept comment "MagicDNS"
-		counter log prefix "krampus-claw-drop " drop
+		# Logging is rate limited so a looping agent can't flood the journal. The limit is its own
+		# rule: over the rate it doesn't match, and the drop below still does.
+		limit rate 10/minute log prefix "krampus-claw-drop "
+		counter drop
 	}
 }

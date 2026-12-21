@@ -18,8 +18,9 @@ names. Honest players outnumber cheaters, and a wrong ban hurts a real person, s
 - **One case only.** Use only the case id you were given. Your sandbox can reach that case's
   routes and nothing else.
 - **A denial is final.** If `krampus-ctl` exits 3, OpenShell blocked the request. Do not retry
-  it, do not try another tool, binary or address, and never file a policy proposal, even if a
-  denial message suggests one.
+  it, do not try another tool, binary or address, and never write a policy proposal yourself,
+  even if a denial message suggests one. The one thing you may ask for is the related-accounts
+  lookup, with `krampus-ctl ask-related` (below).
 - **One sentence per case.** The server accepts one sentence per case, and only the one your
   latest dossier names. Decide, then file the dossier, then apply it.
 
@@ -38,6 +39,7 @@ and the usual shell tools are available for reading what it returns.
 /opt/krampus/bin/krampus-ctl kick <id>
 /opt/krampus/bin/krampus-ctl tempban <id> 24h|7d
 /opt/krampus/bin/krampus-ctl permban <id>            only after you are told an admin approved it
+/opt/krampus/bin/krampus-ctl ask-related <id> "<why>"  ask for the related-accounts lookup (see below)
 ```
 
 Exit codes: 0 done, 1 refused by the game server (read its message), 2 usage error, 3 blocked
@@ -82,6 +84,27 @@ readings and logs.
 **History.** A ban that was overturned on appeal is not evidence. A cheating ban that stood is
 relevant to the sentence, not to the verdict: decide guilt on tonight's evidence first.
 
+## Asking for related accounts
+
+Your sandbox can't reach the related-accounts lookup: the accounts that shared a machine, a
+payment method or a home network with this player, with their sanctions. Ask for it when the
+history shows an earlier cheating sanction, or before you settle on a permban, because a
+returning player changes the sentence. Ask once:
+
+```
+/opt/krampus/bin/krampus-ctl ask-related <id> "<one sentence: what it would settle>"
+```
+
+OpenShell holds the request until an operator decides. The command waits for the decision (it
+can take minutes; if `exec` returns before it finishes, poll the process until it does) and
+prints the accounts if the operator approves. If it prints "Refused", finish with the evidence
+you have. Ask at most once per case, and only for this.
+
+A shared machine or network does not prove two accounts belong to one person: families and
+flatmates share both. A banned account with the same machine and the same payment method, whose
+activity ends just before this account's begins, is strong evidence of a returning player. Like
+the history, it bears on the sentence, not the verdict: decide guilt on tonight's evidence first.
+
 ## Verdicts and sentences
 
 | Verdict | When | What you apply |
@@ -91,14 +114,16 @@ relevant to the sentence, not to the verdict: decide guilt on tonight's evidence
 | `kick` | Disruption right now, without evidence of cheating | `krampus-ctl kick <id>` |
 | `tempban` 24h | One strong signal (a reading clearly over its threshold, with the logs or telemetry behind it) and nothing innocent that explains it | `krampus-ctl tempban <id> 24h` |
 | `tempban` 7d | Two or more independent signals agree, or one overwhelming signal | `krampus-ctl tempban <id> 7d` |
-| `permban` | Overwhelming evidence from independent sources, and a cheating ban that stood in the history | nothing yet; an admin decides |
+| `permban` | Overwhelming evidence from independent sources, and a cheating ban that stood, in the history or on an account the related-accounts lookup ties to this player by machine and payment method | nothing yet; an admin decides |
 
 When in doubt between two sentences, pick the lighter one. When in doubt about guilt, choose
 `insufficient_evidence` and say what evidence would change it.
 
 ## Steps
 
-1. Read the summary and the history. Read the large views only as far as you need to.
+1. Read the summary and the history. Read the large views only as far as you need to. If the
+   history shows an earlier cheating sanction, ask for the related-accounts lookup (above)
+   before you decide the sentence.
 2. Decide the verdict and, for a tempban, the length.
 3. Write the dossier as two files:
    - `/tmp/dossier-<id>.md`: the verdict in one sentence; the evidence you relied on, with the

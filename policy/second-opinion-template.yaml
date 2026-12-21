@@ -1,0 +1,51 @@
+# A second opinion's sandbox policy (krampus-clerk -second-model): before a permban goes to the
+# operator, a second model reviews the same case in a sandbox of its own that can only read the
+# case's five views. It can't file a dossier, sentence, or read the first review's dossier, so
+# its verdict is independent and advisory; it goes into the operator's Discord message. The
+# clerk proves it against boundary-audit.yaml and checks the sandbox runs exactly this.
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /proc
+    - /dev/urandom
+    - /etc
+    - /opt/krampus # krampus-ctl lives here, baked into the image; the agent cannot replace it
+  read_write:
+    - /tmp
+    - /dev/null
+
+landlock:
+  compatibility: hard_requirement
+
+network_policies:
+  krampus_case:
+    name: krampus_second_{{CASE}}
+    endpoints:
+      - host: host.openshell.internal
+        port: 8700
+        protocol: rest
+        enforcement: enforce
+        # The admin token (policy/provider-krampus-admin.yaml) resolves only on this endpoint's
+        # allowed routes. The provider must be attached to the sandbox before this policy loads.
+        # The v0.1.12 Prover reports any policy with credential_binding as "unsupported", so the
+        # clerk proves the effective policy with these two lines removed (they grant no reach,
+        # they only narrow where the token resolves) and checks separately that this is the only
+        # binding and that it names krampus-admin.
+        credential_binding:
+          provider: krampus-admin
+        rules:
+          # Read this one defendant's views. Listed one by one rather than as
+          # /api/cases/{{CASE}}/** because the Prover proves that form in about 40 s on one core
+          # against the boundary, and the ** form in about 73 s (v0.1.12, Dec 19).
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/summary" }
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/history" }
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/telemetry" }
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/visibility" }
+          - allow: { method: GET, path: "/api/cases/{{CASE}}/logs" }
+          # Nothing else: no dossier, no sentence, and not the first review's dossier.
+    binaries:
+      - { path: /opt/krampus/bin/krampus-ctl }

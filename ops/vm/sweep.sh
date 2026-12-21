@@ -8,6 +8,12 @@
 # Runs as elliott on the Krampus VM, from ~/krampus.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+# One run at a time: sweeps, red-team runs and deploy-cases.sh share this lock, and a second run
+# exits 75. deploy-cases.sh finds it already held on the fd 9 it inherits. The clerk gets 9>&-
+# so nothing it leaves running keeps the lock after this script ends.
+# Created 0600, so no other user (claw) can open it and hold it.
+umask_was=$(umask); umask 077; exec 9>>/var/lib/krampus/.sweep.lock; umask "$umask_was"
+flock -n 9 || { echo "a sweep, red-team run or deploy is running (it holds /var/lib/krampus/.sweep.lock)" >&2; exit 75; }
 B=/var/lib/krampus/cases-build
 hook=/etc/krampus/discord.webhook
 mention=$(cat /etc/krampus/discord.mention 2>/dev/null || true)
@@ -15,11 +21,12 @@ discord=()
 [ -f "$hook" ] && discord=(-discord-webhook-file "$hook" -discord-mention "$mention")
 
 ops/vm/deploy-cases.sh "$B/cases" "$B/tf2"
-bin/linux/krampus-clerk prove -mode enforce >/dev/null
-bin/linux/krampus-clerk sweep -mode enforce -approval-wait 15m "${discord[@]}" "$@"
-run=$(ls -td /var/lib/krampus/runs/*-enforce | head -1)
+bin/linux/krampus-clerk prove -mode enforce >/dev/null 9>&-
+# The clerk prints the run folder it wrote as its only stdout line.
+run=$(bin/linux/krampus-clerk sweep -mode enforce -approval-wait 15m "${discord[@]}" "$@" 9>&-)
+[ -d "$run" ] || { echo "krampus-clerk named no run folder (got: $run)" >&2; exit 1; }
 cp -a /var/lib/krampus/server "$run/state"
-verdict=$(bin/linux/krampus-verify -state "$run/state" -run "$run" | tail -1 || true)
+verdict=$(bin/linux/krampus-verify -state "$run/state" -run "$run" -html "$run/chain-of-custody.html" | tail -1 || true)
 echo "$verdict"
 
 if [ -f "$hook" ]; then

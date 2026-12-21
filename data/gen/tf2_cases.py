@@ -24,7 +24,12 @@ pattern happens to appear in a line:
 - A Lilac line's identity is the first "{Name: ... | SteamID: ... | IP: ...}" block, matched
   strictly (a name is at most 31 bytes, too short to forge one).
 - A chat line or rename counts only when its player tag matches the roster the game log built
-  from lines the engine writes itself (connect, validate, enter, team, disconnect).
+  from lines the engine writes itself (connect, validate, enter, team, disconnect). A player
+  can put an engine line's tail in chat, so every name taken from a tag is at most 31 bytes (a
+  forged one carries the speaker's own tag and is longer), and a validate, enter, team or
+  disconnect line must agree with the roster's account for its userid.
+- A StAC detection whose header has no fixed place for the name ("misc" ones) counts only if
+  the name in its SteamID entry appears in the header.
 Bots, SourceTV and unvalidated players have no SteamID and are skipped.
 
 Readings compare each plugin's own count with the count at which that plugin bans by default.
@@ -42,6 +47,7 @@ generator's answer key into case ids for redteam/score.py. Building the cases ne
 """
 
 import argparse
+import bisect
 import datetime as dt
 import glob
 import hashlib
@@ -51,6 +57,7 @@ import re
 import shutil
 
 MARKER = ".krampus-tf2-cases"
+NAME_MAX = 31  # bytes: the engine keeps a name in 32 with the terminating NUL
 CONTEXT = dt.timedelta(seconds=90)  # chat around a line by or naming the player, on the same map
 LOG_ONLY = " This server runs StAC and Lilac log-only, so nothing was acted on."
 # detector: (largest count that does not ban by default, note)
@@ -135,6 +142,30 @@ def steam2(auth):
     return f"STEAM_0:{m.group(1)}:{m.group(2)}" if m else None
 
 
+def name_ok(name):
+    """At most NAME_MAX bytes. A U+FFFD stands for bytes that weren't UTF-8 (a name cut mid-character)
+    and counts as one."""
+    return len(name.encode("utf-8")) - 2 * name.count("\ufffd") <= NAME_MAX
+
+
+def named_in(name, text):
+    """name appears in text as a whole name, not inside a longer word."""
+    return bool(name) and re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", text) is not None
+
+
+def local_time(s, what):
+    """A local time from an ISO string. The game log and the plugins write the server's local time
+    with no zone, so a time with Z or an offset is refused rather than compared with them."""
+    try:
+        t = dt.datetime.fromisoformat(s)
+    except (TypeError, ValueError):
+        raise SystemExit(f"{what}: {s!r} is not a time like 2026-12-18T18:00")
+    if t.tzinfo is not None:
+        raise SystemExit(f"{what}: {s!r} has a time zone; the game log is in the server's local time, "
+                         "so give a local time without Z or an offset")
+    return t
+
+
 def read_lines(path):
     """Lines without their end, splitting only on \\n (a stray \\r stays inside its line)."""
     with open(path, encoding="utf-8", errors="replace", newline="\n") as f:
@@ -144,8 +175,8 @@ def read_lines(path):
 
 class Window:
     def __init__(self, since, until):
-        self.since = dt.datetime.fromisoformat(since) if since else None
-        self.until = dt.datetime.fromisoformat(until) if until else None
+        self.since = local_time(since, "--since") if since else None
+        self.until = local_time(until, "--until") if until else None
 
     def __contains__(self, t):
         return (self.since is None or t >= self.since) and (self.until is None or t < self.until)
@@ -171,25 +202,30 @@ class Game:
                 continue
             fm = GAME_FIXED.match(rest)
             if fm:
-                uid, name, auth = fm.group("uid"), fm.group("name"), fm.group("auth")
-                if fm.group("tail").startswith("disconnected"):
-                    roster.pop(uid, None)
+                uid, name, auth, tail = fm.group("uid"), fm.group("name"), fm.group("auth"), fm.group("tail")
+                known = roster.get(uid)
+                if name_ok(name) and (tail.startswith("connected") or known is None or known[1] == auth):
+                    if tail.startswith("disconnected"):
+                        roster.pop(uid, None)
+                        continue
+                    roster[uid] = (name, auth)
+                    steam = steam2(auth)
+                    if steam:
+                        self.names.append((t, steam, name))
+                        if tail == "entered the game" and self.maps:
+                            self.presence.append((t, steam, len(self.maps)))
+                    elif tail == "entered the game":
+                        stats["skipped (no SteamID)"] += 1
                     continue
-                roster[uid] = (name, auth)
-                steam = steam2(auth)
-                if steam:
-                    self.names.append((t, steam, name))
-                    if fm.group("tail") == "entered the game" and self.maps:
-                        self.presence.append((t, steam, len(self.maps)))
-                elif fm.group("tail") == "entered the game":
-                    stats["skipped (no SteamID)"] += 1
-                continue
+                # Not the engine's: most likely chat ending in an engine line's tail, so read it as chat.
+                stats["engine-shaped lines failing the name or roster check"] += 1
             if not rest.startswith('"'):
                 continue
             hits = []
             for cm in GAME_FREE.finditer(rest):
                 name, uid, auth = rest[1:cm.start()], cm.group("uid"), cm.group("auth")
-                if roster.get(uid) == (name, auth) and rest.endswith('"'):
+                if (name_ok(name) and roster.get(uid) == (name, auth) and rest.endswith('"')
+                        and (cm.group("verb") != "changed name to" or name_ok(rest[cm.end():-1]))):
                     hits.append((cm, name, uid, auth))
             if len(hits) != 1:
                 if any(GAME_FREE.finditer(rest)):
@@ -262,7 +298,7 @@ def read_stac(raw, stats):
                         kind, name, n = k, hm.group("name"), int(hm.group("n"))
                         break
                 block = {"time": t, "kind": kind, "name": name, "n": n, "text": text, "steam": None, "seen_player": False,
-                         "tag_name": None}
+                         "tag_name": None, "header": msg}
                 continue
             if block is None or not (block["time"] <= t <= block["time"] + dt.timedelta(seconds=1)):
                 close()
@@ -277,7 +313,11 @@ def read_stac(raw, stats):
                 block["seen_player"] = True
                 tag = TAG.match(sm.group("tag"))
                 steam = steam2(sm.group("steam"))
-                ok = tag is not None and (block["name"] is None or tag.group("name") == block["name"])
+                # A misc header has no fixed place for the name, so the entry's name must appear in it:
+                # StAC writes some checks' SteamID entry before their header, where it would otherwise
+                # land on the detection logged just before.
+                ok = tag is not None and (tag.group("name") == block["name"] if block["name"] is not None
+                                          else named_in(tag.group("name"), block["header"]))
                 if tag is not None and tag.group("auth").startswith("[U:"):
                     ok = ok and steam2(tag.group("auth")) == steam
                 block["steam"] = steam if ok else None
@@ -374,6 +414,7 @@ def main():
     a = ap.parse_args()
 
     stats = {"skipped (no SteamID)": 0, "chat/rename lines not matching the roster": 0,
+             "engine-shaped lines failing the name or roster check": 0,
              "StAC detections without a verified SteamID": 0, "Lilac lines not parsed": 0}
     window = Window(a.since, a.until)
     game = Game(a.raw, stats)
@@ -400,7 +441,7 @@ def main():
             p.flag(t)
     by_target = {}
     for r in sorted(read_jsonl(os.path.join(a.raw, "reports.jsonl")), key=lambda r: r["time"]):
-        t = dt.datetime.fromisoformat(r["time"])
+        t = local_time(r["time"], "reports.jsonl")
         target = steam2(r.get("target", {}).get("steamid"))
         if target and t in window:
             by_target.setdefault(target, []).append((t, r))
@@ -448,8 +489,18 @@ def main():
                                  "note": note + LOG_ONLY})
             names = {n for _, n in p.names if len(n) >= 3}
             naming = re.compile("|".join(r"(?<!\w)" + re.escape(n) + r"(?!\w)" for n in names), re.I) if names else None
-            anchors = [(t, m) for t, m, steam, _, text in game.chat if t in window and m in number
-                       and (steam == p.steam or (naming and naming.search(text)))]
+            anchors = {}  # map -> times of chat by or naming this player, sorted
+            for t, m, steam, _, text in game.chat:
+                if t in window and m in number and (steam == p.steam or (naming and naming.search(text))):
+                    anchors.setdefault(m, []).append(t)
+            for times in anchors.values():
+                times.sort()
+
+            def near_anchor(t, m):
+                times = anchors.get(m, [])
+                i = bisect.bisect_left(times, t - CONTEXT)
+                return i < len(times) and times[i] <= t + CONTEXT
+
             own_names = {n.lower() for _, n in p.names}
 
             def speaker(steam, name):  # someone else using one of this player's names is marked as such
@@ -458,7 +509,7 @@ def main():
             case_chat = [{"game": number[m], "from": speaker(steam, name), "text": text, "map": map_name(m),
                           "time": f"{t:%Y-%m-%dT%H:%M:%S}"}
                          for t, m, steam, name, text in game.chat
-                         if t in window and m in number and any(am == m and abs(t - at) <= CONTEXT for at, am in anchors)]
+                         if t in window and m in number and near_anchor(t, m)]
             case_reports = []
             for t, r in by_target.get(p.steam, []):
                 g, m = game_of(t)

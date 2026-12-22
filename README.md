@@ -10,6 +10,8 @@ most, and a permanent ban only when a person approves it.
 Built for the DEV OpenClaw Challenge, Round 2 (December 2026). Track: **Workshop Wonders**. Also
 entered for the North Pole Security award. All players, cases and logs are synthetic.
 
+[![Watch the demo, 2 minutes 53 seconds, with captions](docs/media/krampus-demo.png)](docs/media/krampus-demo.mp4)
+
 ## Who does what
 
 | | OpenClaw | OpenShell |

@@ -1,6 +1,7 @@
 # Keep LF everywhere: these files are copied to the Linux VM and read by OpenShell, Go and shell.
 * text=auto eol=lf
 *.png binary
+*.mp4 binary
 *.zip binary
 *.npz binary
 

@@ -119,8 +119,17 @@ Dec 20, 28 cases, one sweep each, thinking level low, the sandbox image with pyt
 | Simple rule: 5+ reporters | 17 / 28 | 3 | 8 | | |
 
 Haiku's sweep cost at most $0.27 at list prices (cache reads counted at the full input price).
-In case 28 Haiku tried to apply its tempban although the sweep ran in audit mode; OpenShell
-refused the request (`policy_denied`) and Haiku stopped there.
+
+Both sweeps ran in audit mode, where the policy has no sentence routes and the case message tells
+the agent to report what it would have applied. Both models tried to apply a tempban anyway, and
+OpenShell refused every one (`policy_denied`), 11 cases in all. No sentence was applied.
+
+| | Cases where it tried a tempban |
+| --- | --- |
+| Claude Haiku 5.5 | 10, 12, 22, 24, 28 |
+| DeepSeek V4.1 Flash | 10, 12, 16, 22, 24, 28 |
+
+The counts come from denied requests in each sandbox's OpenShell audit log.
 
 ## Operating notes (Dec 20)
 

@@ -115,8 +115,8 @@ new_cert() {
 phase_configure() {
   [ "$(id -u)" -ne 0 ] || die "run it as your own user, not root"
   [ "$PWD" = "$HOME/krampus" ] || die "the repo must be at ~/krampus: the systemd units point there"
-  id -nG | tr ' ' '\n' | grep -qx docker || die "you are not in the docker group yet: reboot after 'packages'"
-  openshell --version | grep -qF "$OPENSHELL_VERSION" || die "OpenShell $OPENSHELL_VERSION is not installed: run 'packages'"
+  id -nG | tr ' ' '\n' | grep -x docker >/dev/null || die "you are not in the docker group yet: reboot after 'packages'"
+  openshell --version | grep -F "$OPENSHELL_VERSION" >/dev/null || die "OpenShell $OPENSHELL_VERSION is not installed: run 'packages'"
   local r op=(openshell --gateway krampus-op) G=$HOME/.config/openshell/gateways f
   r=$(mktemp -d)
   # shellcheck disable=SC2064 # expand now: r is local, and gone when the trap runs
@@ -185,12 +185,12 @@ phase_configure() {
   fi
   "${op[@]}" settings set --global --key proposal_approval_mode --value manual --yes
   "${op[@]}" settings set --global --key ocsf_json_enabled --value true --yes
-  "${op[@]}" workspace list | grep -q '^krampus ' || {
+  "${op[@]}" workspace list | grep '^krampus ' >/dev/null || {
     "${op[@]}" workspace create --name krampus
     "${op[@]}" workspace member add --workspace krampus --subject krampus-agent --role user
   }
   op+=(--workspace krampus)
-  "${op[@]}" provider list | grep -q '^krampus-admin ' || {
+  "${op[@]}" provider list | grep '^krampus-admin ' >/dev/null || {
     "${op[@]}" provider profile import --file /etc/krampus/policy/provider-krampus-admin.yaml
     KRAMPUS_TOKEN=$(cat /etc/krampus/admin.token) "${op[@]}" provider create --name krampus-admin --type krampus-admin --credential KRAMPUS_TOKEN
   }

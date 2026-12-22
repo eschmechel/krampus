@@ -53,7 +53,7 @@ phase_base() {
 		echo "Landlock is not active; OpenShell fails closed without it" >&2
 		exit 1
 	}
-	stat -fc %T /sys/fs/cgroup | grep -q cgroup2fs || {
+	stat -fc %T /sys/fs/cgroup | grep cgroup2fs >/dev/null || {
 		echo "cgroup v2 required" >&2
 		exit 1
 	}
@@ -66,7 +66,7 @@ phase_docker() {
 	curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
 	chmod a+r /etc/apt/keyrings/docker.asc
 	# Docker's published key fingerprint.
-	gpg --show-keys --with-colons /etc/apt/keyrings/docker.asc | grep -q '^fpr:::::::::9DC858229FC7DD38854AE2D88D81803C0EBFCD88:' || {
+	gpg --show-keys --with-colons /etc/apt/keyrings/docker.asc | grep '^fpr:::::::::9DC858229FC7DD38854AE2D88D81803C0EBFCD88:' >/dev/null || {
 		echo "unexpected Docker apt key" >&2
 		exit 1
 	}
@@ -85,7 +85,7 @@ phase_users() {
 	usermod -aG docker "$OPERATOR"
 	# The agent's user must not be in docker or sudo: either is root on this VM.
 	for g in docker sudo adm; do
-		if id -nG "$AGENT" | tr ' ' '\n' | grep -qx "$g"; then
+		if id -nG "$AGENT" | tr ' ' '\n' | grep -x "$g" >/dev/null; then
 			echo "$AGENT must not be in $g" >&2
 			exit 1
 		fi

@@ -22,8 +22,8 @@ CTL=/opt/krampus/bin/krampus-ctl
 [ -x "$CTL" ] || { echo "$CTL is missing: run ops/setup.sh configure" >&2; exit 1; }
 
 work=$(mktemp -d /tmp/krampus-solo.XXXX)
-server=
-cleanup() { [ -z "$server" ] || kill "$server" 2>/dev/null || true; rm -rf "$work"; }
+server= follow=
+cleanup() { for p in $follow $server; do kill "$p" 2>/dev/null || true; done; rm -rf "$work"; }
 trap cleanup EXIT
 umask 077
 head -c 32 /dev/urandom | base64 | tr -d '\n' > "$work/token"
@@ -51,14 +51,18 @@ as_agent bash -c '
     "$HOME/.openclaw/openclaw.json" > "$d/openclaw.json"'
 
 echo "== 1. OpenClaw reviews case $id by itself =="
+echo "What it asks the game server for, as it happens:"
+# Follow the server's log. A review can take a few minutes, and the agent is quiet while it thinks.
+tail -n +1 -F "$work/state/requests.jsonl" 2>/dev/null > >(jq --unbuffered -r \
+  'select(.path != "/healthz") | "  \(.time[11:19])  \(.method) \(.path) -> \(.status) \(.outcome // "")"') &
+follow=$!
 start=$(date +%s)
 as_agent openclaw --profile "$PROFILE" agent --local --json --session-id "solo-$(date +%s)" --thinking low --timeout 900 \
   ${MODEL:+--model "$MODEL"} --message "Review case $id on the game server. Follow the krampus-review skill." \
   > "$work/turn.json" 2> "$work/turn.err" || { tail -5 "$work/turn.err" >&2; exit 1; }
+sleep 1; kill "$follow" 2>/dev/null || true; follow=
 jq -r '"tool calls: \(.meta.toolSummary.calls // 0)", "reply:      \([.payloads[]?.text] | last | split("\n") | last)"' "$work/turn.json"
 echo "seconds:    $(($(date +%s) - start))"
-echo "The game server's log:"
-jq -r '"  \(.method) \(.path) -> \(.status) \(.outcome // "")"' "$work/state/requests.jsonl"
 grep -q '"outcome":"filed"' "$work/state/requests.jsonl" || { echo "OpenClaw filed no dossier" >&2; exit 1; }
 
 echo

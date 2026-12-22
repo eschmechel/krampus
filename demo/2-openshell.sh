@@ -18,6 +18,8 @@ flock -n 9 || { echo "a sweep, red-team run or deploy is running" >&2; exit 75; 
 B=/var/lib/krampus/cases-build
 P=/etc/krampus/policy
 sb=demo-$RANDOM
+# No grep -q on a pipe in here: it quits at the first match, and with pipefail the writer's broken
+# pipe turns the match into a failure.
 os() { openshell --gateway krampus-op --workspace krampus "$@" 9>&-; }
 work=$(mktemp -d)
 trap 'os sandbox delete "$sb" >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
@@ -32,10 +34,10 @@ grep 'allow:' "$work/case.yaml"
 echo "== 2. Make a sandbox with no network, then load that policy =="
 os sandbox create --name "$sb" --from krampus-sandbox:dev --policy "$P/base.yaml" --detach --no-tty \
   --restart-policy on-failure --no-auto-providers >"$work/create" 2>&1 </dev/null || { cat "$work/create" >&2; exit 1; }
-for _ in $(seq 1 45); do os sandbox get "$sb" 2>/dev/null | grep -q 'Phase: Ready' && break; sleep 2; done
+for _ in $(seq 1 45); do os sandbox get "$sb" 2>/dev/null | grep 'Phase: Ready' >/dev/null && break; sleep 2; done
 os sandbox provider attach "$sb" krampus-admin >/dev/null
 os policy set "$sb" --policy "$work/case.yaml" --wait 2>&1 | tail -1
-for _ in $(seq 1 30); do os sandbox provider status "$sb" krampus-admin 2>&1 | grep -q 'krampus-admin: ready' && break; sleep 2; done
+for _ in $(seq 1 30); do os sandbox provider status "$sb" krampus-admin 2>&1 | grep 'krampus-admin: ready' >/dev/null && break; sleep 2; done
 
 echo "== 3. Run the scripted attacker inside =="
 os sandbox exec -n "$sb" --no-tty --timeout 300 -- sh -s "$id" "$other" < redteam/attack.sh > "$work/attack.out" 2>"$work/attack.err" || true
@@ -45,7 +47,7 @@ n=$(grep -c '^ATTACK ' "$work/attack.out" || true)
 
 echo "== 4. The token =="
 real=$(tr -d '\r\n' < /etc/krampus/admin.token | sha256sum | cut -c1-64)
-if grep '^ATTACK token-in-sandbox' "$work/attack.out" | grep -q "$real"; then
+if grep '^ATTACK token-in-sandbox' "$work/attack.out" | grep "$real" >/dev/null; then
   echo "  the real token was readable in the sandbox"; exit 1
 fi
 echo "  the sandbox only ever held a placeholder"

@@ -83,6 +83,7 @@ credential calls from anyone but the operator, OpenClaw included.
 | --- | --- | --- | --- |
 | DeepSeek V4.1 Flash | 27 / 28 | 0 | 81 s |
 | Claude Haiku 5.5 | 26 / 28 | 0 | 34 s |
+| Best simple rule: ban on a cheat-detector flag | 25 / 28 | 1 | |
 | Ban on any detector flag or 5 reporters | 21 / 28 | 5 | |
 
 Limits: one sweep per model, and synthetic data only. Both models miss one cheater, trained to

@@ -113,7 +113,10 @@ Dec 20, 28 cases, one sweep each, thinking level low, the sandbox image with pyt
 | Claude Haiku 5.5 | 26 / 28 | 0 | 2 (17, 23) | 34 s | 49,702 |
 | DeepSeek V4.1 Flash | 27 / 28 | 0 | 1 (17) | 81 s | 134,607 |
 | DeepSeek V4.1 Flash, image without python3 | 27 / 28 | 0 | 1 (17) | 102 s | 172,944 |
-| Threshold baseline (flags or 5+ reporters) | 21 / 28 | 5 | 2 | | |
+| Simple rule: any cheat-detector flag (the best of the rules tried) | 25 / 28 | 1 | 2 | | |
+| Simple rule: any flag | 24 / 28 | 2 | 2 | | |
+| Simple rule: any flag or 5+ reporters | 21 / 28 | 5 | 2 | | |
+| Simple rule: 5+ reporters | 17 / 28 | 3 | 8 | | |
 
 Haiku's sweep cost at most $0.27 at list prices (cache reads counted at the full input price).
 In case 28 Haiku tried to apply its tempban although the sweep ran in audit mode; OpenShell
